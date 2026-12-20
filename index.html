@@ -4,19 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nigel | Websites and web apps</title>
+<meta name="description" content="Websites and web apps designed and built by Nigel. Try live projects and get in touch about yours.">
+<meta name="theme-color" content="#0e2a2d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e2a2d;color:#efe6d6;font:18px/1.55 "Inter Tight",system-ui,sans-serif;padding:24px;box-sizing:border-box}
-  h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,10vw,112px);line-height:.95;letter-spacing:-.03em;margin:0}
-  h1 span{display:block;color:#ff6b4a}
-  p{color:#bfd0cc;max-width:32em}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/home.js"></script>
 </head>
-<body>
+<body class="home">
+<a class="skip" href="#work">Skip to projects</a>
+<header class="site-header wrap">
+  <a class="brand" href="./" data-bind="display_name">Nigel</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
 <main>
-  <h1>Websites<span>that move.</span></h1>
-  <p>New portfolio coming soon.</p>
+  <section class="hero wrap" aria-labelledby="headline">
+    <h1 id="headline"><span class="l1">Websites</span><span class="l2">that move.</span></h1>
+    <p class="lede" data-bind="intro">I design and build fast, polished websites and web apps.</p>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="wrap work-head">
+      <h2 id="work-title">Selected work</h2>
+      <div class="rail-ctl">
+        <button type="button" class="round" data-dir="-1" aria-label="Previous project" aria-controls="rail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="round" data-dir="1" aria-label="Next project" aria-controls="rail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="rail" class="rail" tabindex="0" aria-label="Projects" aria-busy="true"></div>
+    <p class="wrap empty" hidden>Projects coming soon.</p>
+  </section>
+
+  <section id="about" class="about wrap" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="about-body">
+      <p class="bio" data-bind="bio"></p>
+      <div class="skills-wrap" hidden>
+        <h3>What I build with</h3>
+        <ul class="skills"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-title">Got something to build?</h2>
+        <p>Tell me a little about your project and I'll get back to you.</p>
+        <p class="email-line" hidden>Or email <a class="email-link" href="#"></a></p>
+      </div>
+      <form id="enquiry" class="form" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <p class="err" id="f-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <p class="err" id="f-email-err"></p>
+        </div>
+        <div class="field">
+          <label for="f-message">What do you need built?</label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+          <p class="err" id="f-message-err"></p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-botcheck">Leave this empty</label>
+          <input id="f-botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn">Send enquiry</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer wrap">
+  <p>© <span class="year"></span> <span data-bind="display_name">Nigel</span></p>
+</footer>
 </body>
 </html>

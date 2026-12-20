@@ -35,7 +35,7 @@ create table if not exists public.site_settings (
   contact_email text not null default ''
 );
 insert into public.site_settings (id, display_name, headline, intro)
-values (1, 'Nigel', 'Websites that move.', 'I design and build fast, polished websites and web apps.')
+values (1, 'Nigel', E'Websites\nthat move.', 'I design and build fast, polished websites and web apps.')
 on conflict (id) do nothing;
 
 create table if not exists public.admins (
