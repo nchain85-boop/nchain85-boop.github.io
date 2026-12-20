@@ -7,9 +7,11 @@ if (SUPABASE_URL.includes('YOUR-PROJECT-REF')) {
   process.exit(2);
 }
 
+// Legacy anon keys are JWTs and also go in Authorization; new publishable keys go in apikey only.
+const auth = SUPABASE_ANON_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SUPABASE_ANON_KEY}` } : {};
 const headers = {
   apikey: SUPABASE_ANON_KEY,
-  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+  ...auth,
   'Content-Type': 'application/json',
   Prefer: 'return=representation',
 };
@@ -38,7 +40,7 @@ const checks = [
   ['upload a screenshot', async () => {
     const res = await fetch(`${SUPABASE_URL}/storage/v1/object/screenshots/rls-check.webp`, {
       method: 'POST',
-      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'image/webp' },
+      headers: { apikey: SUPABASE_ANON_KEY, ...auth, 'Content-Type': 'image/webp' },
       body: new Uint8Array([82, 73, 70, 70]),
     });
     return !res.ok;
