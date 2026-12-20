@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio admin</title>
+<meta name="theme-color" content="#0e2a2d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/admin.css">
+<script type="module" src="js/admin/main.js"></script>
+</head>
+<body class="admin">
+<header class="admin-header">
+  <div class="wrap admin-bar">
+    <span class="brand">Portfolio admin</span>
+    <nav class="admin-nav" aria-label="Admin" hidden>
+      <button type="button" data-view="projects">Projects</button>
+      <button type="button" data-view="settings">Site text</button>
+      <a href="./" target="_blank" rel="noopener">View site</a>
+      <button type="button" id="sign-out">Sign out</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+  <p class="notice" id="not-configured" hidden>Supabase isn't connected yet. Add the Project URL and public key to <code>js/config.js</code>.</p>
+
+  <!-- Sign in -->
+  <section id="view-login" class="view narrow" hidden aria-labelledby="login-title">
+    <h1 id="login-title">Sign in</h1>
+    <form id="login-form" class="aform">
+      <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-accent" type="submit">Sign in</button>
+      <p class="form-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Projects list -->
+  <section id="view-projects" class="view" hidden aria-labelledby="projects-title">
+    <div class="view-head">
+      <h1 id="projects-title">Projects</h1>
+      <button type="button" class="btn btn-accent" id="new-project">New project</button>
+    </div>
+    <p class="muted">Visitors see published projects in this order.</p>
+    <ol id="project-list" class="plist"></ol>
+    <p class="muted empty-list" hidden>No projects yet. Press "New project" to add your first one.</p>
+  </section>
+
+  <!-- Add / edit project -->
+  <section id="view-edit" class="view" hidden aria-labelledby="edit-title">
+    <button type="button" class="back linklike" data-view="projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All projects
+    </button>
+    <h1 id="edit-title">New project</h1>
+    <div class="edit-grid">
+      <form id="project-form" class="aform" novalidate>
+        <div class="field"><label for="p-title">Title</label><input id="p-title" name="title" required><p class="err" id="p-title-err"></p></div>
+        <div class="field">
+          <label for="p-slug">Web address name</label>
+          <input id="p-slug" name="slug" aria-describedby="p-slug-help">
+          <p class="help" id="p-slug-help">Used in the project's link: <span class="slug-preview">project.html?p=…</span></p>
+          <p class="err" id="p-slug-err"></p>
+        </div>
+        <div class="field"><label for="p-summary">One-line summary</label><input id="p-summary" name="summary" maxlength="160"></div>
+        <div class="field"><label for="p-description">Full description</label><textarea id="p-description" name="description" rows="7"></textarea><p class="help">Leave a blank line between paragraphs.</p></div>
+        <div class="field"><label for="p-live">Live site URL</label><input id="p-live" name="live_url" type="url" inputmode="url" placeholder="https://" required><p class="err" id="p-live_url-err"></p></div>
+        <label class="switch"><input type="checkbox" id="p-embed" name="embed_enabled" checked><span>Embed works</span></label>
+        <p class="help">Turn this off if the preview stays blank. Visitors will see screenshots instead.</p>
+        <label class="switch"><input type="checkbox" id="p-published" name="published"><span>Published (visible to visitors)</span></label>
+        <div class="form-actions">
+          <button class="btn btn-accent" type="submit">Save project</button>
+          <button class="btn btn-danger" type="button" id="delete-project" hidden>Delete project</button>
+        </div>
+        <p class="form-msg" role="status"></p>
+      </form>
+
+      <aside class="edit-side">
+        <section class="preview" aria-labelledby="preview-title">
+          <h2 id="preview-title">Embed preview</h2>
+          <div class="preview-frame"><iframe id="preview-iframe" title="Embed preview" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer"></iframe></div>
+          <p class="help">If this stays blank, the site blocks embedding. Turn off Embed works.</p>
+          <button type="button" class="btn btn-ghost" id="refresh-preview">Load preview</button>
+        </section>
+
+        <section class="shots-admin" aria-labelledby="shots-title">
+          <h2 id="shots-title">Screenshots</h2>
+          <p class="help needs-save">Save the project first, then add screenshots.</p>
+          <div class="drop" hidden>
+            <input type="file" id="shot-input" accept="image/png,image/jpeg,image/webp" multiple>
+            <label for="shot-input" class="btn btn-ghost">Choose images</label>
+            <p class="help">Or drop images here. They're shrunk and converted before upload. The first screenshot is the card image.</p>
+          </div>
+          <p class="upload-msg" role="status"></p>
+          <ol class="shot-list"></ol>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Site text -->
+  <section id="view-settings" class="view narrow" hidden aria-labelledby="settings-title">
+    <h1 id="settings-title">Site text</h1>
+    <form id="settings-form" class="aform">
+      <div class="field"><label for="s-name">Your name (header and browser tab)</label><input id="s-name" name="display_name"></div>
+      <div class="field"><label for="s-headline">Headline</label><textarea id="s-headline" name="headline" rows="2"></textarea><p class="help">Put the second line, shown in coral, on a new line.</p></div>
+      <div class="field"><label for="s-intro">Intro line</label><textarea id="s-intro" name="intro" rows="2"></textarea></div>
+      <div class="field"><label for="s-bio">Bio</label><textarea id="s-bio" name="bio" rows="7"></textarea></div>
+      <div class="field"><label for="s-skills">What I build with</label><textarea id="s-skills" name="skills" rows="5"></textarea><p class="help">One per line.</p></div>
+      <div class="field"><label for="s-email">Contact email</label><input id="s-email" name="contact_email" type="email"></div>
+      <button class="btn btn-accent" type="submit">Save site text</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<dialog id="confirm" class="confirm" aria-labelledby="confirm-text">
+  <p id="confirm-text"></p>
+  <div class="form-actions">
+    <button type="button" class="btn btn-danger" value="yes">Delete</button>
+    <button type="button" class="btn btn-ghost" value="no">Cancel</button>
+  </div>
+</dialog>
+</body>
+</html>
