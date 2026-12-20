@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project | Nigel</title>
+<meta name="description" content="A website or web app built by Nigel, with a live preview and screenshots.">
+<meta name="theme-color" content="#0e2a2d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/project.js"></script>
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to project</a>
+<header class="site-header wrap">
+  <a class="brand" href="./" data-bind="display_name">Nigel</a>
+  <nav aria-label="Main">
+    <a href="./#work">Work</a>
+    <a href="./#about">About</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="p-loading" aria-live="polite">Loading project…</div>
+
+  <article class="p" hidden>
+    <a class="back" href="./#work">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All work
+    </a>
+    <header class="p-head">
+      <h1 class="p-title"></h1>
+      <p class="p-summary lede"></p>
+      <div class="p-actions">
+        <a class="btn btn-accent p-live" target="_blank" rel="noopener">Open live site</a>
+        <a class="btn btn-ghost" href="./#contact">Get in touch</a>
+      </div>
+    </header>
+
+    <section class="p-media" aria-label="Preview">
+      <div class="tabs" role="tablist" aria-label="Preview type" hidden>
+        <button type="button" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Try it live</button>
+        <button type="button" role="tab" id="tab-shots" aria-controls="screenshots" aria-selected="false" tabindex="-1">Screenshots</button>
+      </div>
+      <div id="panel-live" class="panel" role="tabpanel" aria-labelledby="tab-live"></div>
+      <div id="screenshots" class="panel" role="tabpanel" aria-labelledby="tab-shots" tabindex="0">
+        <div class="shots"></div>
+        <div class="shots-ctl" hidden>
+          <button type="button" class="round" data-dir="-1" aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="round" data-dir="1" aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-desc" aria-label="About this project"></section>
+
+    <nav class="p-nav" aria-label="More projects" hidden>
+      <a class="p-prev" rel="prev"><span>Previous project</span><strong></strong></a>
+      <a class="p-next" rel="next"><span>Next project</span><strong></strong></a>
+    </nav>
+  </article>
+
+  <section class="p-missing" hidden>
+    <h1>This project isn't here any more.</h1>
+    <p><a href="./#work">See all projects</a></p>
+  </section>
+</main>
+
+<section class="contact cta">
+  <div class="wrap">
+    <h2>Want something like this?</h2>
+    <p>Tell me about your project and I'll get back to you.</p>
+    <a class="btn" href="./#contact">Get in touch</a>
+  </div>
+</section>
+
+<dialog class="viewer" aria-label="Screenshot">
+  <img alt="">
+  <p class="viewer-count"></p>
+  <button type="button" class="round viewer-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="round viewer-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="round viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<footer class="site-footer wrap">
+  <p>© <span class="year"></span> <span data-bind="display_name">Nigel</span></p>
+</footer>
+</body>
+</html>

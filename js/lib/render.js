@@ -44,3 +44,30 @@ export function skeletonCards(n = 3) {
     `<article class="card skeleton" aria-hidden="true">${browserFrame('<div class="ph"></div>')}<h3>&nbsp;</h3><p>&nbsp;</p></article>`
   ).join('');
 }
+
+/** Plain text to paragraphs: blank lines split paragraphs, single line breaks become <br>. */
+export function paragraphsHtml(text) {
+  return String(text ?? '')
+    .split(/\r?\n\s*\r?\n/)
+    .map((para) => para.trim())
+    .filter(Boolean)
+    .map((para) => `<p>${para.split(/\r?\n/).map(esc).join('<br>')}</p>`)
+    .join('');
+}
+
+/** The live embed for a project page. The iframe only gets its src when activated. */
+export function embedHtml(project) {
+  const url = safeUrl(project.live_url);
+  if (!project.embed_enabled || !url) return '';
+  const poster = project.screenshots?.[0];
+  return `<div class="embed" data-state="idle">
+  <div class="embed-frame">
+    ${poster ? `<img class="embed-poster" src="${esc(poster.url)}" alt="" aria-hidden="true">` : ''}
+    <button type="button" class="embed-start btn">Start live preview</button>
+    <iframe data-src="${esc(url)}" title="Live preview of ${esc(project.title)}" loading="lazy"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+    <button type="button" class="embed-shield">Tap to interact</button>
+  </div>
+  <p class="embed-help"><a href="#screenshots" data-show="screenshots">Not loading? View screenshots</a></p>
+</div>`;
+}
