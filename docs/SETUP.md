@@ -57,3 +57,17 @@ Claude needs permission to push to the new repository through the Claude GitHub 
 3. Paste both into the chat. Both are designed to be public.
 
 > **Never copy or share the `service_role` or "secret" key.** It bypasses every access rule. This project never needs it.
+
+## 3. Web3Forms: where enquiries are sent
+
+1. Go to https://web3forms.com and enter the email address where you want enquiries to arrive. Press **Create Access Key**.
+2. Web3Forms emails you the access key (a code like `a1b2c3d4-…`). Paste it into the chat. It's public by design and can only send mail to you.
+
+## 4. The backup copy job
+
+This job runs on its own every 3 days. To run it now (for example, right after adding projects):
+1. In the repository, open the **Actions** tab. If GitHub asks, press **I understand my workflows, go ahead and enable them**.
+2. Choose **Backup copy** on the left, then **Run workflow**, then the green **Run workflow** button.
+3. After about a minute the run shows a green tick, and a commit called "Update backup copy" appears.
+
+If GitHub ever emails you that the scheduled workflow was disabled, open Actions → Backup copy and press **Enable workflow**.
