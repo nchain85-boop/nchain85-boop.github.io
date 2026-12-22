@@ -5,6 +5,15 @@ export function headlineParts(text) {
 }
 
 /** Fill the shared page elements (name, headline, intro, bio, skills, email) from site settings. */
+export const BRAND = 'Tidewright';
+
+/** Browser-tab title: project pages get "<project> | Tidewright", the home page names the maker. */
+export function pageTitle(projectTitle, maker = '') {
+  if (projectTitle) return `${projectTitle} | ${BRAND}`;
+  if (maker.trim().toLowerCase() === BRAND.toLowerCase()) maker = '';
+  return `${BRAND} | ${maker ? `Websites by ${maker}` : 'Websites and web apps'}`;
+}
+
 export function applySettings(settings, doc = document) {
   const s = settings ?? {};
   doc.querySelectorAll('[data-bind]').forEach((el) => {
@@ -45,7 +54,10 @@ export function applySettings(settings, doc = document) {
     a.closest('[hidden]')?.removeAttribute('hidden');
   });
 
+  // "Websites by <name>" only when the saved name is a person, not the brand itself.
+  const sameAsBrand = (s.display_name ?? '').trim().toLowerCase() === BRAND.toLowerCase();
+  doc.querySelectorAll('.maker').forEach((el) => { el.hidden = !s.display_name || sameAsBrand; });
   if (s.display_name && doc.body.classList.contains('home')) {
-    doc.title = `${s.display_name} | Websites and web apps`;
+    doc.title = pageTitle('', s.display_name);
   }
 }

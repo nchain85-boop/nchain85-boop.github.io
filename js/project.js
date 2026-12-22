@@ -3,7 +3,7 @@ import { fetchLiveContent } from './supabase.js';
 import { embedHtml, paragraphsHtml, placeholderHtml, projectHref, safeUrl } from './lib/render.js';
 import { esc } from './lib/esc.js';
 import { neighbours } from './lib/neighbours.js';
-import { applySettings } from './lib/page.js';
+import { pageTitle, applySettings } from './lib/page.js';
 
 const $ = (sel) => document.querySelector(sel);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,19 +14,18 @@ const slug = new URLSearchParams(location.search).get('p') ?? '';
 const content = await loadContent({ fetchLive: fetchLiveContent, fetchSnapshot: fetchSnapshotContent })
   .catch(() => ({ settings: {}, projects: [] }));
 applySettings(content.settings);
-const name = content.settings.display_name || 'Nigel';
 const { prev, current: project, next } = neighbours(content.projects, slug);
 $('.p-loading').remove();
 
 if (!project) {
   $('.p-missing').hidden = false;
-  document.title = `Project not found | ${name}`;
+  document.title = pageTitle('Project not found');
 } else {
   render(project);
 }
 
 function render(p) {
-  document.title = `${p.title} | ${name}`;
+  document.title = pageTitle(p.title);
   $('.p').hidden = false;
   $('.p-title').textContent = p.title;
   $('.p-summary').textContent = p.summary;

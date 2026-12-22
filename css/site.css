@@ -41,7 +41,8 @@ p { margin: 0; }
 
 /* Header */
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
-.brand { font-family: var(--display); font-weight: 800; font-size: 22px; text-decoration: none; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 22px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.brand-mark { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; flex: none; }
 .site-header nav { display: flex; gap: clamp(14px, 3vw, 28px); font-size: 15px; }
 .site-header nav a { text-decoration: none; padding-block: 10px; }
 
