@@ -63,6 +63,7 @@ revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to anon, authenticated;
 
 -- ---------- Table privileges (row level security narrows these further) ----------
+revoke all on public.projects, public.project_screenshots, public.site_settings from anon, authenticated;
 grant select on public.projects, public.project_screenshots, public.site_settings to anon, authenticated;
 grant insert, update, delete on public.projects, public.project_screenshots to authenticated;
 grant update on public.site_settings to authenticated;
