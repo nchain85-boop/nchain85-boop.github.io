@@ -2,10 +2,10 @@
 // NEVER put the Supabase "service_role" key here or anywhere else in this repository.
 
 // Supabase: Settings -> API -> Project URL
-export const SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
+export const SUPABASE_URL = 'https://aqchfonhuhwfufipohrn.supabase.co';
 
-// Supabase: Settings -> API -> Project API keys -> "anon" "public"
-export const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+// Supabase: Settings -> API Keys -> publishable key (public)
+export const SUPABASE_ANON_KEY = 'sb_publishable_ZFN6kw4HuHQQHxJfv40-NA_2u2Iqrg8';
 
 // Web3Forms access key (public by design; it can only send mail to you)
 export const WEB3FORMS_KEY = '';
