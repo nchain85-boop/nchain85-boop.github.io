@@ -19,6 +19,20 @@ export function initContactForm(form) {
     }
   };
 
+  // Once a field has shown an error, re-check it as the person types and clear it when fixed.
+  for (const f of fields) {
+    form.elements[f].addEventListener('input', () => {
+      const input = form.elements[f];
+      if (input.getAttribute('aria-invalid') !== 'true') return;
+      const values = Object.fromEntries(fields.map((k) => [k, form.elements[k].value]));
+      if (!validateEnquiry(values).errors[f]) {
+        document.getElementById(`f-${f}-err`).textContent = '';
+        input.setAttribute('aria-invalid', 'false');
+        input.removeAttribute('aria-describedby');
+      }
+    });
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const values = Object.fromEntries(['name', 'email', 'message', 'botcheck'].map((f) => [f, form.elements[f].value]));

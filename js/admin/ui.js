@@ -28,9 +28,10 @@ export function setMsg(el, text, kind = '') {
 }
 
 /** In-page confirmation dialog. Resolves true if the person pressed Delete. */
-export function confirmDelete(text) {
+export function confirmDelete(text, yesLabel = 'Delete') {
   const dialog = $('#confirm');
   $('#confirm-text').textContent = text;
+  dialog.querySelector('button[value="yes"]').textContent = yesLabel;
   return new Promise((resolve) => {
     const done = (answer) => {
       dialog.close();

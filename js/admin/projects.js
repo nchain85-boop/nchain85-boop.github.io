@@ -10,6 +10,7 @@ let sb;
 let projects = [];      // current list, in display order
 let editing = null;     // project being edited (null = new)
 let slugTouched = false;
+let dirty = false;       // unsaved changes in the project form
 
 const form = () => $('#project-form');
 const publicUrl = (path) => sb.storage.from('screenshots').getPublicUrl(path).data.publicUrl;
@@ -24,6 +25,19 @@ export function initProjects(client) {
   $('#project-list').addEventListener('click', onListClick);
 
   const f = form();
+  f.addEventListener('input', () => { dirty = true; });
+  f.addEventListener('change', () => { dirty = true; });
+  addEventListener('beforeunload', (e) => { if (dirty && !$('#view-edit').hidden) e.preventDefault(); });
+  // Leaving the editor with unsaved changes asks first.
+  document.addEventListener('click', async (e) => {
+    const nav = e.target.closest('[data-view]');
+    if (!nav || $('#view-edit').hidden || !dirty || nav.dataset.view === 'edit') return;
+    e.stopImmediatePropagation();
+    if (await confirmDelete('Leave without saving? Your changes to this project will be lost.', 'Leave')) {
+      dirty = false;
+      showView(nav.dataset.view);
+    }
+  }, true);
   f.title.addEventListener('input', () => {
     if (!slugTouched) f.slug.value = slugify(f.title.value);
     updateSlugPreview();
@@ -126,6 +140,7 @@ function openEditor(project) {
     f.embed_enabled.checked = true;
   }
   slugTouched = Boolean(editing);
+  dirty = false;
   updateSlugPreview();
   $('#delete-project').hidden = !editing;
   $('#preview-iframe').removeAttribute('src');
@@ -163,6 +178,7 @@ async function onSave(e) {
   button.disabled = false;
   if (error) return setMsg(msg, mapDbError(error), 'bad');
   const isNew = !editing;
+  dirty = false;
   editing = data;
   slugTouched = true;
   $('#edit-title').textContent = `Edit ${data.title}`;

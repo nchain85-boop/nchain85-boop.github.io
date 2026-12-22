@@ -37,6 +37,14 @@ async function start() {
 
   $$('[data-view]').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
 
+  $('.pw-toggle').addEventListener('click', (e) => {
+    const input = $('#login-password');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    e.currentTarget.textContent = show ? 'Hide' : 'Show';
+    e.currentTarget.setAttribute('aria-pressed', String(show));
+  });
+
   $('#login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('#login-form .form-msg');
@@ -54,6 +62,9 @@ async function start() {
     }
     setMsg(msg, '');
     $('#login-password').value = '';
+    $('#login-password').type = 'password';
+    $('.pw-toggle').textContent = 'Show';
+    $('.pw-toggle').setAttribute('aria-pressed', 'false');
   });
 
   $('#sign-out').addEventListener('click', async () => {

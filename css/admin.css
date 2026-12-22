@@ -1,5 +1,9 @@
 /* Admin: same tokens as the site, plainer layout */
+html:has(body.admin) { scroll-padding-top: 96px; }
 body.admin { font-size: 16px; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 76px !important; }
+.pw-toggle { position: absolute; right: 4px; top: 50%; translate: 0 -50%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
 .admin-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
 .admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 10px; }
 .admin-bar .brand { font-size: 18px; }
@@ -73,3 +77,4 @@ body.admin { font-size: 16px; }
 .confirm { border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink); padding: 24px; max-width: min(92vw, 440px); }
 .confirm::backdrop { background: rgba(5, 18, 20, 0.8); }
 .confirm p { margin-bottom: 18px; font-size: 18px; }
+h1[tabindex="-1"]:focus { outline: none; }
