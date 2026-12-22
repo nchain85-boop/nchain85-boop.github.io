@@ -13,3 +13,12 @@ export function buildSnapshot(live, nameFor, now) {
   }));
   return { source: 'snapshot', generatedAt: now.toISOString(), settings: live.settings, projects, downloads };
 }
+
+export const SITE_URL = 'https://nchain85-boop.github.io/';
+
+/** sitemap.xml for the home page and every published project. */
+export function buildSitemap(projects, base = SITE_URL) {
+  const urls = [base, ...projects.map((p) => `${base}project.html?p=${encodeURIComponent(p.slug)}`)];
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`;
+}

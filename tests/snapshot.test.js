@@ -36,3 +36,13 @@ test('buildSnapshot lists the downloads it needs', () => {
     { from: 'https://x/2.webp', to: 'a-1.webp' },
   ]);
 });
+
+import { buildSitemap } from '../scripts/snapshot-lib.mjs';
+
+test('buildSitemap lists the home page and each project, escaped', () => {
+  const xml = buildSitemap([{ slug: 'a' }, { slug: 'b&c' }], 'https://x.github.io/');
+  assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
+  assert.match(xml, /<loc>https:\/\/x\.github\.io\/<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/x\.github\.io\/project\.html\?p=a<\/loc>/);
+  assert.match(xml, /p=b%26c<\/loc>/);
+});

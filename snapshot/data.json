@@ -1,6 +1,6 @@
 {
   "source": "snapshot",
-  "generatedAt": "2026-12-22T10:29:19.809Z",
+  "generatedAt": "2026-12-22T10:51:10.268Z",
   "settings": {
     "display_name": "Nigel",
     "headline": "Websites\nthat move.",
@@ -9,5 +9,32 @@
     "skills": [],
     "contact_email": ""
   },
-  "projects": []
+  "projects": [
+    {
+      "slug": "pulse",
+      "title": "Pulse",
+      "summary": "Home to 3 interconnected site (fitness, rest and money)",
+      "description": "This app was built as an ecosystem that connects three projects.\n\nPulse Fitness\nWorkouts and meals with a plan built around you.\n\nPulse Rest\nA steady sleep schedule and your mood through the day.\n\nPulse Money\nOne number a day: what's safe to spend until payday.\n\nTogether - Your day at a glance\nEach app shows a small card with the other two, like last night's sleep or what's left to spend today.\n\nInsights - See how it connects\nDo you sleep longer after training days? Spend more after a short night? Once there are a few weeks of logs, Pulse points out clear patterns, and stays quiet when a gap could just be chance.",
+      "live_url": "https://nchain85-boop.github.io/pulse",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "snapshot/img/pulse-0.webp",
+          "alt": ""
+        },
+        {
+          "url": "snapshot/img/pulse-1.webp",
+          "alt": ""
+        },
+        {
+          "url": "snapshot/img/pulse-2.webp",
+          "alt": ""
+        },
+        {
+          "url": "snapshot/img/pulse-3.webp",
+          "alt": ""
+        }
+      ]
+    }
+  ]
 }

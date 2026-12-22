@@ -32,6 +32,7 @@ export function applySettings(settings, doc = document) {
   }
 
   const about = doc.getElementById('about');
+  // About is shown by default (the usual case) so it doesn't push the page down when it fills in.
   if (about && !s.bio && !s.skills?.length) {
     about.hidden = true;
     doc.querySelector('a[href="#about"]')?.setAttribute('hidden', '');

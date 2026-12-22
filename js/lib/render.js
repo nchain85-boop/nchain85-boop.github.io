@@ -41,7 +41,7 @@ export function cardHtml(project) {
 /** Skeleton cards shown while content loads. */
 export function skeletonCards(n = 3) {
   return Array.from({ length: n }, () =>
-    `<article class="card skeleton" aria-hidden="true">${browserFrame('<div class="ph"></div>')}<h3>&nbsp;</h3><p>&nbsp;</p></article>`
+    `<article class="card skeleton" aria-hidden="true">${browserFrame('<div class="ph"></div>')}<h3>&nbsp;</h3><p>&nbsp;</p><p>&nbsp;</p><div class="card-links"><a>&nbsp;</a></div></article>`
   ).join('');
 }
 
