@@ -129,6 +129,7 @@ p { margin: 0; }
 .btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
 .contact .btn:focus-visible { outline-color: var(--bg); }
 .form-status { font-weight: 600; min-height: 1.6em; }
+.form-status[data-kind] { padding: 14px 16px; border-radius: 10px; background: var(--bg); color: var(--ink); }
 
 
 /* Shared buttons */

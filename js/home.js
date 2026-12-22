@@ -11,6 +11,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 document.querySelector('.year').textContent = new Date().getFullYear();
 rail.innerHTML = skeletonCards(3);
+// Wire the form first, so it works even while projects are still loading.
+initContactForm(document.getElementById('enquiry'));
 
 function updateButtons() {
   const max = rail.scrollWidth - rail.clientWidth - 2;
@@ -51,4 +53,3 @@ if (content.projects.length) {
 }
 updateButtons();
 
-initContactForm(document.getElementById('enquiry'));

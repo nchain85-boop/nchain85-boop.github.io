@@ -12,12 +12,15 @@ export function validateEnquiry({ name, email, message }) {
 }
 
 /** Send an enquiry through Web3Forms. Never throws. */
-export async function sendEnquiry({ name, email, message, botcheck = '' }, accessKey, fetchImpl = fetch) {
+export async function sendEnquiry({ name, email, message, botcheck = '' }, accessKey, fetchImpl = fetch, timeoutMs = 15000) {
   if (botcheck) return { ok: true, message: SENT }; // honeypot filled: pretend it worked
   if (!accessKey) return { ok: false, message: SEND_FAILED };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetchImpl('https://api.web3forms.com/submit', {
       method: 'POST',
+      signal: controller.signal,
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: accessKey,
@@ -32,5 +35,7 @@ export async function sendEnquiry({ name, email, message, botcheck = '' }, acces
     return res.ok && data.success !== false ? { ok: true, message: SENT } : { ok: false, message: SEND_FAILED };
   } catch {
     return { ok: false, message: SEND_FAILED };
+  } finally {
+    clearTimeout(timer);
   }
 }

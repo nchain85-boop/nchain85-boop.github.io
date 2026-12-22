@@ -53,3 +53,9 @@ test('sendEnquiry refuses when no key is configured', async () => {
   const r = await sendEnquiry(good, '', async () => { throw new Error('should not call'); });
   assert.equal(r.ok, false);
 });
+
+test('sendEnquiry gives up when the service never answers', async () => {
+  const hang = (url, init) => new Promise((_, reject) => init.signal?.addEventListener('abort', () => reject(new Error('aborted'))));
+  const r = await sendEnquiry(good, 'KEY', hang, 20);
+  assert.deepEqual(r, { ok: false, message: SEND_FAILED });
+});

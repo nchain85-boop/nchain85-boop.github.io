@@ -31,10 +31,13 @@ export function initContactForm(form) {
     button.disabled = true;
     button.textContent = 'Sending…';
     status.textContent = '';
+    delete status.dataset.kind;
     const result = await sendEnquiry(values, WEB3FORMS_KEY);
     button.disabled = false;
     button.textContent = 'Send enquiry';
     status.textContent = result.message;
+    status.dataset.kind = result.ok ? 'good' : 'bad';
+    status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     if (result.ok) form.reset();
   });
 }
