@@ -46,3 +46,12 @@ test('neighbours with an unknown slug gives no current project', () => {
 test('neighbours with a single project has no prev or next', () => {
   assert.deepEqual(neighbours([{ slug: 'a' }], 'a'), { prev: null, current: { slug: 'a' }, next: null });
 });
+
+test('paragraphsHtml turns a short title above a sentence into a heading', () => {
+  assert.equal(paragraphsHtml('Pulse <Rest>\nA steady sleep schedule.'), '<h2>Pulse &lt;Rest&gt;</h2><p>A steady sleep schedule.</p>');
+});
+
+test('paragraphsHtml leaves ordinary line breaks alone', () => {
+  assert.equal(paragraphsHtml('It is fast.\nIt is also free to use.'), '<p>It is fast.<br>It is also free to use.</p>');
+  assert.equal(paragraphsHtml('Built with:\nHTML and a little JavaScript.'), '<p>Built with:<br>HTML and a little JavaScript.</p>');
+});

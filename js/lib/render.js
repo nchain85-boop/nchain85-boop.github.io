@@ -45,13 +45,25 @@ export function skeletonCards(n = 3) {
   ).join('');
 }
 
-/** Plain text to paragraphs: blank lines split paragraphs, single line breaks become <br>. */
+/** A short title sitting directly above a full sentence, such as "Pulse Rest" over its description. */
+function isHeading(first, rest) {
+  return first.length <= 60 && !/[.,:;!?]$/.test(first) && rest.length > first.length && /[.!?]$/.test(rest);
+}
+
+/**
+ * Plain text to paragraphs: blank lines split paragraphs, single line breaks become <br>,
+ * and a short title directly above a paragraph becomes a heading.
+ */
 export function paragraphsHtml(text) {
   return String(text ?? '')
     .split(/\r?\n\s*\r?\n/)
     .map((para) => para.trim())
     .filter(Boolean)
-    .map((para) => `<p>${para.split(/\r?\n/).map(esc).join('<br>')}</p>`)
+    .map((para) => {
+      const lines = para.split(/\r?\n/).map((line) => line.trim());
+      const heading = lines.length > 1 && isHeading(lines[0], lines.slice(1).join(' ')) ? lines.shift() : '';
+      return `${heading && `<h2>${esc(heading)}</h2>`}<p>${lines.map(esc).join('<br>')}</p>`;
+    })
     .join('');
 }
 

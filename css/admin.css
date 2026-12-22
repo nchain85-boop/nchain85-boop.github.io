@@ -6,7 +6,7 @@ body.admin { font-size: 16px; }
 .pw-toggle { position: absolute; right: 4px; top: 50%; translate: 0 -50%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
 .admin-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
 .admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 10px; }
-.admin-bar .brand { font-size: 18px; }
+.admin-bar .brand { font-size: 20px; }
 .admin-nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .admin-nav button, .admin-nav a, .linklike {
   font: inherit; font-weight: 600; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
@@ -15,7 +15,7 @@ body.admin { font-size: 16px; }
 .admin-nav [aria-current="page"] { background: var(--bg-2); color: var(--accent); }
 .admin-main { padding-block: 28px 80px; }
 .view h1 { font-size: clamp(30px, 5vw, 44px); margin-bottom: 12px; }
-.view h2 { font-size: 20px; margin-bottom: 10px; }
+.view h2 { font-size: var(--t-sub); margin-bottom: 10px; }
 .narrow { max-width: 560px; }
 .view-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .notice { background: var(--bg-2); border: 1px solid var(--accent); padding: 14px 16px; border-radius: 10px; margin-bottom: 20px; }
@@ -64,7 +64,7 @@ body.admin { font-size: 16px; }
 .drop.over { border-color: var(--accent); background: var(--bg-2); }
 .drop input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .drop input[type="file"]:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 3px; }
-.drop label { cursor: pointer; }
+.drop label { cursor: pointer; display: inline-flex; align-items: center; }
 .shot-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
 .srow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
 .srow img { width: 96px; height: 60px; object-fit: cover; border-radius: 6px; }

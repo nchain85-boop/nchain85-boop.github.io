@@ -9,8 +9,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://aqchfonhuhwfufipohrn.supabase.co; connect-src 'self' https://aqchfonhuhwfufipohrn.supabase.co https://api.web3forms.com; frame-src https:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/syne-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/admin.css">
 <script type="module" src="js/admin/main.js"></script>
@@ -69,7 +69,7 @@
           <p class="err" id="p-slug-err"></p>
         </div>
         <div class="field"><label for="p-summary">One-line summary</label><input id="p-summary" name="summary" maxlength="160"></div>
-        <div class="field"><label for="p-description">Full description</label><textarea id="p-description" name="description" rows="7"></textarea><p class="help">Leave a blank line between paragraphs.</p></div>
+        <div class="field"><label for="p-description">Full description</label><textarea id="p-description" name="description" rows="7"></textarea><p class="help">Leave a blank line between paragraphs. For a heading, put a short title on the line directly above its paragraph.</p></div>
         <div class="field"><label for="p-live">Live site URL</label><input id="p-live" name="live_url" type="url" inputmode="url" placeholder="https://" required><p class="err" id="p-live_url-err"></p></div>
         <label class="switch"><input type="checkbox" id="p-embed" name="embed_enabled" checked><span>Embed works</span></label>
         <p class="help">Turn this off if the preview stays blank. Visitors will see screenshots instead.</p>
@@ -109,7 +109,7 @@
     <h1 id="settings-title">Site text</h1>
     <form id="settings-form" class="aform">
       <div class="field"><label for="s-name">Your name (header and browser tab)</label><input id="s-name" name="display_name"></div>
-      <div class="field"><label for="s-headline">Headline</label><textarea id="s-headline" name="headline" rows="2"></textarea><p class="help">Put the second line, shown in coral, on a new line.</p></div>
+      <div class="field"><label for="s-headline">Headline</label><textarea id="s-headline" name="headline" rows="2"></textarea><p class="help">Put the second line on a new line.</p></div>
       <div class="field"><label for="s-intro">Intro line</label><textarea id="s-intro" name="intro" rows="2"></textarea></div>
       <div class="field"><label for="s-bio">Bio</label><textarea id="s-bio" name="bio" rows="7"></textarea></div>
       <div class="field"><label for="s-skills">What I build with</label><textarea id="s-skills" name="skills" rows="5"></textarea><p class="help">One per line.</p></div>
