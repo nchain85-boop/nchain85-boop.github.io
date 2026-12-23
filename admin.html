@@ -69,6 +69,7 @@
         </div>
         <div class="field"><label for="p-summary">One-line summary</label><input id="p-summary" name="summary" maxlength="160"></div>
         <div class="field"><label for="p-description">Full description</label><textarea id="p-description" name="description" rows="7"></textarea><p class="help">Leave a blank line between paragraphs. For a heading, put a short title on the line directly above its paragraph.</p></div>
+        <div class="field"><label for="p-category">Type</label><select id="p-category" name="category"><option value="">No type</option></select><p class="help">Decides which filter this project appears under on the home page. With no type, it only appears under All.</p></div>
         <div class="field"><label for="p-live">Live site URL</label><input id="p-live" name="live_url" type="url" inputmode="url" placeholder="https://" required><p class="err" id="p-live_url-err"></p></div>
         <label class="switch"><input type="checkbox" id="p-embed" name="embed_enabled" checked><span>Embed works</span></label>
         <p class="help">Turn this off if the preview stays blank. Visitors will see screenshots instead.</p>

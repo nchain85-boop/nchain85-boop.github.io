@@ -23,7 +23,7 @@ body.admin { font-size: 16px; }
 .aform { display: grid; gap: 16px; }
 .aform .field { display: grid; gap: 6px; }
 .aform label { font-weight: 600; }
-.aform input:not([type="checkbox"]):not([type="file"]), .aform textarea {
+.aform input:not([type="checkbox"]):not([type="file"]), .aform textarea, .aform select {
   font: inherit; font-size: 16px; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; width: 100%;
 }
 .aform textarea { resize: vertical; }

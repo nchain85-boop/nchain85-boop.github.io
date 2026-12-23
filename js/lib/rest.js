@@ -24,7 +24,7 @@ export async function fetchPublishedContent({ url, key, fetchImpl = fetch }) {
   };
   const [settings, projects, shots] = await Promise.all([
     get('site_settings?id=eq.1&select=*'),
-    get('projects?published=eq.true&select=id,slug,title,summary,description,live_url,embed_enabled,sort_order'),
+    get('projects?published=eq.true&select=id,slug,title,summary,description,category,live_url,embed_enabled,sort_order'),
     get('project_screenshots?select=project_id,path,alt,sort_order'),
   ]);
   return normalizeLive({ settings: settings[0], projects, shots }, (path) => publicFileUrl(url, path));

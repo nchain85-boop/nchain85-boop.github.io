@@ -39,16 +39,13 @@
   <section id="work" class="work" aria-labelledby="work-title">
     <div class="wrap work-head">
       <h2 id="work-title">Selected work</h2>
-      <div class="rail-ctl">
-        <button type="button" class="round" data-dir="-1" aria-label="Previous project" aria-controls="rail">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <button type="button" class="round" data-dir="1" aria-label="Next project" aria-controls="rail">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
+      <p class="count" role="status"></p>
     </div>
-    <div id="rail" class="rail" tabindex="0" aria-label="Projects" aria-busy="true"></div>
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Show projects by type" hidden></div>
+      <div id="projects" class="grid" aria-busy="true"></div>
+      <button type="button" class="btn btn-ghost more" hidden></button>
+    </div>
     <p class="wrap empty" hidden>Projects coming soon.</p>
   </section>
 

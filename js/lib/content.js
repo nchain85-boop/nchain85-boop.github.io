@@ -1,6 +1,6 @@
 // Content shape shared by live data, the snapshot and every renderer:
 // { source, generatedAt, settings: { display_name, headline, intro, bio, skills, contact_email },
-//   projects: [{ slug, title, summary, description, live_url, embed_enabled, screenshots: [{ url, alt }] }] }
+//   projects: [{ slug, title, summary, description, category, live_url, embed_enabled, screenshots: [{ url, alt }] }] }
 
 export const LIVE_TIMEOUT_MS = 4000;
 
@@ -43,6 +43,7 @@ export function normalizeLive({ settings, projects, shots }, publicUrlFor) {
       title: p.title,
       summary: p.summary ?? '',
       description: p.description ?? '',
+      category: p.category ?? '',
       live_url: p.live_url,
       embed_enabled: Boolean(p.embed_enabled),
       screenshots: shotsByProject.get(p.id) ?? [],

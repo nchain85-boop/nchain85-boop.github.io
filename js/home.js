@@ -1,38 +1,20 @@
 import { loadContent, fetchSnapshotContent } from './lib/content.js';
 import { fetchLiveContent } from './supabase.js';
 import { cardHtml, skeletonCards } from './lib/render.js';
+import { filtersFor, visibleProjects } from './lib/categories.js';
 import { applySettings } from './lib/page.js';
 import { initContactForm } from './contact-form.js';
 
-const rail = document.getElementById('rail');
+const grid = document.getElementById('projects');
 const empty = document.querySelector('.empty');
-const buttons = [...document.querySelectorAll('.rail-ctl button')];
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const filters = document.querySelector('.filters');
+const count = document.querySelector('.count');
+const more = document.querySelector('.more');
 
 document.querySelector('.year').textContent = new Date().getFullYear();
-rail.innerHTML = skeletonCards(3);
+grid.innerHTML = skeletonCards(3);
 // Wire the form first, so it works even while projects are still loading.
 initContactForm(document.getElementById('enquiry'));
-
-function updateButtons() {
-  const max = rail.scrollWidth - rail.clientWidth - 2;
-  buttons[0].disabled = rail.scrollLeft <= 2;
-  buttons[1].disabled = rail.scrollLeft >= max;
-}
-
-function scrollByCard(dir) {
-  const card = rail.querySelector('.card');
-  const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : rail.clientWidth * 0.8;
-  rail.scrollBy({ left: dir * step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-}
-
-buttons.forEach((b) => b.addEventListener('click', () => scrollByCard(Number(b.dataset.dir))));
-rail.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') { e.preventDefault(); scrollByCard(1); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByCard(-1); }
-});
-rail.addEventListener('scroll', updateButtons, { passive: true });
-addEventListener('resize', updateButtons);
 
 const content = await loadContent({ fetchLive: fetchLiveContent, fetchSnapshot: fetchSnapshotContent })
   .catch((err) => {
@@ -42,14 +24,53 @@ const content = await loadContent({ fetchLive: fetchLiveContent, fetchSnapshot: 
 
 applySettings(content.settings);
 
-rail.removeAttribute('aria-busy');
-if (content.projects.length) {
-  rail.innerHTML = content.projects.map(cardHtml).join('');
+grid.removeAttribute('aria-busy');
+const projects = content.projects;
+const options = filtersFor(projects);
+// The chosen type lives in the address, so it can be shared and survives going back from a project.
+const params = new URLSearchParams(location.search);
+let filter = options.some((o) => o.id === params.get('type')) ? params.get('type') : 'all';
+let expanded = params.has('all');
+
+function rememberChoice() {
+  const url = new URL(location.href);
+  url.search = filter !== 'all' ? `?type=${filter}` : expanded ? '?all' : '';
+  history.replaceState(history.state, '', url);
+}
+
+function draw() {
+  const { shown, total, hidden } = visibleProjects(projects, filter, expanded);
+  grid.innerHTML = shown.map(cardHtml).join('');
+  for (const b of filters.children) b.setAttribute('aria-pressed', String(b.dataset.type === filter));
+  count.textContent = hidden ? `Showing ${shown.length} of ${total}` : `${total} project${total === 1 ? '' : 's'}`;
+  more.hidden = !hidden;
+  more.textContent = `Show all ${total} projects`;
+}
+
+if (projects.length) {
+  filters.innerHTML = options.map((o) =>
+    `<button type="button" data-type="${o.id}">${o.label} <span aria-hidden="true">${o.count}</span></button>`).join('');
+  filters.hidden = !options.length;
+  draw();
 } else {
-  rail.innerHTML = '';
-  rail.hidden = true;
-  document.querySelector('.rail-ctl').hidden = true;
+  grid.innerHTML = '';
+  grid.hidden = true;
   empty.hidden = false;
 }
-updateButtons();
 
+filters.addEventListener('click', (e) => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  filter = button.dataset.type;
+  expanded = false;
+  rememberChoice();
+  draw();
+});
+
+more.addEventListener('click', () => {
+  const next = grid.children.length;
+  expanded = true;
+  rememberChoice();
+  draw();
+  grid.children[next]?.querySelector('h3 a').focus({ preventScroll: true });
+});

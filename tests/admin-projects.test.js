@@ -38,7 +38,7 @@ test('projectFromForm trims and fills the slug from the title', () => {
   const r = projectFromForm(form());
   assert.equal(r.ok, true);
   assert.deepEqual(r.value, {
-    title: 'Harbour Coffee', slug: 'harbour-coffee', summary: 's', description: 'd',
+    title: 'Harbour Coffee', slug: 'harbour-coffee', summary: 's', description: 'd', category: '',
     live_url: 'https://harbour.test', embed_enabled: true, published: false,
   });
 });
@@ -59,4 +59,9 @@ test('projectFromForm requires a title', () => {
   const r = projectFromForm(form({ title: '  ' }));
   assert.equal(r.ok, false);
   assert.equal(r.errors.title, 'Give the project a title');
+});
+
+test('projectFromForm keeps a known type and drops an unknown one', () => {
+  assert.equal(projectFromForm(form({ category: 'shops' })).value.category, 'shops');
+  assert.equal(projectFromForm(form({ category: 'nope' })).value.category, '');
 });

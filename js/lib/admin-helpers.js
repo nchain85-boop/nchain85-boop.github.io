@@ -1,4 +1,5 @@
 import { slugify } from './slug.js';
+import { isCategory } from './categories.js';
 
 /** Rows to update when moving projects[index] one place up (-1) or down (+1). */
 export function swapOrder(projects, index, dir) {
@@ -37,6 +38,7 @@ export function projectFromForm(values) {
       slug,
       summary: String(values.summary ?? '').trim(),
       description: String(values.description ?? '').trim(),
+      category: isCategory(values.category) ? values.category : '',
       live_url,
       embed_enabled: Boolean(values.embed_enabled),
       published: Boolean(values.published),

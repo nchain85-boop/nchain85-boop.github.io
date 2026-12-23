@@ -8,6 +8,7 @@ create table if not exists public.projects (
   title text not null,
   summary text not null default '',
   description text not null default '',
+  category text not null default '',
   live_url text not null check (live_url ~* '^https://'),
   embed_enabled boolean not null default true,
   published boolean not null default false,
@@ -15,6 +16,9 @@ create table if not exists public.projects (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Added later: which home page filter a project appears under (ids are in js/lib/categories.js)
+alter table public.projects add column if not exists category text not null default '';
 
 create table if not exists public.project_screenshots (
   id uuid primary key default gen_random_uuid(),

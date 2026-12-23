@@ -20,7 +20,7 @@ function browserFrame(inner) {
   return `<div class="frame"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>${inner}</div>`;
 }
 
-/** A project card for the home page rail. */
+/** A project card for the home page grid. */
 export function cardHtml(project) {
   const shot = project.screenshots?.[0];
   const media = shot

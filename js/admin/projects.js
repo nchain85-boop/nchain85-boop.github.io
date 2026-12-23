@@ -1,6 +1,7 @@
 import { $, onView, showView, setMsg, confirmDelete, ICON_UP, ICON_DOWN } from './ui.js';
 import { esc } from '../lib/esc.js';
 import { slugify } from '../lib/slug.js';
+import { CATEGORIES } from '../lib/categories.js';
 import { SUPABASE_URL } from '../config.js';
 import { publicFileUrl } from '../lib/rest.js';
 import { placeholderHtml } from '../lib/render.js';
@@ -19,6 +20,7 @@ const publicUrl = (path) => publicFileUrl(SUPABASE_URL, path);
 
 export function initProjects(client) {
   sb = client;
+  form().category.append(...CATEGORIES.map((c) => new Option(c.label, c.id)));
   initScreenshots(client);
   onView('projects', loadList);
   onView('edit', (arg) => { if (!arg?.resume) openEditor(arg); });
@@ -135,6 +137,7 @@ function openEditor(project) {
     f.slug.value = editing.slug;
     f.summary.value = editing.summary;
     f.description.value = editing.description;
+    f.category.value = editing.category ?? '';
     f.live_url.value = editing.live_url;
     f.embed_enabled.checked = editing.embed_enabled;
     f.published.checked = editing.published;
@@ -161,6 +164,7 @@ async function onSave(e) {
   const msg = $('#project-form .form-msg');
   const check = projectFromForm({
     title: f.title.value, slug: f.slug.value, summary: f.summary.value, description: f.description.value,
+    category: f.category.value,
     live_url: f.live_url.value, embed_enabled: f.embed_enabled.checked, published: f.published.checked,
   });
   showErrors(check.errors);
