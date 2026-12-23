@@ -5,7 +5,7 @@ const COLOURS = {
   'shixu-shiyang': '#8a3214', lampworks: '#f0b02f', 'seasonal-flow': '#e3a789',
   homepass: '#8fdccf', 'framerate-lab': '#46d3df',
   '3dmodel': '#8a6534', 'autofilm-agent': '#f4c04a', ourwindow: '#d94f78', ravenous: '#d9695b',
-  hamlets: '#5c9130', wffs: '#2f5d50', shampooches: '#a8215b', dcs: '#5a1526',
+  hamlets: '#5c9130', wffs: '#2f5d50', shampooches: '#a8215b', dcs: '#5a1526', cover: '#fff04d',
 };
 /** Finds the colour from the last part of the live address, then from the slug. */
 export function siteColour(project) {

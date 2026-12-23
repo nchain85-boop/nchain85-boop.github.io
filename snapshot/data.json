@@ -1,6 +1,6 @@
 {
   "source": "snapshot",
-  "generatedAt": "2026-12-22T14:00:14.312Z",
+  "generatedAt": "2026-12-23T20:47:35.000Z",
   "settings": {
     "display_name": "Tidewright",
     "headline": "Websites\nthat move.",
@@ -34,6 +34,25 @@
         {
           "url": "snapshot/img/pulse-3.webp",
           "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "cover",
+      "title": "Cover",
+      "summary": "Staff rotas, shift swaps and time off for a café group",
+      "description": "Someone calls in sick and the gap shows in red. The manager asks the best person, they say yes on their phone, and the gap closes.\n\nManager\nA desktop view of who is on today, a rota you can drag shifts around, and time off requests that show which shifts would be left open.\n\nStaff\nA phone app to swap shifts, pick up open ones, ask for time off or call in sick.\n\nThis is a working concept for an invented café group. The people, pay and shifts are made up, and anything you change stays in your browser.",
+      "category": "apps",
+      "live_url": "https://nchain85-boop.github.io/cover/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/cover-1.webp",
+          "alt": "Cover: today's shifts at three cafés, with one gap in red"
+        },
+        {
+          "url": "shots/cover-2.webp",
+          "alt": "Cover: the weekly rota and who could cover a shift"
         }
       ]
     },
@@ -292,44 +311,6 @@
         {
           "url": "shots/great-exhibition-2.webp",
           "alt": "The Great Exhibition: a second view"
-        }
-      ]
-    },
-    {
-      "slug": "autofilm",
-      "title": "AutoFilm",
-      "summary": "One brief in, one short film out",
-      "description": "Write a one-line idea, and a crew of software agents turns it into a script, shot list, storyboards and a finished film, then reviews the result.\n\nThis site\nIt shows finished runs, so you can look through every stage.",
-      "category": "apps",
-      "live_url": "https://nchain85-boop.github.io/Autofilm-agent/",
-      "embed_enabled": true,
-      "screenshots": [
-        {
-          "url": "shots/autofilm-1.webp",
-          "alt": "AutoFilm: the main screen"
-        },
-        {
-          "url": "shots/autofilm-2.webp",
-          "alt": "AutoFilm: a second view"
-        }
-      ]
-    },
-    {
-      "slug": "ourwindow",
-      "title": "OurWindow",
-      "summary": "Shared time for couples in two time zones",
-      "description": "Two clocks side by side, for one person in the UK and one in China, with the hours you're both awake marked in gold.\n\nLittle dates\nTap an hour to plan a call or a coffee, and count down to the next reunion.",
-      "category": "apps",
-      "live_url": "https://nchain85-boop.github.io/Ourwindow/",
-      "embed_enabled": true,
-      "screenshots": [
-        {
-          "url": "shots/ourwindow-1.webp",
-          "alt": "OurWindow: the main screen"
-        },
-        {
-          "url": "shots/ourwindow-2.webp",
-          "alt": "OurWindow: a second view"
         }
       ]
     },
