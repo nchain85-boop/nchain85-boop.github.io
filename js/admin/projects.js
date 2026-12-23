@@ -1,6 +1,8 @@
 import { $, onView, showView, setMsg, confirmDelete, ICON_UP, ICON_DOWN } from './ui.js';
 import { esc } from '../lib/esc.js';
 import { slugify } from '../lib/slug.js';
+import { SUPABASE_URL } from '../config.js';
+import { publicFileUrl } from '../lib/rest.js';
 import { placeholderHtml } from '../lib/render.js';
 import { mapDbError } from '../lib/errors.js';
 import { swapOrder, nextSortOrder, projectFromForm } from '../lib/admin-helpers.js';
@@ -13,7 +15,7 @@ let slugTouched = false;
 let dirty = false;       // unsaved changes in the project form
 
 const form = () => $('#project-form');
-const publicUrl = (path) => sb.storage.from('screenshots').getPublicUrl(path).data.publicUrl;
+const publicUrl = (path) => publicFileUrl(SUPABASE_URL, path);
 
 export function initProjects(client) {
   sb = client;

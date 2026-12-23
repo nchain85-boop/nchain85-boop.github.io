@@ -1,6 +1,8 @@
 import { $, setMsg, confirmDelete, ICON_UP, ICON_DOWN } from './ui.js';
 import { esc } from '../lib/esc.js';
 import { mapDbError } from '../lib/errors.js';
+import { SUPABASE_URL } from '../config.js';
+import { publicFileUrl } from '../lib/rest.js';
 import { compressToWebp, screenshotPath } from '../lib/image.js';
 import { swapOrder, nextSortOrder } from '../lib/admin-helpers.js';
 
@@ -53,7 +55,7 @@ export async function removeAllFiles(projectId) {
 
 function render() {
   $('.shot-list').innerHTML = shots.map((s, i) => `<li class="srow" data-id="${esc(s.id)}">
-    <img src="${esc(bucket().getPublicUrl(s.path).data.publicUrl)}" alt="">
+    <img src="${esc(publicFileUrl(SUPABASE_URL, s.path))}" alt="">
     <div class="alt-field">
       <label for="alt-${esc(s.id)}">Description for screen readers</label>
       <input id="alt-${esc(s.id)}" value="${esc(s.alt)}" placeholder="e.g. Menu page on a phone">

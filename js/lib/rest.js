@@ -7,7 +7,11 @@ export function restHeaders(key) {
   return key.startsWith('eyJ') ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key };
 }
 
+const SITE = 'https://nchain85-boop.github.io/';
+
+/** Paths starting "site/" are pictures kept in this repository; everything else is in Supabase storage. */
 export function publicFileUrl(url, path) {
+  if (path.startsWith('site/')) return SITE + path.slice(5).split('/').map(encodeURIComponent).join('/');
   return `${url}/storage/v1/object/public/screenshots/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
