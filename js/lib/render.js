@@ -1,4 +1,5 @@
 import { esc } from './esc.js';
+import { siteColour } from './site-colour.js';
 
 /** Return the URL only if it is an https:// address, otherwise ''. */
 export function safeUrl(url) {
@@ -27,7 +28,7 @@ export function cardHtml(project) {
     : placeholderHtml(project.title);
   const live = safeUrl(project.live_url);
   const vt = `style="view-transition-name: shot-${esc(project.slug)}"`;
-  return `<article class="card">
+  return `<article class="card" style="--site: ${siteColour(project)}">
   <a class="card-media" href="${projectHref(project.slug)}" tabindex="-1" aria-hidden="true" ${vt}>${browserFrame(media)}</a>
   <h3><a href="${projectHref(project.slug)}">${esc(project.title)}</a></h3>
   <p>${esc(project.summary)}</p>

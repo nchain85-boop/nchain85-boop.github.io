@@ -1,3 +1,2 @@
-Literata (headings) and Hanken Grotesk (text), Latin subsets from Google Fonts.
-Literata is trimmed to the display sizes the site uses (optical size 24 to 72, weight 400 to 500).
-Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+Source Sans 3 (headings and text), Latin subset, variable weight 200 to 900.
+From @fontsource-variable/source-sans-3. Licence: SIL Open Font License, see SourceSans3-LICENSE.txt.
