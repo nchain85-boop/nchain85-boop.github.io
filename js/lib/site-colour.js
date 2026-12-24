@@ -6,6 +6,7 @@ const COLOURS = {
   homepass: '#8fdccf', 'framerate-lab': '#46d3df',
   '3dmodel': '#8a6534', 'autofilm-agent': '#f4c04a', ourwindow: '#d94f78', ravenous: '#d9695b',
   hamlets: '#5c9130', wffs: '#2f5d50', shampooches: '#a8215b', dcs: '#5a1526', cover: '#fff04d',
+  inkmark: '#c3122f', pulseandform: '#d3ec6a', keycraft: '#d6c69d',
 };
 /** Finds the colour from the last part of the live address, then from the slug. */
 export function siteColour(project) {

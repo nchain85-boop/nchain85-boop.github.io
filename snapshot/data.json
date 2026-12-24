@@ -1,6 +1,6 @@
 {
   "source": "snapshot",
-  "generatedAt": "2026-12-23T20:47:35.000Z",
+  "generatedAt": "2026-12-24T00:51:11.000Z",
   "settings": {
     "display_name": "Tidewright",
     "headline": "Websites\nthat move.",
@@ -53,6 +53,63 @@
         {
           "url": "shots/cover-2.webp",
           "alt": "Cover: the weekly rota and who could cover a shift"
+        }
+      ]
+    },
+    {
+      "slug": "inkmark",
+      "title": "Inkmark Studio",
+      "summary": "Try a tattoo on at its real size, then book the artist",
+      "description": "Choose a design, drag it onto the body and size it in centimetres. The price and time follow.\n\nCustomer\nEight original designs, four places on the body, three artists, and a preview of how the ink looks five years on.\n\nStudio\nEach booking arrives as a ticket with the exact placement, skin notes and deposit.\n\nThis is a working concept for an invented business. The people, prices and bookings are made up, and anything you change stays in your browser.",
+      "category": "bookings",
+      "live_url": "https://nchain85-boop.github.io/inkmark/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/inkmark-1.webp",
+          "alt": "Inkmark Studio: placing a design, beside the ticket the artist receives"
+        },
+        {
+          "url": "shots/inkmark-2.webp",
+          "alt": "Inkmark Studio: the wall of original designs"
+        }
+      ]
+    },
+    {
+      "slug": "pulse-and-form",
+      "title": "Pulse & Form",
+      "summary": "Claim your exact spot in a Pilates class",
+      "description": "The studio is drawn as a map. See what each spot is like, tap one and it is yours. Evening classes turn the lights down.\n\nCustomer\nA weekly timetable, class packs, a waiting list, and a reformer you can load with springs.\n\nStudio\nA live roster showing who is where, whose back needs care, and who has arrived.\n\nThis is a working concept for an invented business. The people, prices and bookings are made up, and anything you change stays in your browser.",
+      "category": "bookings",
+      "live_url": "https://nchain85-boop.github.io/pulseandform/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/pulse-and-form-1.webp",
+          "alt": "Pulse & Form: the studio plan by day, with the class roster"
+        },
+        {
+          "url": "shots/pulse-and-form-2.webp",
+          "alt": "Pulse & Form: the same studio lit for an evening class"
+        }
+      ]
+    },
+    {
+      "slug": "keycraft",
+      "title": "Keycraft Lab",
+      "summary": "Build a keyboard, and hear it before you buy",
+      "description": "Swap the theme, case and switches. The price, weight and sound change with each choice.\n\nCustomer\nType on it with your own keyboard, press a switch cut in half, or start from a finished build.\n\nWorkshop\nA build sheet lists every part, and the customer can follow each step.\n\nThis is a working concept for an invented business. The people, prices and bookings are made up, and anything you change stays in your browser.",
+      "category": "shops",
+      "live_url": "https://nchain85-boop.github.io/keycraft/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/keycraft-1.webp",
+          "alt": "Keycraft Lab: the keyboard builder, beside the workshop build sheet"
+        },
+        {
+          "url": "shots/keycraft-2.webp",
+          "alt": "Keycraft Lab: inside a switch, at the moment it registers"
         }
       ]
     },
