@@ -1,3 +1,3 @@
 #!/bin/sh
-# Tests, then bundles. The result in dist/ is what the page runs.
-set -e; cd "$(dirname "$0")"; npm test --silent > /tmp/t.log 2>&1 || { cat /tmp/t.log; exit 1; }; rm -rf dist; npx esbuild js/app.js --bundle --splitting --format=esm --target=es2022 --minify --outdir=dist --log-level=warning; npx esbuild dev/dev.js --bundle --format=esm --target=es2022 --minify --outfile=dist/dev.js --log-level=warning
+# Tests, then bundles. V stamps every address, so browsers fetch the new files after a change. The result in dist/ is what the page runs.
+set -e; cd "$(dirname "$0")"; npm test --silent > /tmp/t.log 2>&1 || { cat /tmp/t.log; exit 1; }; rm -rf dist; V=$(cat js/*.js js/lib/*.js css/*.css data/* light/* tex/* | sha256sum | cut -c1-10); sed -i -E "s#(dist/app\.js|css/fonts\.css|css/site\.css)(\?v=[0-9a-f]*)?\"#\1?v=$V\"#g" index.html; npx esbuild js/app.js --bundle --splitting --format=esm --target=es2022 --define:BUILD=\"$V\" --minify --outdir=dist --log-level=warning; npx esbuild dev/dev.js --bundle --format=esm --target=es2022 --define:BUILD=\"$V\" --minify --outfile=dist/dev.js --log-level=warning
