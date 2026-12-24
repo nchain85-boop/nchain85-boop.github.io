@@ -27,6 +27,12 @@ canvas:active{cursor:grabbing}
 .on canvas{opacity:1}
 #wait{position:fixed;inset:0;display:grid;place-content:center;font-size:28px}
 .on #wait,.flat #wait{display:none}
+#hear{position:fixed;z-index:4;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;visibility:hidden}
+.on #hear{visibility:visible}.on.inland #hear{visibility:hidden}
+#clock,#sound{display:grid;place-items:center;min-height:46px;padding:0 13px 2px;background:var(--board);border:2px solid var(--ink)}
+#clock{font-variant-numeric:tabular-nums;font-weight:800;min-width:74px}
+#sound{margin-left:-2px;cursor:pointer}#sound:hover{background:#fff}#sound[aria-pressed=true]{background:var(--sea);color:#fff}
+:lang(zh-Hans) #sound{font-size:16px}
 main{position:relative;z-index:1;pointer-events:none}
 .sec{height:165svh}
 .arrive{height:200svh}
@@ -113,6 +119,7 @@ footer{background:var(--ink);color:#fff;padding:26px 0 max(26px,env(safe-area-in
 
 @media (min-width:900px){.hold{padding-left:max(4vw,28px);padding-bottom:max(4vw,28px)}header{padding-left:max(4vw,28px);padding-right:max(4vw,28px)}.arrive .hold{padding-top:92px}}
 @media (max-width:760px){
+  #hear{bottom:auto;top:max(66px,calc(env(safe-area-inset-top) + 54px));right:14px}#sound{margin:0}#clock{display:none}
   body{font-size:20px}
   nav a:not(.go){display:none}
   .brand{font-size:29px}

@@ -6,7 +6,7 @@ from kit import *; import kit, models, quay
 from mathutils import Vector
 import cargo, math
 G, SZ, SPP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); ONLY = sys.argv[4] if len(sys.argv) > 4 else None; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); RAW = OUT + '/raw'; os.makedirs(RAW, exist_ok=True); t0 = time.time(); clear()
-IDS = ['hull', 'hullb', 'gloss', 'varnish', 'wood', 'rope', 'rubber', 'iron', 'letter', 'brass', 'steel', 'coat', 'pipe', 'icing', 'sponge', 'jam', 'cherry', 'leaf', 'stone', 'tar', 'slate', 'pane', 'bulb', 'sand', 'pebble', 'star', 'weed', 'gull', 'cloth', 'tint', 'board', 'brick', 'shade', 'glow', 'neon', 'pixel', 'dot']
+IDS = ['hull', 'hullb', 'gloss', 'varnish', 'wood', 'rope', 'rubber', 'iron', 'letter', 'brass', 'steel', 'coat', 'pipe', 'icing', 'sponge', 'jam', 'cherry', 'leaf', 'stone', 'tar', 'slate', 'pane', 'bulb', 'sand', 'pebble', 'star', 'weed', 'gull', 'cloth', 'tint', 'board', 'brick', 'shade', 'glow', 'neon', 'pixel', 'dot', 'fur', 'skin', 'oil', 'knit']
 TINY = {'weed', 'pebble', 'pipe', 'rope', 'cherry', 'leaf', 'star', 'bulb', 'rubber', 'gull', 'dot', 'neon', 'glow', 'brass', 'shade'}
 SIGN = 'fonts/sign.ttf'; up = lambda ps, y: [q.move(0, y, 0) for q in ps]; EXTRA = {}; AT = {}; LAMP = {}
 def hull(kind, cargos):
@@ -16,9 +16,10 @@ def hull(kind, cargos):
 if G in ('tub', 'barge'):
     base, ex, DY = hull(G, {'freshcoat': (None, 512), 'nightshift': (cargo.store, 768), 'wideshade': (cargo.lamp, 512), 'mine': (0, 512)} if G == 'tub' else {'cover': (cargo.cover, 768), 'halfwall': (cargo.flat, 1024), 'thecore': (cargo.core, 512), 'keycraft': (cargo.keyboard, 768)}); AT = {'thecore': {'n1': (0, .15, 0), 'n2': (0, .3, 0), 'n3': (0, .45, 0), 'n4': (0, .95, 0)}, 'mine': {'orb': (2.0, DY + .98, 0)}}; LAMP = {'nightshift': ((0, DY + 2.0, .1), 70, (.85, .93, 1)), 'halfwall': ((.34, DY + 1.85, -.98), 34, (1, .7, .4))}
 elif G == 'bay': base = quay.wall() + quay.weed() + quay.shore(); DY = 0; ex = {'shed': quay.ironwork(SIGN) + quay.shed(SIGN) + quay.anchor(), 'loft': quay.loft(), 'smokehouse': quay.smokehouse()}; EXTRA = {'shed': 1024, 'loft': 768, 'smokehouse': 768}; LAMP = {'shed': ((-.55, quay.TOP + 2.12, quay.SHED['z'] - 1.2), 230, (1, .66, .34))}
+elif G == 'small': import small, people; base = []; DY = 0; ms = small.MAKE[ONLY](); own = {'', 'jumper'} if ONLY == 'person' else {q.node for q in ms}; ex = {ONLY: [q for q in ms if q.node in own], **{n: [q for q in ms if q.node == n] for n in sorted({q.node for q in ms} - own)}}; EXTRA = {}
 elif G == 'sand': base = quay.sand(); DY = 0; ex = {'clear': [], 'tub': [], 'barge': [], 'slip': []}
 elif G == 'slip': base = quay.slip(); DY = 0; H = models.boat('tub')[0]; ex = {'ribs': [q.tag('ribs') for q in cargo.ribs(H)] + cargo.cradle(H)}; EXTRA = {'ribs': 64}; [setattr(q, 'v', q.rot(y=math.pi / 2).rot(x=.30).move(0, 2.35, -4.2).v) for q in ex['ribs']]
-ctx = {'wall': quay.wall() if G != 'slip' else [], 'floor': quay.sand() if G != 'sand' else []}
+ctx = {'wall': quay.wall() if G not in ('slip', 'small') else [], 'floor': quay.sand() if G not in ('sand', 'small') else []}
 if G == 'sand': ctx['tub'] = models.boat('tub')[2]; ctx['barge'] = models.boat('barge')[2]; ctx['slip'] = quay.slip()
 if G == 'bay': ctx['wall'] = []
 for v, at in AT.items():
@@ -45,7 +46,7 @@ def build(ms, name, alltiny=False):
         out['tiny' if t else 'map'] = bpy.context.view_layer.objects.active
     out['nodes'] = nodes; return out
 things = lambda d: [o for k, o in d.items() if k != 'nodes']
-B = build(base, G); X = {n: build(ms, n, n == 'ribs') for n, ms in ex.items() if ms}; C = {n: build(ms, 'c' + n) for n, ms in ctx.items() if ms}
+B = build(base, G); X = {n: build(ms, n, n == 'ribs' or G == 'small') for n, ms in ex.items() if ms}; C = {n: build(ms, 'c' + n) for n, ms in ctx.items() if ms}
 if G in ('tub', 'barge'):
     for d in [B, *X.values()]:
         for o in things(d): o.location = (0, 0, .55)
@@ -93,7 +94,7 @@ def unwrap(o, SZ, far):
     for n, k in (('slate', .6), ('iron', .7), ('coat', 1.3)): W[mid == IDS.index(n)] *= k
     u = np.empty(len(me.loops) * 2, 'f4'); me.uv_layers['light'].data.foreach_get('uv', u); u = u.reshape(-1, 2); q = np.empty(len(u)); q[np.concatenate([np.arange(a, a + n) for a, n in zip(ls, lt)])] = np.repeat(W, lt); me.uv_layers['light'].data.foreach_set('uv', (u * q[:, None]).astype('f4').ravel())
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(rotate=False, scale=True, margin_method='FRACTION', margin=1.3 / SZ, shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT')
-def pack(o, tiny, nodes, at, lit, k):
+def pack(o, tiny, nodes, at, lit, k, skin=None):
     me = o.data; me.calc_loop_triangles(); T = np.empty(len(me.loop_triangles) * 3, 'i4'); me.loop_triangles.foreach_get('loops', T); pi = np.empty(len(me.loop_triangles), 'i4'); me.loop_triangles.foreach_get('polygon_index', pi); nl = len(me.loops); li = np.empty(nl, 'i4'); me.loops.foreach_get('vertex_index', li); co = np.empty(len(me.vertices) * 3, 'f4'); me.vertices.foreach_get('co', co); co = UNB(co.reshape(-1, 3)); no = np.empty(nl * 3, 'f4'); me.corner_normals.foreach_get('vector', no); no = UNB(no.reshape(-1, 3)); at_ = {}
     for n in ('mid', 'node', 'key'): a = np.empty(len(me.polygons), 'i4'); me.attributes[n].data.foreach_get('value', a); z = np.zeros(nl, 'i4'); z[T] = np.repeat(a[pi], 3); at_[n] = z
     col = np.empty(len(me.vertices) * 4, 'f4'); me.color_attributes['Col'].data.foreach_get('color', col); col = srgbw(col.reshape(-1, 4)[:, :3]); uv = np.zeros((nl, 2), 'f4')
@@ -107,6 +108,7 @@ def pack(o, tiny, nodes, at, lit, k):
         e['p'] = add(np.c_[(P - lo_) / sp_ * 65535 + .5, at_['key'][ix]].astype('u2')); e['q'] = add(np.c_[np.round(no[ix] * 127), np.zeros(len(P))].astype('i1')); e['c'] = add(np.c_[np.clip(col[li[ix]] * 255 + .5, 0, 255), at_['mid'][ix]].astype('u1'))
         if tiny: e['l'] = add(np.c_[np.sqrt(np.clip(lit[li[ix]] / k, 0, 1)) * 255 + .5, np.zeros(len(P))].astype('u1'))
         else: e['u'] = add((np.clip(uv[ix], 0, 1) * 65535 + .5).astype('u2'))
+        if skin: bi, bw = skin(co[li[ix]]); e['bi'] = add(bi.astype('u1')); e['bw'] = add(bw.astype('u1'))
         e['x'] = add(X_.astype('u4')); out.append(e); print('  ', name, kindname(tiny), len(ix), 'verts', len(X_) // 3, 'tris', flush=True)
     return out
 kindname = lambda t: 'tiny' if t else 'map'
@@ -115,6 +117,11 @@ def write(name, parts, **kw):
     open(f'{RAW}/{name}.bin', 'wb').write(bytes(blob)); json.dump(dict(parts=parts, y=round(float(DY), 4), **kw), open(f'{RAW}/{name}.json', 'w')); print('DONE', name, len(blob) >> 10, 'KB raw', round(time.time() - t0), 's', flush=True); blob = bytearray()
 def hide(d, h):
     for o in things(d): o.hide_render = h
+if G == 'small': # things small enough to carry their light in their corners: a lamp post, the cat, the people
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0)); g_ = bpy.context.active_object; g_.data.materials.append(MAT); parts = []
+    for n in X: # clothes are lit on the bare figure, and the figure without them, since not everybody wears everything
+        d = X[n]['tiny']; [hide(X[m], m not in (n, ONLY)) for m in X]; q = bake(d, True, 0); k = float(np.percentile(q.max(-1), 99.7)); parts += pack(d, True, X[n]['nodes'], {}, q, k, small.SKIN.get(ONLY))
+    write(ONLY, parts, **small.MORE.get(ONLY, {})); sys.exit()
 os.makedirs(OUT + '/light', exist_ok=True); far = 'sand' if G == 'sand' else 'quay' if G in ('bay', 'slip') else ''
 if 'map' in B: unwrap(B['map'], SZ, far)
 ks = {}; lit = None

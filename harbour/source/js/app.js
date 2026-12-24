@@ -7,10 +7,12 @@ import { loadContent, fetchSnapshotContent } from './lib/content.js';
 import { sendEnquiry } from './lib/contact.js';
 import { fetchLiveContent } from './supabase.js';
 import { WEB3FORMS_KEY } from './config.js';
+import { clock } from './day.js';
+import { Sound } from './sound.js';
 const $ = (i) => document.getElementById(i), $$ = (s, e = document) => [...e.querySelectorAll(s)], el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); e.append(...c); return e; };
 const Q = new URLSearchParams(location.search), n = FLEET.length, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = Q.has('small') || Math.min(innerWidth, innerHeight) < 600, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private browsing */ } }, del(k) { try { localStorage.removeItem(k); } catch { /* same */ } } };
-let lang = Q.get('lang') === 'zh' || (!Q.has('lang') && store.get('tw-lang') === 'zh') ? 'zh' : 'en', w = null, projects = listFor(), filter = 'all';
+let lang = Q.get('lang') === 'zh' || (!Q.has('lang') && store.get('tw-lang') === 'zh') ? 'zh' : 'en', w = null, projects = listFor(), filter = 'all', din = null, told = '';
 const UP = /\/harbour\//.test(location.pathname) ? '../' : ''; // the backup list lives at the top of the site, one folder up while this is a test page
 const t = (k) => WORDS[k][lang === 'zh' ? 1 : 0];
 
@@ -20,7 +22,7 @@ NEEDS.forEach((k) => $('needs').append(el('label', {}, el('input', { type: 'chec
 PAINTS.forEach((p, i) => $('pots').append(el('label', { style: `background:${p[2]}` }, el('input', { type: 'radio', name: 'paint', value: i, 'data-pot': i }))));
 
 function speak() {
-  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'; document.title = t('title'); $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-t-label]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.tLabel))); $$('[data-boat]').forEach((e) => { const [i, j] = e.dataset.boat.split(':'); e.textContent = FLEET[i][lang][j]; }); $$('[data-pot]').forEach((e) => e.setAttribute('aria-label', PAINTS[e.dataset.pot][lang === 'zh' ? 1 : 0])); $$('#boats .act').forEach((a, i) => a.setAttribute('aria-label', `${t('open')}: ${FLEET[i].title} (${t('newtab')})`)); $('lang').textContent = lang === 'zh' ? 'English' : '中文'; $('lang').lang = lang === 'zh' ? 'en' : 'zh-Hans'; list(); step(); if (Object.keys(shown).length) errors(shown); measure();
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'; document.title = t('title'); $$('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $$('[data-t-label]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.tLabel))); $$('[data-boat]').forEach((e) => { const [i, j] = e.dataset.boat.split(':'); e.textContent = FLEET[i][lang][j]; }); $$('[data-pot]').forEach((e) => e.setAttribute('aria-label', PAINTS[e.dataset.pot][lang === 'zh' ? 1 : 0])); $$('#boats .act').forEach((a, i) => a.setAttribute('aria-label', `${t('open')}: ${FLEET[i].title} (${t('newtab')})`)); $('lang').textContent = lang === 'zh' ? 'English' : '中文'; hearing(); $('lang').lang = lang === 'zh' ? 'en' : 'zh-Hans'; list(); step(); if (Object.keys(shown).length) errors(shown); measure();
 }
 $('lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; store.set('tw-lang', lang); speak(); });
 
@@ -47,26 +49,29 @@ F.addEventListener('submit', async (ev) => {
   if (Object.keys(e).length) { if (e.needs) { at = 0; step(); } errors(e); (e.needs ? $$('[name=needs]', F)[0] : field(['about', 'person', 'email'].find((k) => e[k]))).focus({ preventScroll: true }); return; }
   const N = $('next'); if (N.disabled) return; N.disabled = true; $('back').disabled = true; N.textContent = t('sending'); const r = await sendEnquiry({ name: b.person, email: b.email, message: message(b, lang), botcheck: field('botcheck').value }, WEB3FORMS_KEY); N.disabled = $('back').disabled = false;
   if (!r.ok) { step(); $('e-send').textContent = t('failed'); $('e-send').hidden = false; $('e-send').scrollIntoView({ block: 'nearest' }); return; }
-  sent = true; store.del(KEY); step(); $('sent').focus({ preventScroll: true }); w?.launch();
+  sent = true; store.del(KEY); step(); $('sent').focus({ preventScroll: true }); w?.launch(); if (din?.on) din.horn();
 });
 $('again').addEventListener('click', () => { b = blank(); at = 0; sent = false; shown = {}; if (w) { w.gone = false; w.mine && (w.mine.slide = 0); } fill(); read(); errors({}); step(); $$('[name=needs]', F)[0].focus({ preventScroll: true }); });
 
-// ---- where we are
+// ---- where we are, what time it is there and what it sounds like
+function hearing() { const on = !!din?.on; $('sound').setAttribute('aria-pressed', String(on)); $('sound').textContent = t(on ? 'hush' : 'hear'); }
+$('sound').addEventListener('click', () => { try { din ??= new Sound(); din.set(!din.on); } catch { $('hear').hidden = true; } hearing(); }); document.addEventListener('visibilitychange', () => { if (din?.on) { if (document.hidden) din.c.suspend(); else din.c.resume(); } });
+function ambient(dt) { const c = clock(w.hour); if (c !== told) { told = c; $('clock').textContent = c; } din?.step(dt, w.mood); }
 let tops = [], ashore = 1e9; function measure() { const y = scrollY; tops = $$('.sec').map((s) => s.getBoundingClientRect().top + y); ashore = document.querySelector('.ashore').getBoundingClientRect().top + y; }
-function follow() { if (!w) return; const p = place(sectionAt(tops, scrollY), n); if (calm) p.k = Math.round(p.k); w.at = p; w.want = -.3 + (1.85 + .3) * p.tide; }
+function follow() { document.body.classList.toggle('inland', scrollY > ashore - innerHeight * .6); if (!w) return; const p = place(sectionAt(tops, scrollY), n); if (calm) p.k = Math.round(p.k); w.at = p; w.want = -.3 + (1.85 + .3) * p.tide; }
 let ctx; function tick(c) { try { ctx ??= new AudioContext(); const T = ctx.currentTime, k = c === 64 ? .7 : 1 + (c % 7) * .03; for (const [f, g, d] of [[1900 * k, .10, .018], [310 * k, .16, .06]]) { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, T); o.frequency.exponentialRampToValueAtTime(f * .55, T + d); a.gain.setValueAtTime(g, T); a.gain.exponentialRampToValueAtTime(.0008, T + d); o.connect(a).connect(ctx.destination); o.start(T); o.stop(T + d + .01); } } catch { /* silent is fine */ } }
 
 async function harbour() {
   const flat = (why) => { document.body.classList.add('flat'); $$('.shot').forEach((i) => { i.src = i.dataset.src; }); $$('.need3d').forEach((e) => { e.hidden = true; }); document.querySelector('.arrive .lead').after(el('img', { class: 'shot', src: 'stills/harbour.jpg', alt: t('harbour'), width: 900, height: 600 }), el('p', { class: 'note', 'data-t': 'flat' }, t('flat')), UP && why ? el('p', { class: 'note' }, `Test page note: ${why}`) : ''); w = null; measure(); };
   if (Q.has('flat')) return flat(); if (typeof DecompressionStream === 'undefined') return flat('this browser is too old to unpack the models'); if (!document.createElement('canvas').getContext('webgl2')) return flat('3D graphics (WebGL 2) are switched off or missing in this browser');
-  const canvas = $('c'); let W; try { const { World } = await import('./world.js'); W = new World(canvas, { small }); W.calm = calm; follow(); await W.first(); } catch (e) { console.warn(e); return flat(String(e?.message || e).slice(0, 200)); } w = window.harbour = W; w.onkey = tick; w.setMine(build(b));
+  const canvas = $('c'); let W; try { const { World } = await import('./world.js'); W = new World(canvas, { small }); W.calm = calm; follow(); await W.first(); } catch (e) { console.warn(e); return flat(String(e?.message || e).slice(0, 200)); } w = window.harbour = W; w.onkey = tick; w.onmeow = () => din?.on && din.meow(); w.onknock = () => { const m = w.life.people.find((q) => q.o.does === 'hammer'); if (din?.on && m?.g.visible) din.knock(); }; w.setMine(build(b));
   const fit = () => w.size(canvas.clientWidth, canvas.clientHeight, Math.min(devicePixelRatio, small ? 1.75 : 1.5)); fit(); follow(); w.tide = w.want; w.jump = true; let cw = innerWidth; addEventListener('resize', () => { if (small && innerWidth === cw) return; cw = innerWidth; fit(); });
   canvas.addEventListener('webglcontextlost', (e) => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload());
   let d = null; canvas.addEventListener('pointerdown', (e) => { d = { x: e.clientX, l: w.wlook[0], far: 0 }; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => { if (!d) { if (e.pointerType === 'mouse') canvas.style.cursor = w.pick(e.clientX, e.clientY) ? 'pointer' : ''; return; } const x = e.clientX - d.x; d.far = Math.max(d.far, Math.abs(x)); if (d.far > 6) w.wlook[0] = clamp(d.l - x / innerWidth * 1.7, -1, 1); });
-  canvas.addEventListener('pointerup', (e) => { const was = d; d = null; if (!was || was.far > 6) return; const h = w.pick(e.clientX, e.clientY); if (!h) return; if (h.who === 'mine') { $('yours').scrollIntoView(); return; } const here = Math.round(w.at.from + w.at.k) - 2; if (here === h.who || (h.who === 0 && here < 0 && h.cargo)) w.act(h.who, h.p); else $(FLEET[h.who].id).scrollIntoView(); }); canvas.addEventListener('pointercancel', () => { d = null; });
-  if (Q.has('hold')) { w.hold = true; await w.rest(); w.step(.016); w.draw(); document.body.classList.add('on'); w.set = 1; return; }
-  w.step(.016); w.draw(); document.body.classList.add('on'); w.rest(); let p = 0, slow = 0, k = 0, on = 0; const f = (now) => { requestAnimationFrame(f); if (document.hidden || scrollY > ashore + 4) { p = 0; return; } const dt = p ? (now - p) / 1000 : .016; p = now; on += Math.min(dt, .05); if (calm) { w.step(0); } else w.step(Math.min(dt, .05)); w.draw(); if (on > 1.5 && dt < .4) { slow += dt; if (++k === 40) { if (slow / k > .030 && w.scale > .5) { w.scale *= .82; fit(); } slow = k = 0; } } }; requestAnimationFrame(f);
+  canvas.addEventListener('pointerup', (e) => { const was = d; d = null; if (!was || was.far > 6) return; const h = w.pick(e.clientX, e.clientY); if (!h) return; if (h.who === 'cat') { w.life.pet(); return; } if (h.who === 'mine') { $('yours').scrollIntoView(); return; } const here = Math.round(w.at.from + w.at.k) - 2; if (here === h.who || (h.who === 0 && here < 0 && h.cargo)) w.act(h.who, h.p); else $(FLEET[h.who].id).scrollIntoView(); }); canvas.addEventListener('pointercancel', () => { d = null; });
+  if (Q.has('hold')) { w.hold = true; await w.rest(); w.step(.016); ambient(0); w.draw(); document.body.classList.add('on'); w.set = 1; return; }
+  w.step(.016); w.draw(); document.body.classList.add('on'); w.rest(); let p = 0, slow = 0, k = 0, on = 0; const f = (now) => { requestAnimationFrame(f); if (document.hidden || scrollY > ashore + 4) { p = 0; return; } const dt = p ? (now - p) / 1000 : .016; p = now; on += Math.min(dt, .05); if (calm) { w.step(0); } else w.step(Math.min(dt, .05)); ambient(Math.min(dt, .05)); w.draw(); if (on > 1.5 && dt < .4) { slow += dt; if (++k === 40) { if (slow / k > .030 && w.scale > .5) { w.scale *= .82; fit(); } slow = k = 0; } } }; requestAnimationFrame(f);
 }
 addEventListener('scroll', () => { follow(); }, { passive: true }); addEventListener('resize', () => { measure(); follow(); }); addEventListener('pageshow', (e) => { if (e.persisted) { measure(); follow(); if (w) w.jump = true; } });
 fill(); speak(); errors({}); document.fonts?.ready.then(measure); harbour();

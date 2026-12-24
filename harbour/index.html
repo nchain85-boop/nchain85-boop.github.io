@@ -11,9 +11,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/alumni-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=547493c0a1">
-<link rel="stylesheet" href="css/site.css?v=547493c0a1">
-<script type="module" src="dist/app.js?v=547493c0a1"></script>
+<link rel="stylesheet" href="css/fonts.css?v=26974b37b5">
+<link rel="stylesheet" href="css/site.css?v=26974b37b5">
+<script type="module" src="dist/app.js?v=26974b37b5"></script>
 </head>
 <body>
 <a class="skip" href="#projects" data-t="skip">Skip to the project list</a>
@@ -22,12 +22,13 @@
   <nav aria-label="Main"><a href="#projects" data-t="work">Projects</a><a href="#about" data-t="about">About</a><a class="go" href="#yours" data-t="start">Start a project</a></nav>
   <button type="button" id="lang" lang="zh-Hans">中文</button>
 </header>
-<canvas id="c" role="img" data-t-label="harbour" aria-label="A working harbour in 3D. Seven boats are moored along a stone quay, each carrying a project."></canvas>
+<canvas id="c" role="img" data-t-label="harbour" aria-label="A working harbour in 3D, from dawn to a rainy night. Seven boats are moored along a stone quay, each carrying a project, and a ginger cat keeps you company."></canvas>
+<div id="hear"><time id="clock" aria-hidden="true">05:42</time><button type="button" id="sound" aria-pressed="false">Play sound</button></div>
 <p id="wait" data-t="wait">Opening the harbour</p>
 <main id="top">
   <section class="sec arrive" aria-labelledby="h1"><div class="hold">
     <div class="lead"><h1 id="h1"><span data-t="h1a">Websites</span> <span data-t="h1b">that move.</span></h1></div>
-    <div class="board first"><p data-t="intro">I design and build websites and web apps, for one shop or a whole company.</p><p class="tide" data-t="scroll">Scroll to bring in the tide</p></div>
+    <div class="board first"><p data-t="intro">I design and build websites and web apps, for one shop or a whole company.</p><p class="tide" data-t="scroll">Scroll to start the day</p></div>
   </div></section>
   <section class="sec fleet" aria-labelledby="h-fleet"><div class="hold"><div class="board"><h2 id="h-fleet" data-t="fleetH">Each boat carries a finished project</h2><p data-t="fleetP">Tap what’s on deck to try a little of it, then open the real site. The brands and people are invented, and every site works.</p></div></div></section>
   <div id="boats"></div>

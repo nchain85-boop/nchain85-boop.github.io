@@ -6,7 +6,7 @@ for (const f of readdirSync('raw').filter((f) => f.endsWith('.json'))) {
   for (const p of m.parts) {
     const X = new Uint32Array(b.buffer.slice(b.byteOffset + p.x, b.byteOffset + p.x + p.i * 4)), [map, count] = E.reorderMesh(X, true, true); // also renumbers X
     const stream = (o, size) => { const s = b.subarray(o, o + p.n * size), d = new Uint8Array(count * size); for (let i = 0; i < p.n; i++) if (map[i] !== 0xffffffff) d.set(s.subarray(i * size, i * size + size), map[i] * size); return put(E.encodeVertexBuffer(d, count, size)); };
-    p.p = stream(p.p, 8); p.q = stream(p.q, 4); p.c = stream(p.c, 4); if (p.tiny) p.l = stream(p.l, 4); else p.u = stream(p.u, 4); p.n = count; const w = p.w = count < 65536 ? 2 : 4; p.x = put(E.encodeIndexBuffer(new Uint8Array((w === 2 ? Uint16Array.from(X) : X).buffer), p.i, w));
+    p.p = stream(p.p, 8); p.q = stream(p.q, 4); p.c = stream(p.c, 4); if (p.tiny) p.l = stream(p.l, 4); else p.u = stream(p.u, 4); if (p.bi) { p.bi = stream(p.bi, 4); p.bw = stream(p.bw, 4); } p.n = count; const w = p.w = count < 65536 ? 2 : 4; p.x = put(E.encodeIndexBuffer(new Uint8Array((w === 2 ? Uint16Array.from(X) : X).buffer), p.i, w));
   }
   const z = gzipSync(Buffer.concat(out), { level: 9 }); writeFileSync(`data/${n}.bin.gz`, z); writeFileSync(`data/${n}.json`, JSON.stringify(m)); all += z.length; console.log(n.padEnd(12), (b.length >> 10) + ' KB', '->', (z.length >> 10) + ' KB');
 }

@@ -5,7 +5,7 @@ export const WORDS = {
   work: ['Projects', '项目'], about: ['About', '关于'], start: ['Start a project', '开始一个项目'],
   h1a: ['Websites', '会动的'], h1b: ['that move.', '网站。'],
   intro: ['I design and build websites and web apps, for one shop or a whole company.', '我设计并开发网站和网页应用，小到一家店，大到整个公司。'],
-  see: ['See the projects', '看看项目'], scroll: ['Scroll to bring in the tide', '向下滚动，潮水就会涨起来'],
+  see: ['See the projects', '看看项目'], scroll: ['Scroll to start the day', '向下滚动，开始这一天'],
   fleetH: ['Each boat carries a finished project', '每艘船都载着一个完成的项目'],
   fleetP: ['Tap what’s on deck to try a little of it, then open the real site. The brands and people are invented, and every site works.', '点一下甲板上的东西先体验一下，再打开真正的网站。品牌和人物都是虚构的，但每个网站都能用。'],
   open: ['Open the site', '打开网站'], newtab: ['opens in a new tab', '在新标签页打开'],
@@ -21,8 +21,9 @@ export const WORDS = {
   aboutH: ['About Tidewright', '关于 Tidewright'], aboutP: ['Tidewright is Nigel’s web design studio in the UK. I take on small shops, larger companies and web applications, anywhere in the world.', 'Tidewright 是 Nigel 在英国的网页设计工作室。小店、较大的公司、网页应用都接，客户在哪里都可以。'],
   aboutP2: ['Most projects here have two sides: what a customer uses, and the screens the owner runs the business from. This harbour was modelled in 3D for this page.', '这里的多数项目都有两面：顾客使用的一面，和店主用来经营的一面。这个港口是专门为这个页面制作的 3D 模型。'],
   ready: ['Have something in mind?', '有想法了吗？'],
+  hear: ['Play sound', '播放声音'], hush: ['Mute', '静音'],
   wait: ['Opening the harbour', '港口正在打开'], flat: ['This device can’t show the 3D harbour, so here it is in pictures.', '这台设备无法显示 3D 港口，所以这里用图片展示。'],
-  harbour: ['A working harbour in 3D. Seven boats are moored along a stone quay, each carrying a project.', '一座 3D 港口。七艘船停靠在石砌码头边，每艘载着一个项目。'],
+  harbour: ['A working harbour in 3D, from dawn to a rainy night. Seven boats are moored along a stone quay, each carrying a project, and a ginger cat keeps you company.', '一个 3D 港口，从清晨到雨夜。七艘船停在石头码头边，每艘载着一个项目，还有一只橘猫陪着你。'],
 };
 /** Chinese for the one-line summaries in the admin page. A project without one is shown in the language it was written in. */
 export const SUMMARY_ZH = {
