@@ -3,6 +3,8 @@
 The new Tidewright portfolio, still a test page. It isn't linked from the live site and search engines are asked to skip it.
 
 - Seven boats each carry a finished project. Scrolling brings the tide in and walks along the quay.
+- Scrolling is also one day: dawn at the top, a rainy night by the last boats, morning again when a boat launches. The hours are in `source/js/day.js`. A cat follows along (`life.js`, `rig.js`) and people work on the quay.
+- Sound is off until tapped, and is made in the browser (`sound.js`), so there are no recordings to license.
 - Tapping what is on deck does something. "Open the site" opens the real project.
 - At the slipway a visitor builds a boat, and sending it sends the enquiry through the same service as the live site.
 - The project list reads the same admin page as the live site. The boats themselves are set in `source/js/fleet.js`.
