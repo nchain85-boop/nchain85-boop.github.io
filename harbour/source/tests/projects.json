@@ -1,0 +1,451 @@
+{
+  "source": "snapshot",
+  "generatedAt": "2026-12-24T00:51:11.000Z",
+  "settings": {
+    "display_name": "Tidewright",
+    "headline": "Websites\nthat move.",
+    "intro": "I design and build fast, polished websites and web apps.",
+    "bio": "",
+    "skills": [],
+    "contact_email": ""
+  },
+  "projects": [
+    {
+      "slug": "pulse",
+      "title": "Pulse",
+      "summary": "Home to 3 interconnected sites (fitness, rest and money)",
+      "description": "This app was built as an ecosystem that connects three projects.\n\nPulse Fitness\nWorkouts and meals with a plan built around you.\n\nPulse Rest\nA steady sleep schedule and your mood through the day.\n\nPulse Money\nOne number a day: what's safe to spend until payday.\n\nTogether - Your day at a glance\nEach app shows a small card with the other two, like last night's sleep or what's left to spend today.\n\nInsights - See how it connects\nDo you sleep longer after training days? Spend more after a short night? Once there are a few weeks of logs, Pulse points out clear patterns, and stays quiet when a gap could just be chance.",
+      "category": "apps",
+      "live_url": "https://nchain85-boop.github.io/pulse",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "snapshot/img/pulse-0.webp",
+          "alt": ""
+        },
+        {
+          "url": "snapshot/img/pulse-1.webp",
+          "alt": ""
+        },
+        {
+          "url": "snapshot/img/pulse-2.webp",
+          "alt": ""
+        },
+        {
+          "url": "snapshot/img/pulse-3.webp",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "cover",
+      "title": "Cover",
+      "summary": "Staff rotas, shift swaps and time off for a café group",
+      "description": "Someone calls in sick and the gap shows in red. The manager asks the best person, they say yes on their phone, and the gap closes.\n\nManager\nA desktop view of who is on today, a rota you can drag shifts around, and time off requests that show which shifts would be left open.\n\nStaff\nA phone app to swap shifts, pick up open ones, ask for time off or call in sick.\n\nThis is a working concept for an invented café group. The people, pay and shifts are made up, and anything you change stays in your browser.",
+      "category": "apps",
+      "live_url": "https://nchain85-boop.github.io/cover/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/cover-1.webp",
+          "alt": "Cover: today's shifts at three cafés, with one gap in red"
+        },
+        {
+          "url": "shots/cover-2.webp",
+          "alt": "Cover: the weekly rota and who could cover a shift"
+        }
+      ]
+    },
+    {
+      "slug": "inkmark",
+      "title": "Inkmark Studio",
+      "summary": "Try a tattoo on at its real size, then book the artist",
+      "description": "Choose a design, drag it onto the body and size it in centimetres. The price and time follow.\n\nCustomer\nEight original designs, four places on the body, three artists, and a preview of how the ink looks five years on.\n\nStudio\nEach booking arrives as a ticket with the exact placement, skin notes and deposit.\n\nThis is a working concept for an invented business. The people, prices and bookings are made up, and anything you change stays in your browser.",
+      "category": "bookings",
+      "live_url": "https://nchain85-boop.github.io/inkmark/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/inkmark-1.webp",
+          "alt": "Inkmark Studio: placing a design, beside the ticket the artist receives"
+        },
+        {
+          "url": "shots/inkmark-2.webp",
+          "alt": "Inkmark Studio: the wall of original designs"
+        }
+      ]
+    },
+    {
+      "slug": "pulse-and-form",
+      "title": "Pulse & Form",
+      "summary": "Claim your exact spot in a Pilates class",
+      "description": "The studio is drawn as a map. See what each spot is like, tap one and it is yours. Evening classes turn the lights down.\n\nCustomer\nA weekly timetable, class packs, a waiting list, and a reformer you can load with springs.\n\nStudio\nA live roster showing who is where, whose back needs care, and who has arrived.\n\nThis is a working concept for an invented business. The people, prices and bookings are made up, and anything you change stays in your browser.",
+      "category": "bookings",
+      "live_url": "https://nchain85-boop.github.io/pulseandform/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/pulse-and-form-1.webp",
+          "alt": "Pulse & Form: the studio plan by day, with the class roster"
+        },
+        {
+          "url": "shots/pulse-and-form-2.webp",
+          "alt": "Pulse & Form: the same studio lit for an evening class"
+        }
+      ]
+    },
+    {
+      "slug": "keycraft",
+      "title": "Keycraft Lab",
+      "summary": "Build a keyboard, and hear it before you buy",
+      "description": "Swap the theme, case and switches. The price, weight and sound change with each choice.\n\nCustomer\nType on it with your own keyboard, press a switch cut in half, or start from a finished build.\n\nWorkshop\nA build sheet lists every part, and the customer can follow each step.\n\nThis is a working concept for an invented business. The people, prices and bookings are made up, and anything you change stays in your browser.",
+      "category": "shops",
+      "live_url": "https://nchain85-boop.github.io/keycraft/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/keycraft-1.webp",
+          "alt": "Keycraft Lab: the keyboard builder, beside the workshop build sheet"
+        },
+        {
+          "url": "shots/keycraft-2.webp",
+          "alt": "Keycraft Lab: inside a switch, at the moment it registers"
+        }
+      ]
+    },
+    {
+      "slug": "ravenous",
+      "title": "Ravenous",
+      "summary": "Cafe",
+      "description": "",
+      "category": "local",
+      "live_url": "https://nchain85-boop.github.io/ravenous",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "snapshot/img/ravenous-0.webp",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "slug": "tres-maices",
+      "title": "Tres Maíces",
+      "summary": "Restaurant ordering, from table to kitchen",
+      "description": "Guests order from their own phone and watch the table fill up. The kitchen sees each order as soon as it's sent, and the bill is ready when they ask for it.\n\nMenu\nPick the corn for your tacos, filter by diet, and order for one seat or to share.\n\nTwo languages\nThe whole site switches between English and Chinese.\n\nThis is a concept site for an invented business, so nothing on it is real to buy or book.",
+      "category": "shops",
+      "live_url": "https://nchain85-boop.github.io/tresmaices/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/tres-maices-1.webp",
+          "alt": "Tres Maíces: the main screen"
+        },
+        {
+          "url": "shots/tres-maices-2.webp",
+          "alt": "Tres Maíces: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "ten-oclock",
+      "title": "Ten O'Clock",
+      "summary": "Nail salon booking, with a diary for the owner",
+      "description": "Pick a look, add extras, choose who with, and book a free time. The page only offers times that fit the length of the appointment.\n\nOwner's diary\nThe salon sees its bookings on a page of its own.\n\nTwo languages\nThe whole site switches between English and Chinese.\n\nThis is a concept site for an invented business, so nothing on it is real to buy or book.",
+      "category": "bookings",
+      "live_url": "https://nchain85-boop.github.io/10oclock/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/ten-oclock-1.webp",
+          "alt": "Ten O'Clock: the main screen"
+        },
+        {
+          "url": "shots/ten-oclock-2.webp",
+          "alt": "Ten O'Clock: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "su-he-and-james",
+      "title": "Su He and James",
+      "summary": "Wedding invitation with replies and a seating plan",
+      "description": "A personal invitation in English and Chinese, tied together by one red thread that runs down the page.\n\nReplies\nEach household replies for its own guests and can leave a message.\n\nCouple's page\nThe couple follow the replies and plan who sits where.\n\nThis is a concept site. The couple, guests and places are invented.",
+      "category": "bookings",
+      "live_url": "https://nchain85-boop.github.io/suhejames/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/su-he-and-james-1.webp",
+          "alt": "Su He and James: the main screen"
+        },
+        {
+          "url": "shots/su-he-and-james-2.webp",
+          "alt": "Su He and James: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "bozhan",
+      "title": "Bozhan",
+      "summary": "Online shop for handmade ceramics",
+      "description": "Choose a glaze and every pot on the page changes to match. The pieces are shown at their true relative sizes.\n\nShop\nStock levels, a basket, a demo checkout, and prices in more than one currency.\n\nTwo languages\nThe whole site switches between English and Chinese.\n\nThis is a concept site for an invented business, so nothing on it is real to buy or book. The pots are 3D renders.",
+      "category": "shops",
+      "live_url": "https://nchain85-boop.github.io/bozhan/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/bozhan-1.webp",
+          "alt": "Bozhan: the main screen"
+        },
+        {
+          "url": "shots/bozhan-2.webp",
+          "alt": "Bozhan: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "one-stroke",
+      "title": "One Stroke",
+      "summary": "Calligraphy course with feedback on every stroke",
+      "description": "Trace a character with a finger or mouse, and the page compares your stroke with the model. Eight lessons lead to a finished piece in your own hand.\n\nTeacher's page\nThe teacher looks at each student's writing and marks the best characters.\n\nThis is a concept site for an invented school. Enrolling takes no money.",
+      "category": "learning",
+      "live_url": "https://nchain85-boop.github.io/onestroke/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/one-stroke-1.webp",
+          "alt": "One Stroke: the main screen"
+        },
+        {
+          "url": "shots/one-stroke-2.webp",
+          "alt": "One Stroke: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "between-tides",
+      "title": "Between Tides",
+      "summary": "Holiday cabins you can book direct",
+      "description": "Three cabins on an island you can only walk to at low tide. Drag the time to see when the road appears.\n\nBooking\nA calendar shows free nights and prices for each cabin.\n\nHost's page\nThe host sees the bookings in one place.\n\nThis is a concept site. The island, tide times and bookings are invented.",
+      "category": "bookings",
+      "live_url": "https://nchain85-boop.github.io/betweentides/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/between-tides-1.webp",
+          "alt": "Between Tides: the main screen"
+        },
+        {
+          "url": "shots/between-tides-2.webp",
+          "alt": "Between Tides: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "wideshade",
+      "title": "Wideshade",
+      "summary": "Made-to-order lamps with instant bulk prices",
+      "description": "Set the shade, finish, size and quantity. The lamp, drawing and price change as you go.\n\nSpec sheet\nPrint it or save it as a PDF, with dimensions, voltage and shipping volume.\n\nQuotes\nBuyers send a list to the factory's sales desk.\n\nThis is a concept site for an invented factory. The lamps are 3D renders.",
+      "category": "shops",
+      "live_url": "https://nchain85-boop.github.io/lampworks/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/wideshade-1.webp",
+          "alt": "Wideshade: the main screen"
+        },
+        {
+          "url": "shots/wideshade-2.webp",
+          "alt": "Wideshade: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "daily-free-kick",
+      "title": "Daily Free Kick",
+      "summary": "Football game with five new kicks a day",
+      "description": "Swipe from the ball to shoot, and curve the swipe to bend it. Wind, rain, walls and the keeper all change the kick.\n\nWays to play\nFive daily kicks, training drills, practice modes and a 30-kick World Tour.",
+      "category": "learning",
+      "live_url": "https://nchain85-boop.github.io/daily-free-kick/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/daily-free-kick-1.webp",
+          "alt": "Daily Free Kick: the main screen"
+        }
+      ]
+    },
+    {
+      "slug": "shixu-shiyang",
+      "title": "Shixu Shiyang 时序食养",
+      "summary": "Chinese app for cooking with the seasons",
+      "description": "Recipes, ingredients and food stories that follow China's 24 solar terms. The app is in Chinese.\n\nToday\nWhat suits the season, what's fresh nearby, and something to cook tonight.\n\nCook along\nStep-by-step recipes you can pause and pick up later.",
+      "category": "apps",
+      "live_url": "https://nchain85-boop.github.io/shixu-shiyang/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/shixu-shiyang-1.webp",
+          "alt": "Shixu Shiyang 时序食养: the main screen"
+        },
+        {
+          "url": "shots/shixu-shiyang-2.webp",
+          "alt": "Shixu Shiyang 时序食养: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "seasonal-flow",
+      "title": "Seasonal Flow",
+      "summary": "A guide to the 24 solar terms, in English and Chinese",
+      "description": "See which solar term it is today, what it means, and what people traditionally eat and do.\n\nEarly preview\nMore guides are still being written and reviewed.",
+      "category": "learning",
+      "live_url": "https://nchain85-boop.github.io/seasonal-flow/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/seasonal-flow-1.webp",
+          "alt": "Seasonal Flow: the main screen"
+        },
+        {
+          "url": "shots/seasonal-flow-2.webp",
+          "alt": "Seasonal Flow: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "homepass",
+      "title": "HomePass",
+      "summary": "A handover passport for a house",
+      "description": "Everything a new owner needs to know about a home, in one place: shut-offs, floor plans, certificates and warranties.\n\nWalk the house\nArrange rooms on a floor plan and drop pins on the stopcock, fuse box and meters.\n\nHandover\nSave the whole passport as a file or a printed manual. The house shown is an example.",
+      "category": "apps",
+      "live_url": "https://nchain85-boop.github.io/HomePass/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/homepass-1.webp",
+          "alt": "HomePass: the main screen"
+        },
+        {
+          "url": "shots/homepass-2.webp",
+          "alt": "HomePass: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "framerate-lab",
+      "title": "Framerate Lab",
+      "summary": "Tune a gaming PC or laptop",
+      "description": "Say what you play on and get a checklist for that machine, sorted by impact and labelled by risk.\n\nTest your results\nDrop in a log to check for overheating or compare before and after. Files stay in your browser.",
+      "category": "apps",
+      "live_url": "https://nchain85-boop.github.io/framerate-lab/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/framerate-lab-1.webp",
+          "alt": "Framerate Lab: the main screen"
+        },
+        {
+          "url": "shots/framerate-lab-2.webp",
+          "alt": "Framerate Lab: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "great-exhibition",
+      "title": "The Great Exhibition",
+      "summary": "A 3D history lesson inside the Crystal Palace",
+      "description": "Walk through a simplified 3D hall from the Great Exhibition of 1851 and look closely at the objects that started an argument about design.\n\nFor teachers\nA teacher mode is built in for use in class.",
+      "category": "learning",
+      "live_url": "https://nchain85-boop.github.io/3dmodel/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/great-exhibition-1.webp",
+          "alt": "The Great Exhibition: the main screen"
+        },
+        {
+          "url": "shots/great-exhibition-2.webp",
+          "alt": "The Great Exhibition: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "hamlets",
+      "title": "Hamlet's Butchers",
+      "summary": "Concept site for a butcher in Garstang",
+      "description": "A map of the farms leads you to the counter, with the shop's range, opening hours and directions.\n\nThis is a concept preview, not the official Hamlets Butchers website.",
+      "category": "local",
+      "live_url": "https://nchain85-boop.github.io/hamlets/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/hamlets-1.webp",
+          "alt": "Hamlet's Butchers: the main screen"
+        },
+        {
+          "url": "shots/hamlets-2.webp",
+          "alt": "Hamlet's Butchers: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "ward-field",
+      "title": "Ward Field Farm Shop",
+      "summary": "Concept site for a farm shop in Preston",
+      "description": "Pick a spice jar and see what any weight costs, then browse the butchery counter, refills and opening hours.\n\nThis is a concept preview, not the official Ward Field Farm Shop website.",
+      "category": "local",
+      "live_url": "https://nchain85-boop.github.io/WFFS/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/ward-field-1.webp",
+          "alt": "Ward Field Farm Shop: the main screen"
+        },
+        {
+          "url": "shots/ward-field-2.webp",
+          "alt": "Ward Field Farm Shop: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "shampooches",
+      "title": "Shampooches",
+      "summary": "Concept site for a dog groomer in Morecambe",
+      "description": "A quiet, one-dog-at-a-time groomer, with a page of happy customers, coat care advice, and a form that writes your booking text for you.\n\nThis is a concept preview, not the official Shampooches website.",
+      "category": "local",
+      "live_url": "https://nchain85-boop.github.io/shampooches/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/shampooches-1.webp",
+          "alt": "Shampooches: the main screen"
+        },
+        {
+          "url": "shots/shampooches-2.webp",
+          "alt": "Shampooches: a second view"
+        }
+      ]
+    },
+    {
+      "slug": "dcs",
+      "title": "DCS Cleaning",
+      "summary": "Concept site for a cleaning company in Preston",
+      "description": "Customers tick off what they need and the page writes a job sheet, ready to email.\n\nSensitive work\nTrauma and social care cleaning have calmer pages that lead to a phone call.\n\nThis is a concept preview, not the official Direct Cleaning Services website.",
+      "category": "local",
+      "live_url": "https://nchain85-boop.github.io/DCS/",
+      "embed_enabled": true,
+      "screenshots": [
+        {
+          "url": "shots/dcs-1.webp",
+          "alt": "DCS Cleaning: the main screen"
+        },
+        {
+          "url": "shots/dcs-2.webp",
+          "alt": "DCS Cleaning: a second view"
+        }
+      ]
+    }
+  ]
+}

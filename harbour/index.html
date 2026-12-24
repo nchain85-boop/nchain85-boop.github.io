@@ -4,42 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#8fb6c6">
-<title>Tidewright | The harbour, first boat</title>
-<style>
-@font-face{font-family:Alumni;src:url(fonts/alumni-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Alumni;src:url(fonts/alumni-sans-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#8fb6c6;color:#10201f;font:600 21px/1.2 Alumni,"Arial Narrow",sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .9s ease}
-canvas:active{cursor:grabbing}
-.on canvas{opacity:1}
-#wait,#none{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font-size:28px;padding:24px}
-.on #wait{display:none}
-#none{background:#8fb6c6}#none img{max-width:min(92vw,1000px);height:auto}
-[hidden]{display:none!important}
-#gauge{position:fixed;right:max(14px,env(safe-area-inset-right));top:50%;height:min(52vh,420px);width:52px;transform:translateY(-50%);background:#f1eee4;border:2px solid #10201f;opacity:0;transition:opacity .6s ease .5s}
-.on #gauge,.on #bar{opacity:1}
-#gauge i{position:absolute;right:0;height:2px;background:#10201f}
-#gauge b{position:absolute;left:5px;transform:translateY(50%);font-size:19px;line-height:1}
-#mark{position:absolute;left:-9px;right:-9px;height:10px;margin-bottom:-5px;background:#e2532b;border:2px solid #10201f;pointer-events:none}
-#gauge input{position:absolute;inset:-8px -14px;width:calc(100% + 28px);height:calc(100% + 16px);margin:0;opacity:0;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize;touch-action:none}
-#gauge:focus-within{outline:4px solid #fff;outline-offset:3px}
-#bar{position:fixed;left:0;right:0;bottom:0;padding:0 16px max(16px,env(safe-area-inset-bottom));display:flex;align-items:end;gap:14px;pointer-events:none;opacity:0;transition:opacity .6s ease .5s}
-#bar button{pointer-events:auto;font:inherit;font-weight:800;font-size:23px;min-height:48px;padding:6px 18px 8px;border:2px solid #10201f;border-radius:0;background:#e2532b;color:#10201f;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
-#bar button:active{transform:scale(.97)}
-#bar button:focus-visible{outline:4px solid #fff;outline-offset:3px}
-#say{margin:0;background:#f1eee4;border:2px solid #10201f;min-height:48px;padding:10px 14px}
-@media (max-width:700px){#gauge{top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:none;height:min(28vh,230px);width:44px}#bar{gap:10px;padding-left:14px;padding-right:14px}#bar button{white-space:nowrap;padding:6px 14px 8px;font-size:21px}#say{font-size:19px;padding:11px 12px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<title>Tidewright | Websites that move</title>
+<meta name="description" content="Websites and web apps designed and built by Nigel at Tidewright. Walk along the harbour, try the projects and start your own.">
+<meta name="theme-color" content="#8fc4e6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://nchain85-boop.github.io https://aqchfonhuhwfufipohrn.supabase.co; connect-src 'self' https://aqchfonhuhwfufipohrn.supabase.co https://api.web3forms.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alumni-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="dist/app.js"></script>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="A small green harbour boat carrying a half-iced cake, moored below the Tidewright boat shed"></canvas>
-<p id="wait">Opening the harbour</p>
-<div id="none" hidden><div><img src="still.jpg" alt="A small green harbour boat carrying a half-iced cake, moored below the Tidewright boat shed"><p>This device can't show the 3D harbour, so here is a picture of it.</p></div></div>
-<div id="gauge"><span id="mark"></span><input type="range" min="0" max="100" value="0" aria-label="Tide" id="tide"></div>
-<div id="bar"><button id="ice" type="button">Repaint the cake</button><p id="say" role="status">Drag up for high tide</p></div>
-<script type="module" src="dist/proof.js"></script>
+<a class="skip" href="#projects" data-t="skip">Skip to the project list</a>
+<header>
+  <a class="brand" href="#top" translate="no">Tidewright</a>
+  <nav aria-label="Main"><a href="#projects" data-t="work">Projects</a><a href="#about" data-t="about">About</a><a class="go" href="#yours" data-t="start">Start a project</a></nav>
+  <button type="button" id="lang" lang="zh-Hans">中文</button>
+</header>
+<canvas id="c" role="img" data-t-label="harbour" aria-label="A working harbour in 3D. Seven boats are moored along a stone quay, each carrying a project."></canvas>
+<p id="wait" data-t="wait">Opening the harbour</p>
+<main id="top">
+  <section class="sec arrive" aria-labelledby="h1"><div class="hold">
+    <div class="lead"><h1 id="h1"><span data-t="h1a">Websites</span> <span data-t="h1b">that move.</span></h1></div>
+    <div class="board first"><p data-t="intro">I design and build websites and web apps, for one shop or a whole company.</p><p class="tide" data-t="scroll">Scroll to bring in the tide</p></div>
+  </div></section>
+  <section class="sec fleet" aria-labelledby="h-fleet"><div class="hold"><div class="board"><h2 id="h-fleet" data-t="fleetH">Each boat carries a finished project</h2><p data-t="fleetP">Tap what’s on deck to try a little of it, then open the real site. The brands and people are invented, and every site works.</p></div></div></section>
+  <div id="boats"></div>
+  <section class="sec yours" id="yours" aria-labelledby="h-yours"><div class="hold"><form class="board build" id="form" novalidate>
+    <div class="tell"><h2 id="h-yours" data-t="slipH">Build your boat</h2><p data-t="slipP" class="only1">Say what you need and it takes shape on the slipway. Send it, and it launches.</p></div>
+    <fieldset data-step="0"><legend data-t="needsQ">What do you need?</legend><div class="picks" id="needs"></div><p class="err" id="e-needs" hidden></p></fieldset>
+    <fieldset data-step="1" hidden><legend data-t="boatQ">Name and paint it</legend>
+      <label for="f-name"><span data-t="name">Business name</span> <small data-t="nameHint">It goes on the bow</small></label><input id="f-name" name="name" maxlength="60" autocomplete="organization">
+      <div role="radiogroup" aria-labelledby="l-paint"><span class="lab" id="l-paint" data-t="paint">Hull colour</span><div class="pots" id="pots"></div></div>
+      <label for="f-stage" data-t="stage">Where are you now?</label><select id="f-stage" name="stage"><option value="" data-t="none">Choose one if it helps</option><option value="new" data-t="new">Starting from nothing</option><option value="old" data-t="old">Replacing a site I have</option><option value="idea" data-t="idea">Still deciding</option></select>
+    </fieldset>
+    <fieldset data-step="2" hidden><legend data-t="youQ">Tell me about it</legend>
+      <label for="f-about" data-t="aboutF">What should it do?</label><textarea id="f-about" name="about" rows="3" maxlength="4000" aria-describedby="e-about"></textarea><p class="err" id="e-about" hidden></p>
+      <div class="two"><div><label for="f-person" data-t="person">Your name</label><input id="f-person" name="person" autocomplete="name" maxlength="120" aria-describedby="e-person"><p class="err" id="e-person" hidden></p></div><div><label for="f-email" data-t="email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div></div>
+      <input class="pot" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </fieldset>
+    <div class="row" id="steps"><button type="button" class="plain" id="back" data-t="back" hidden>Back</button><button type="submit" class="act" id="next" data-t="next">Next</button></div>
+    <p class="err" id="e-send" role="alert" hidden></p>
+    <div id="sent" hidden tabindex="-1"><h2 data-t="doneH">She’s afloat</h2><p data-t="doneP">Your message has been sent. I’ll reply by email within two working days.</p><button type="button" class="plain" id="again" data-t="again">Build another</button></div>
+  </form></div></section>
+  <div class="ashore">
+    <section id="projects" aria-labelledby="h-list"><div class="wrap"><h2 id="h-list" data-t="listH">Every project</h2><p class="intro" data-t="listP">All of them open and work. The brands, people and prices are invented.</p><div class="filters" id="filters" role="group"></div><ul id="list"></ul></div></section>
+    <section id="about" aria-labelledby="h-about"><div class="wrap split"><h2 id="h-about" data-t="aboutH">About Tidewright</h2><div><p data-t="aboutP">Tidewright is Nigel’s web design studio in the UK. I take on small shops, larger companies and web applications, anywhere in the world.</p><p data-t="aboutP2">Most projects here have two sides: what a customer uses, and the screens the owner runs the business from. This harbour was modelled in 3D for this page.</p><a class="act" href="#yours" data-t="start">Start a project</a></div></div></section>
+    <footer><div class="wrap"><span translate="no">Tidewright</span></div></footer>
+  </div>
+</main>
 </body>
 </html>

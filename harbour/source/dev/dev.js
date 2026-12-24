@@ -1,0 +1,4 @@
+import { World, LOW, HIGH } from '../js/world.js'; import { place } from '../js/route.js'; import { FLEET } from '../js/fleet.js';
+const w = window.w = new World(document.getElementById('c'), { small: false }); w.calm = true;
+w.shot = (o) => { w.size(innerWidth, innerHeight, 1); const p = place(o.s, FLEET.length); w.at = p; w.want = LOW + (HIGH - LOW) * (o.tide ?? p.tide); w.free = o.free; if (o.mine) w.setMine(o.mine); w.gone = !!o.gone; (o.act || []).forEach((i) => w.act(i)); w.t = o.t ?? 3; for (let i = 0; i < 3; i++) w.step(1 / 60 + (i ? 0 : 5)); w.draw(); return w.tris; };
+await w.first(); w.sel = async (a) => { for (const f of a) await (f === 'gulls' ? w.addGulls() : f[0] === 'g' ? w.ground(+f.slice(1)) : f[0] === 'b' ? w.launchBoat(+f.slice(1)) : f === 'mine' ? w.buildMine() : w.addGulls()); }; w.set = 1;
