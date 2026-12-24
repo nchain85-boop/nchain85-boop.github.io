@@ -48,7 +48,7 @@ const DESK = {
 /** Everything written here, for checking that no line is missing its other language. */
 export const PAIRS = () => Object.values(DESK).flatMap((d) => [d.hint, ...(Array.isArray(d.act) ? [d.act] : []), ...Object.values(d.says || {}), ...d.more.map((m) => m[1]), ...d.tabs.flatMap((t) => [t[1], ...t[2]().map((o) => o[1])])]);
 
-export function roomPage({ w, el, t, lang, sound }) {
+export function roomPage({ w, el, t, lang, sound, owner }) {
   const $ = (i) => document.getElementById(i), box = $('room'), html = document.documentElement, T = (p) => (Array.isArray(p) ? p[lang() === 'zh' ? 1 : 0] : p ?? ''); let i = -1, r = null, D = null, tab = 0, open = false, coming = false, done = false, line = null;
   const say = (p) => { line = p; $('rm-say').textContent = T(p); };
   function button(a, name, f, ...kids) { const b = el('button', { type: 'button', ...a }, ...kids, ...(name ? [name] : [])); b.addEventListener('click', f); return b; }
@@ -76,9 +76,9 @@ export function roomPage({ w, el, t, lang, sound }) {
     if (open || coming) return; coming = true; try { await w.room(j); } catch (e) { console.warn(e); coming = false; return; } coming = false; if (!w.aboard(j)) return;
     i = j; r = w.visit; D = DESK[FLEET[j].id]; tab = Math.max(0, D.tabs.findIndex((q) => q[0] === r.tab)); done = false; open = true; html.classList.add('aboard', 'desk'); box.hidden = false; box.dataset.kind = FLEET[j].id; ['--rm', '--rm2', '--rma'].forEach((n, k) => box.style.setProperty(n, D.skin[k])); $('rm-open').href = $('rm-open2').href = FLEET[j].url; words(); news(); history.pushState({ aboard: j }, ''); $('rm-back').focus({ preventScroll: true });
   }
-  function leave(fromHistory) { if (!open) return; open = false; r.leave(); html.classList.remove('aboard', 'desk'); box.hidden = true; if (!fromHistory && history.state?.aboard != null) history.back(); document.querySelector(`#${FLEET[i].id} .plain`)?.focus({ preventScroll: true }); }
+  function leave(fromHistory) { if (!open) return; open = false; owner.drop(); r.leave(); html.classList.remove('aboard', 'desk'); box.hidden = true; if (!fromHistory && history.state?.aboard != null) history.back(); document.querySelector(`#${FLEET[i].id} .plain`)?.focus({ preventScroll: true }); }
   function words() { if (!open) return; box.setAttribute('aria-label', T([`Aboard ${FLEET[i].title}`, `在 ${FLEET[i].title} 船上`])); say(line); draw(); }
-  $('rm-back').addEventListener('click', () => leave()); $('rm-act').addEventListener('click', act); $('rm-on').addEventListener('click', () => { done = false; news(); draw(); $('rm-act').focus({ preventScroll: true }); }); addEventListener('popstate', () => leave(true)); addEventListener('resize', fit);
+  $('rm-back').addEventListener('click', () => leave()); $('rm-act').addEventListener('click', act); $('rm-on').addEventListener('click', () => { done = false; news(); draw(); $('rm-act').focus({ preventScroll: true }); }); $('rm-own').addEventListener('click', () => owner.enter(i, r, () => $('rm-own'))); addEventListener('popstate', (e) => { if (e.state?.aboard == null && e.state?.owner == null) leave(true); }); addEventListener('resize', fit);
   addEventListener('keydown', (e) => { if (!open) return; if (e.key === 'Escape') { leave(); return; } if (r.code && !done && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== 'Tab' && !e.repeat && !((e.key === 'Enter' || e.key === ' ') && document.activeElement?.matches('button,a')) && r.code(e.code)) { e.preventDefault(); return; } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') r.turn(e.key === 'ArrowLeft' ? -.3 : .3, 0); else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') r.turn(0, e.key === 'ArrowUp' ? .12 : -.12); });
   return { enter, leave, tap, words, get open() { return open; } };
 }

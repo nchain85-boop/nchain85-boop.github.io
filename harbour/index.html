@@ -11,9 +11,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/alumni-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=24cc948260">
-<link rel="stylesheet" href="css/site.css?v=24cc948260">
-<script type="module" src="dist/app.js?v=24cc948260"></script>
+<link rel="stylesheet" href="css/fonts.css?v=1e043c2191">
+<link rel="stylesheet" href="css/site.css?v=1e043c2191">
+<script type="module" src="dist/app.js?v=1e043c2191"></script>
 </head>
 <body>
 <a class="skip" href="#projects" data-t="skip">Skip to the project list</a>
@@ -30,14 +30,26 @@
   <div class="counter"><p id="ab-say" role="status"></p>
     <ul id="ab-goods"></ul>
     <div id="ab-bar"><ul id="ab-slots" data-t-label="basket" aria-label="Your basket"></ul><div class="till"><button type="button" class="act" id="ab-pay" disabled>Pay</button><a class="plain" id="ab-open" target="_blank" rel="noopener" data-t="open">Open the site</a></div></div>
-    <div id="ab-slip" class="slip" hidden tabindex="-1"><h2 data-t="receipt">Your receipt</h2><ul id="ab-lines" class="lines"></ul><p id="ab-total" class="total"></p><p id="ab-paid"></p><p class="note" data-t="slipNote">A made-up shop, so nothing was charged. The full site has every shelf, and the owner’s side.</p><a class="act" id="ab-open2" target="_blank" rel="noopener" data-t="full3d">Open the full site</a></div></div>
+    <div id="ab-slip" class="slip" hidden tabindex="-1"><h2 data-t="receipt">Your receipt</h2><ul id="ab-lines" class="lines"></ul><p id="ab-total" class="total"></p><p id="ab-paid"></p><p class="note" data-t="slipNote">A made-up shop, so nothing was charged. The full site has every shelf, and the owner’s side.</p><button type="button" class="act" id="ab-own" data-t="own">See the owner’s side</button><a class="plain" id="ab-open2" target="_blank" rel="noopener" data-t="full3d">Open the full site</a></div></div>
 </section>
 <section id="room" class="within" hidden aria-label="Aboard">
   <button type="button" id="rm-back" class="off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg><span data-t="quay">Back to the quay</span></button>
   <div class="counter"><p id="rm-say" role="status"></p>
     <div id="rm-bar"><div class="kinds"><span id="rm-label"></span><div id="rm-tabs"></div><div id="rm-more"></div></div><div id="rm-opts" role="group"></div>
       <div class="till"><p><b id="rm-price"></b><small id="rm-sub"></small></p><button type="button" class="act" id="rm-act" data-at="act"></button><a class="plain" id="rm-open" target="_blank" rel="noopener" data-t="open">Open the site</a></div></div>
-    <div id="rm-slip" class="slip" hidden tabindex="-1"><h2 id="rm-h"></h2><ul id="rm-lines" class="lines"></ul><p id="rm-total" class="total"></p><p id="rm-extra" class="note"></p><p class="note" data-t="deskNote">An invented business, so nothing has been ordered or charged.</p><a class="act" id="rm-open2" target="_blank" rel="noopener" data-t="full3d">Open the full site</a><button type="button" class="plain" id="rm-on" data-t="keep">Keep changing it</button></div></div>
+    <div id="rm-slip" class="slip" hidden tabindex="-1"><h2 id="rm-h"></h2><ul id="rm-lines" class="lines"></ul><p id="rm-total" class="total"></p><p id="rm-extra" class="note"></p><p class="note" data-t="deskNote">An invented business, so nothing has been ordered or charged.</p><button type="button" class="act" id="rm-own" data-t="own">See the owner’s side</button><a class="plain" id="rm-open2" target="_blank" rel="noopener" data-t="full3d">Open the full site</a><button type="button" class="plain" id="rm-on" data-t="keep">Keep changing it</button></div></div>
+</section>
+<section id="own" class="within" hidden aria-label="The owner’s side">
+  <button type="button" id="ow-back" class="off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg><span data-t="ownBack">Back to your side</span></button>
+  <div class="counter"><p id="ow-say" role="status"></p><p id="ow-read" class="unseen"></p>
+    <div id="ow-bar"><b id="ow-who"></b><div class="till"><button type="button" class="act" id="ow-act"></button><a class="plain" id="ow-open" target="_blank" rel="noopener" data-t="open">Open the site</a></div></div></div>
+</section>
+<section id="peel" class="within" hidden data-t-label="made" aria-label="How it was made">
+  <button type="button" id="pl-back" class="off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg><span data-t="peelOff">Put it back</span></button>
+  <i id="pl-two" aria-hidden="true"></i>
+  <span id="pl-a" class="tag" data-t="peelA" aria-hidden="true">Finished</span><span id="pl-b" class="tag" data-t="peelB" aria-hidden="true">Clay</span><span id="pl-c" class="tag" data-t="peelC" aria-hidden="true">Wire</span>
+  <div id="pl-bar" role="slider" tabindex="0" data-t-label="peelBar" aria-label="How much of the harbour is finished" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><b aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></b></div>
+  <p id="pl-note"><b id="pl-say"></b><span id="pl-n"></span></p>
 </section>
 <p id="found" role="status" hidden></p>
 <main id="top">
@@ -45,7 +57,7 @@
     <div class="lead"><h1 id="h1"><span data-t="h1a">Websites</span> <span data-t="h1b">that move.</span></h1></div>
     <div class="board first"><p data-t="intro">I design and build websites and web apps, for one shop or a whole company.</p><p class="tide" data-t="scroll">Scroll to start the day</p></div>
   </div></section>
-  <section class="sec fleet" aria-labelledby="h-fleet"><div class="hold"><div class="board"><h2 id="h-fleet" data-t="fleetH">Each boat carries a finished project</h2><p data-t="fleetP">Tap what’s on deck to try a little of it, then open the real site. The brands and people are invented, and every site works.</p></div></div></section>
+  <section class="sec fleet" aria-labelledby="h-fleet"><div class="hold"><div class="board"><h2 id="h-fleet" data-t="fleetH">Each boat carries a finished project</h2><p data-t="fleetP">Tap what’s on deck to try a little of it, then open the real site. The brands and people are invented, and every site works.</p><div class="need3d" id="seasons" role="group" data-t-label="season" aria-label="Time of year"><button type="button" data-season="winter" data-t="winter">Winter</button><button type="button" data-season="spring" data-t="spring">Spring</button><button type="button" data-season="summer" data-t="summer">Summer</button><button type="button" data-season="autumn" data-t="autumn">Autumn</button></div><div class="row need3d"><button type="button" class="plain" id="made" data-t="made">How it was made</button></div></div></div></section>
   <div id="boats"></div>
   <section class="sec yours" id="yours" aria-labelledby="h-yours"><div class="hold"><form class="board build" id="form" novalidate>
     <div class="tell"><h2 id="h-yours" data-t="slipH">Build your boat</h2><p data-t="slipP" class="only1">Say what you need and it takes shape on the slipway. Send it, and it launches.</p></div>
@@ -66,7 +78,7 @@
   </form></div></section>
   <div class="ashore">
     <section id="projects" aria-labelledby="h-list"><div class="wrap"><h2 id="h-list" data-t="listH">Every project</h2><p class="intro" data-t="listP">All of them open and work. The brands, people and prices are invented.</p><div class="filters" id="filters" role="group"></div><ul id="list"></ul></div></section>
-    <section id="about" aria-labelledby="h-about"><div class="wrap split"><h2 id="h-about" data-t="aboutH">About Tidewright</h2><div><p data-t="aboutP">Tidewright is Nigel’s web design studio in the UK. I take on small shops, larger companies and web applications, anywhere in the world.</p><p data-t="aboutP2">Most projects here have two sides: what a customer uses, and the screens the owner runs the business from. This harbour was modelled in 3D for this page.</p><a class="act" href="#yours" data-t="start">Start a project</a></div></div></section>
+    <section id="about" aria-labelledby="h-about"><div class="wrap split"><h2 id="h-about" data-t="aboutH">About Tidewright</h2><div><p data-t="aboutP">Tidewright is Nigel’s web design studio in the UK. I take on small shops, larger companies and web applications, anywhere in the world.</p><p data-t="aboutP2">Most projects here have two sides: what a customer uses, and the screens the owner runs the business from. This harbour was modelled in 3D for this page.</p><a class="act" href="#yours" data-t="start">Start a project</a> <button type="button" class="plain need3d" id="made2" data-t="made">How it was made</button></div></div></section>
     <footer><div class="wrap"><span translate="no">Tidewright</span></div></footer>
   </div>
 </main>

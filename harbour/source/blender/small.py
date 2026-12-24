@@ -87,7 +87,7 @@ def fish():
 MAKE['fish'] = fish
 
 # ---- things that can be swapped or added when somebody steps aboard. Each is lit by itself, and stands on y = 0.
-LOOSE = {'tops', 'fit', 'shades'}
+LOOSE = {'tops', 'fit', 'shades', 'desk', 'tree', 'season'}
 def tops():
     """What goes on the cake. Up is out of the cream."""
     o = []; t = lambda n, *q: [o.append(k.tag(n)) for k in q]; R_ = np.random.default_rng(4)
@@ -140,3 +140,15 @@ def shades():
         for k in (solid(lathe(p, 56, '#ffffff', 'tint', 60), .03), solid(lathe([(r * .972 - .004, t_ * .965 - .006) for r, t_ in p], 56, '#f6efdc', 'shade', 60), .008), lathe([(0, y - .02), (.12, y - .02), (.12, y + .06), (.06, y + .12), (.05, y + .18), (0, y + .18)], 28, '#c8963e', 'brass'), solid(lathe([(R0 + .004, -.012), (R0 + .004, .02)], 56, '#c8963e', 'brass', 60), .012), bar((0, y + .1, 0), (0, 1.0, 0), .014, '#1d1d1d', 'rubber', 8) if y < .8 else lathe([(0, y), (.04, y)], 8, '#c8963e', 'brass')): o.append(k.tag(n))
     return o
 MAKE['shades'] = shades
+
+TILT = .50
+def desk():
+    """Where the owner works: an oak stand on the quay with a tablet on it, facing z. The glass is its own piece, flat at the origin, so the page can write on it."""
+    oak, dk, br = '#b98550', '#23282b', '#c8963e'; o = [box(.40, .035, .34, .012, 2, dk, 'iron'), box(.46, .02, .40, .006, 1, dk, 'iron').move(0, -.004, 0), box(.095, 1.02, .075, .012, 2, oak, 'varnish').move(0, .03, 0), box(.15, .06, .13, .014, 2, br, 'brass').move(0, .035, 0), *[lathe([(.0, 0), (.012, 0), (.010, .008), (0, .010)], 10, br, 'brass').move(x, .035, z) for x in (-.16, .16) for z in (-.13, .13)]]
+    top = [box(.92, .70, .030, .014, 3, oak, 'varnish').move(0, -.35, -.052), box(.76, .59, .030, .020, 4, dk, 'gloss').move(0, -.295, -.022), box(.92, .036, .085, .010, 2, oak, 'varnish').move(0, -.375, -.005), *[box(.050, .040, .022, .006, 2, br, 'brass').move(x, y, .0) for x in (-.25, .25) for y in (-.312, .274)]]
+    top += [bar((-.30, -.330, .012), (-.12, -.330, .012), .0055, '#e0a02c', 'gloss', 6), bar((-.12, -.330, .012), (-.098, -.330, .012), .004, '#efd9b0', 'wood', 6), bar((-.098, -.330, .012), (-.090, -.330, .012), .002, '#1c1c1c', 'gloss', 5), bar((-.32, -.330, .012), (-.30, -.330, .012), .0058, '#d8716a', 'rubber', 6)]
+    bell = [lathe([(0, 0), (.058, 0), (.060, .010), (.0, .012)], 28, dk, 'gloss'), lathe([(.050, .014), (.052, .018), (.046, .038), (.026, .052), (0, .055)], 28, br, 'brass', 80), lathe([(0, .054), (.006, .056), (.009, .066), (0, .070)], 14, br, 'brass', 80)]
+    shelf = [box(.20, .022, .20, .008, 2, oak, 'varnish').move(.52, .93, 0), bar((.05, .80, 0), (.46, .925, 0), .012, br, 'brass', 8)] + [q.move(.53, .952, 0) for q in bell]
+    o += [q.rot(x=-TILT).move(0, 1.22, .02) for q in top] + shelf + [box(.16, .16, .05, .012, 2, br, 'brass').rot(x=-TILT).move(0, 1.03, -.075)]
+    n, m = 8, 6; g = M([((i / n - .5) * .68, (j / m - .5) * .51, 0) for i in range(n + 1) for j in range(m + 1)], [(i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1) for i in range(n) for j in range(m)], None, '#ffffff', 'screen', 'scr', 180); return o + [g]
+MAKE['desk'] = desk

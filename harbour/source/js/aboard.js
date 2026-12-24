@@ -17,18 +17,18 @@ export const total = (kinds) => Math.round(kinds.reduce((s, k) => s + (GOODS[k]?
 const DOOR = V3(-.1, 2.95, 4.6), DECK = 1.286;
 export class Visit {
   constructor(w, i) {
-    this.w = w; this.i = i; this.lit = .30; this.b = w.boats[i]; this.k = 0; this.on = false; this.yaw = this.wyaw = 0; this.pitch = this.wpitch = 0; this.flying = [];
+    this.w = w; this.i = i; this.lit = .30; this.wait = 1; this.b = w.boats[i]; this.k = 0; this.on = false; this.yaw = this.wyaw = 0; this.pitch = this.wpitch = 0; this.flying = [];
     this.items = SHELF.map((kind, j) => { const node = this.b.nodes[`g${j}`]; if (!node) return null; const box = new Box3(); node.children.forEach((m) => { const { lo, sp } = m.userData.U; box.expandByPoint(lo.value); box.expandByPoint(lo.value.clone().add(sp.value)); m.layers.set(1); }); return { j, kind, node, box, c: box.getCenter(V3()), gone: false }; }).filter(Boolean);
     w.cam.layers.enable(1);
   }
-  enter() { this.on = true; this.yaw = this.wyaw = 0; this.pitch = this.wpitch = 0; }
+  enter() { this.on = true; this.out = false; this.yaw = this.wyaw = 0; this.pitch = this.wpitch = 0; }
   leave() { this.on = false; this.lure = false; const r = Math.round(this.yaw / 6.2832) * 6.2832; this.yaw -= r; this.wyaw = 0; this.wpitch = 0; }
   turn(dx, dy) { this.wyaw += dx; this.wpitch = clamp(this.wpitch + dy, -.55, .45); }
   /** Everything back on its shelf. */
   restock() { this.flying = []; for (const it of this.items) { it.gone = false; it.node.visible = true; it.node.position.set(0, 0, 0); it.node.quaternion.identity(); it.node.scale.setScalar(1); } }
   /** Bends the page's camera towards the inside of the boat. pos and tg are changed in place; returns the lens. */
   cam(dt, pos, tg, fov) {
-    const w = this.w, calm = w.calm; this.k = calm ? +this.on : clamp(this.k + (this.on ? dt / 2.3 : -dt / 1.7)); if (!this.k) { if (this.items.some((t) => t.gone)) this.restock(); return fov; }
+    const w = this.w, calm = w.calm; this.k = calm ? +(this.on && !this.out) : clamp(this.k + (this.on && !this.out ? dt / 2.3 : -dt / 1.7)); if (!this.k) { if (!this.on && this.items.some((t) => t.gone)) this.restock(); return fov; }
     const q = calm ? 1 : 1 - Math.exp(-dt * 9); this.yaw += (this.wyaw - this.yaw) * q; this.pitch += (this.wpitch - this.pitch) * q;
     this.b.g.updateMatrixWorld(true); const M = this.b.g.matrixWorld, tall = clamp((1.25 - w.cam.aspect) / .7), back = ss(Math.abs(Math.atan2(Math.sin(this.yaw), Math.cos(this.yaw))), .7, 2.4), side = Math.sin(this.yaw) * (1 - back);
     const eye = V3(-.1 + side * mix(.30, .95, tall) + .15 * back, DECK + mix(1.46, 1.52, back), mix(mix(1.55, 2.15, tall), -.15, back)), p = mix(-.17, -.05, back) + this.pitch, yaw = this.yaw * mix(1, .86, tall * (1 - back)), dir = V3(Math.sin(yaw) * Math.cos(p), Math.sin(p), -Math.cos(yaw) * Math.cos(p)), at = eye.clone().addScaledVector(dir, 2);

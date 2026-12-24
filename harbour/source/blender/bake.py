@@ -6,7 +6,7 @@ from kit import *; import kit, models, quay
 from mathutils import Vector
 import cargo, math
 G, SZ, SPP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); ONLY = sys.argv[4] if len(sys.argv) > 4 else None; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); RAW = OUT + '/raw'; os.makedirs(RAW, exist_ok=True); t0 = time.time(); clear()
-IDS = ['hull', 'hullb', 'gloss', 'varnish', 'wood', 'rope', 'rubber', 'iron', 'letter', 'brass', 'steel', 'coat', 'pipe', 'icing', 'sponge', 'jam', 'cherry', 'leaf', 'stone', 'tar', 'slate', 'pane', 'bulb', 'sand', 'pebble', 'star', 'weed', 'gull', 'cloth', 'tint', 'board', 'brick', 'shade', 'glow', 'neon', 'pixel', 'dot', 'fur', 'skin', 'oil', 'knit']
+IDS = ['hull', 'hullb', 'gloss', 'varnish', 'wood', 'rope', 'rubber', 'iron', 'letter', 'brass', 'steel', 'coat', 'pipe', 'icing', 'sponge', 'jam', 'cherry', 'leaf', 'stone', 'tar', 'slate', 'pane', 'bulb', 'sand', 'pebble', 'star', 'weed', 'gull', 'cloth', 'tint', 'board', 'brick', 'shade', 'glow', 'neon', 'pixel', 'dot', 'fur', 'skin', 'oil', 'knit', 'screen']
 TINY = {'weed', 'pebble', 'pipe', 'rope', 'cherry', 'leaf', 'star', 'bulb', 'rubber', 'gull', 'dot', 'neon', 'glow', 'brass', 'shade'}
 SIGN = 'fonts/sign.ttf'; up = lambda ps, y: [q.move(0, y, 0) for q in ps]; EXTRA = {}; AT = {}; LAMP = {}
 def hull(kind, cargos):
@@ -16,7 +16,7 @@ def hull(kind, cargos):
 if G in ('tub', 'barge'):
     base, ex, DY = hull(G, {'freshcoat': (None, 512), 'nightshift': (cargo.store, 1024), 'wideshade': (cargo.lamp, 512), 'mine': (0, 512)} if G == 'tub' else {'cover': (cargo.cover, 768), 'halfwall': (cargo.flat, 1024), 'thecore': (cargo.core, 512), 'keycraft': (cargo.keyboard, 768)}); AT = {'thecore': {'n1': (0, .15, 0), 'n2': (0, .3, 0), 'n3': (0, .45, 0), 'n4': (0, .95, 0)}, 'mine': {'orb': (2.0, DY + .98, 0)}}; LAMP = {'nightshift': ((-.1, DY + 2.18, .1), 85, (.85, .93, 1)), 'halfwall': ((.34, DY + 1.85, -.98), 34, (1, .7, .4))}
 elif G == 'bay': base = quay.wall() + quay.weed() + quay.shore(); DY = 0; ex = {'shed': quay.ironwork(SIGN) + quay.shed(SIGN) + quay.anchor(), 'loft': quay.loft(), 'smokehouse': quay.smokehouse()}; EXTRA = {'shed': 1024, 'loft': 768, 'smokehouse': 768}; LAMP = {'shed': ((-.55, quay.TOP + 2.12, quay.SHED['z'] - 1.2), 230, (1, .66, .34))}
-elif G == 'small': import small, people; base = []; DY = 0; ms = small.MAKE[ONLY](); own = {'', 'jumper'} if ONLY == 'person' else {''} if ONLY in small.LOOSE else {q.node for q in ms}; ex = {ONLY: [q for q in ms if q.node in own], **{n: [q for q in ms if q.node == n] for n in sorted({q.node for q in ms} - own)}}; EXTRA = {}
+elif G == 'small': import small, people, seasons; base = []; DY = 0; ms = small.MAKE[ONLY](); own = {'', 'jumper'} if ONLY == 'person' else {''} if ONLY in small.LOOSE else {q.node for q in ms}; ex = {ONLY: [q for q in ms if q.node in own], **{n: [q for q in ms if q.node == n] for n in sorted({q.node for q in ms} - own)}}; EXTRA = {}
 elif G == 'sand': base = quay.sand(); DY = 0; ex = {'clear': [], 'tub': [], 'barge': [], 'slip': []}
 elif G == 'slip': base = quay.slip(); DY = 0; H = models.boat('tub')[0]; ex = {'ribs': [q.tag('ribs') for q in cargo.ribs(H)] + cargo.cradle(H)}; EXTRA = {'ribs': 64}; [setattr(q, 'v', q.rot(y=math.pi / 2).rot(x=.30).move(0, 2.35, -4.2).v) for q in ex['ribs']]
 ctx = {'wall': quay.wall() if G not in ('slip', 'small') else [], 'floor': quay.sand() if G not in ('sand', 'small') else []}

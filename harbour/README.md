@@ -24,3 +24,10 @@ Everything was modelled in Blender from the scripts in `source/blender`. `bake.p
 Lettering: Alumni Sans, Familjen Grotesk, Archivo, Anybody, Jost, Fusion Pixel and The Core's display face, under the SIL Open Font Licence (`fonts/`). three.js and meshoptimizer are under the MIT licence (`LICENCES.txt`).
 
 The brands, people and prices on the project sites are invented.
+
+## The owner's side, how it was made, and the seasons
+- **Owner's side** (`js/owner.js`, `js/stand.js`, model `desk`): after an order on any boat, "See the owner's side" walks the view round onto the quay, where a stand with a screen shows the same order as the owner gets it. Every boat's colours, words, steps and drawing are in `OWNER`. The screen is a 1280 by 960 canvas; its words are also written out for screen readers in `#ow-read`.
+- **How it was made** (`js/peel-page.js`, `js/edges.js`, `peel` and `drawEdges` in `js/world.js`): left of the line is finished, then clay, then the edges of the models. The number of triangles is what is being drawn at that moment.
+- **Seasons** (`js/season.js`, models `tree` and `season` from `blender/seasons.py`): chosen by the visitor's date, or by the four buttons, or `?season=winter` in the address. Snow lies wherever a mesh has `uSnowy`.
+- Checks: `dev/owner.py`, `dev/ownerkeys.py`, `dev/peel.py`, `dev/seasons.py`.
+- Bakes: `python3 bake.py small 0 32 desk` (then `tree`, `season`), and `node pack.mjs` for each.

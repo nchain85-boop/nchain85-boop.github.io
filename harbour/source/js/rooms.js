@@ -10,7 +10,7 @@ export const EXTRA = { freshcoat: 'tops', halfwall: 'fit', wideshade: 'shades' }
 class Room {
   /** w: the harbour. i: which boat. kit: its extra models, if it has any. */
   constructor(w, i, kit) { this.w = w; this.i = i; this.b = w.boats[i]; this.un = this.b.un; this.kit = kit; this.Y = w.kits[this.b.f.id].y; this.k = 0; this.on = false; this.yaw = this.wyaw = this.pitch = this.wpitch = 0; this.near = .3; this.low = .3; this.side = 0; this.s = {}; this.init?.(); }
-  enter() { this.on = true; this.yaw = this.wyaw = this.pitch = this.wpitch = 0; this.eye = null; }
+  enter() { this.on = true; this.out = false; this.yaw = this.wyaw = this.pitch = this.wpitch = 0; this.eye = null; }
   leave() { this.on = false; this.wyaw = this.wpitch = 0; }
   restock() {}
   turn(dx, dy) { const [a, b] = this.pose().turn; this.wyaw = clamp(this.wyaw + dx * 1.1, -a, a); this.wpitch = clamp(this.wpitch + dy, -b, b); }
@@ -92,7 +92,7 @@ class Arena extends Room {
   init() { this.s = { seat: null, tier: '' }; this.near = .3; this.lift = 0; this.pace = 2.2; this.h = this.Y + .22; this.all = []; for (const [t, T] of Object.entries(BOWL)) for (let i = 0; i < T.n; i++) for (let j = 0; j < 192; j++) { const f = (j + .5) / 192; if (Math.abs(between(f, .75)) > .115) this.all.push({ t, i, f, p: this.at_(t, i, f) }); } }
   at_(t, i, f) { const T = BOWL[t], r = mix(...T.r, (i + .5) / T.n), a = Math.PI - f * 6.2832; return V3(r * WIDE * Math.sin(a), this.h + mix(...T.y, (i + 1) / T.n) + .07, r * Math.cos(a)); }
   pose() {
-    if (this.sat) { const e = this.sat.clone(); e.y += .085; const to = V3(-.78, this.h + .30, 0).sub(e), a = Math.atan2(to.x, to.z) - this.yaw * .8, d = to.length(), el = Math.asin(to.y / d) + this.pitch * .8; return { eye: e, at: V3(Math.sin(a) * Math.cos(el), Math.sin(el), Math.cos(a) * Math.cos(el)).multiplyScalar(d).add(e).add(V3(0, -(this.low - .11) * d * .42, 0)).add(V3(-to.z, 0, to.x).multiplyScalar(this.side * .47 * this.w.cam.aspect)), fov: 50, turn: [1.6, .5] }; }
+    if (this.sat && !this.out) { const e = this.sat.clone(); e.y += .085; const to = V3(-.78, this.h + .30, 0).sub(e), a = Math.atan2(to.x, to.z) - this.yaw * .8, d = to.length(), el = Math.asin(to.y / d) + this.pitch * .8; return { eye: e, at: V3(Math.sin(a) * Math.cos(el), Math.sin(el), Math.cos(a) * Math.cos(el)).multiplyScalar(d).add(e).add(V3(0, -(this.low - .11) * d * .42, 0)).add(V3(-to.z, 0, to.x).multiplyScalar(this.side * .47 * this.w.cam.aspect)), fov: 50, turn: [1.6, .5] }; }
     return { c: [0, this.h + .62, 0], rw: 2.0, rh: 1.42, deep: .7, el: .86, az: .12, fov: 32, turn: [1.1, .3] };
   }
   sit(t, f, i) { this.sat = this.at_(t, i, f); this.s.seat = seat(t, f, (i + .5) / BOWL[t].n); this.wyaw = this.wpitch = 0; return this.s.seat; }
@@ -100,7 +100,7 @@ class Arena extends Room {
   set(k, v) { this.s.pick = v; const [t, f] = { front: ['lower', .262], side: ['lower', .52], high: ['upper', .245], far: ['upper', .44] }[v]; this.sit(t, f, v === 'front' ? 1 : 2); }
   rise() { this.sat = null; this.s = { seat: null }; this.wyaw = this.wpitch = 0; }
   tap(ray) { if (this.sat) return null; const R = this.local(ray); let best = null; for (const q of this.all) { const v = q.p.clone().sub(R.origin), t = v.dot(R.direction), d = v.addScaledVector(R.direction, -t).length(); if (d < .16) { const m = t + d * 9; if (!best || m < best.m) best = { m, q }; } } if (!best) return null; this.s.pick = ''; this.sit(best.q.t, best.q.f, best.q.i); return { sit: true }; }
-  step(dt) { const open = this.on && !this.sat ? 1 : 0; this.lift = this.w.calm ? open : clamp(this.lift + (open ? dt : -dt) / 1.5); const n = this.b.nodes.n4; if (n) n.position.y = 1.5 * ss(this.lift, 0, 1); this.show('n4', this.lift < .55); this.near = this.sat ? .02 : .3; }
+  step(dt) { const open = this.on && (!this.sat || this.out) ? 1 : 0; this.lift = this.w.calm ? open : clamp(this.lift + (open ? dt : -dt) / 1.5); const n = this.b.nodes.n4; if (n) n.position.y = 1.5 * ss(this.lift, 0, 1); this.show('n4', this.lift < .55); this.near = this.sat && !this.out ? .02 : .3; }
 }
 
 // ---- a keyboard to hear

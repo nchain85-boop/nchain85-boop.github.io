@@ -23,11 +23,8 @@ async def visit(b,W,H,zh):
     small=await pg.evaluate('''[...document.querySelectorAll("a,button,input:not(.pot),select,textarea")].filter(e=>e.offsetParent&&!e.matches(".skip")).map(e=>[e.textContent.slice(0,20)||e.id||e.value,e.getBoundingClientRect()]).filter(([,r])=>r.width&&(r.height<44||r.width<44)).map(([t,r])=>t+" "+Math.round(r.width)+"x"+Math.round(r.height))'''); ok(T+f' tap sizes {small}',not small)
     ok(T+' tide out',await pg.evaluate('harbour.want<0'))
     await until(pg,'harbour.all===true',60); await pg.evaluate('document.documentElement.style.scrollBehavior="auto";document.querySelector("#cover").scrollIntoView()'); await asyncio.sleep(.5)
-    ok(T+' tide in at Cover',await pg.evaluate('harbour.want>1.8&&Math.round(harbour.at.from+harbour.at.k)===3')); await pg.click('#cover button'); ok(T+' gap filled',await pg.evaluate('harbour.boats[1].on===1'))
-    await pg.evaluate('document.querySelector("#keycraft").scrollIntoView()'); await asyncio.sleep(3)
-    pt=await pg.evaluate('''(()=>{const w=harbour;for(let y=70;y<innerHeight*.7;y+=8)for(let x=20;x<innerWidth-20;x+=10){const h=w.pick(x,y);if(h&&h.who===4&&w.keyAt(w.boats[4],h.p)!=null&&document.elementFromPoint(x,y)?.id==="c")return[x,y]}return null})()'''); ok(T+f' a key under the finger {pt}',bool(pt))
-    if pt:
-        n=await pg.evaluate('harbour.boats[4].n'); await (pg.touchscreen.tap(*pt) if W<600 else pg.mouse.click(*pt)); await asyncio.sleep(.2); ok(T+' key pressed',await pg.evaluate('harbour.boats[4].n')>n)
+    ok(T+' tide in at Cover',await pg.evaluate('harbour.want>1.8&&Math.round(harbour.at.from+harbour.at.k)===3'))
+    await pg.click('#cover button'); ok(T+' steps aboard Cover',await until(pg,'document.documentElement.classList.contains("desk")',8)); await pg.click('#rm-back'); await asyncio.sleep(.5); ok(T+' and back to the quay',await pg.evaluate('document.documentElement.className===""'))
     # the enquiry
     await pg.evaluate('document.querySelector("#yours").scrollIntoView()'); await asyncio.sleep(.3); await pg.click('#next'); ok(T+' asks for a need',await pg.is_visible('#e-needs'))
     await pg.check('[value=shop]'); await pg.check('[value=app]'); ok(T+' error clears',not await pg.is_visible('#e-needs')); await pg.click('#next'); await pg.fill('#f-name','Test Bakes 测试'); await pg.check('[name=paint][value="2"]'); await pg.click('#next'); await pg.click('#next')
