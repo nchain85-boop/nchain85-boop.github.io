@@ -6,7 +6,7 @@ async def m():
   async with P() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); pg=await b.new_page(viewport={'width':W,'height':H}); bad=[]
     pg.on('console',lambda m:'GL Driver' in m.text or bad.append(m.text[:300])); pg.on('pageerror',lambda e:bad.append('ERR '+str(e)[:300])); pg.on('response',lambda r:r.status>=400 and bad.append(f'{r.status} {r.url}'))
-    await pg.goto('http://localhost:8124/harbour/',timeout=60000)
+    await pg.goto('http://localhost:8124/',timeout=60000)
     for _ in range(120):
       if await pg.evaluate('document.body.classList.contains("on")'): break
       await asyncio.sleep(.25)

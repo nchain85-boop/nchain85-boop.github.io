@@ -1,12 +1,12 @@
 # The harbour
 
-The new Tidewright portfolio, still a test page. It isn't linked from the live site and search engines are asked to skip it.
+The Tidewright portfolio, live since 24 December 2026. The page is `index.html` at the top of the site; everything it loads is in this folder. `deploy.sh` writes both, so edit `source/index.html`, not the top one. The portfolio before this is in the history at commit `9bd4a19`.
 
 - Seven boats each carry a finished project. Scrolling brings the tide in and walks along the quay.
 - Scrolling is also one day: dawn at the top, a rainy night by the last boats, morning again when a boat launches. The hours are in `source/js/day.js`. A cat follows along (`life.js`, `rig.js`) and people work on the quay.
 - Sound is off until tapped, and is made in the browser (`sound.js`), so there are no recordings to license.
 - Tapping what is on deck does something. "Open the site" opens the real project.
-- At the slipway a visitor builds a boat, and sending it sends the enquiry through the same service as the live site.
+- At the slipway a visitor builds a boat, and sending it sends the enquiry through the same service as before (admin.html).
 - The project list reads the same admin page as the live site. The boats themselves are set in `source/js/fleet.js`.
 - Five sites for real businesses are always left out (`HELD` in `source/js/fleet.js`) until their owners agree in writing.
 - Without 3D, the page shows pictures instead. Add `?flat` to the address to see that. `?lang=zh` opens it in Chinese.

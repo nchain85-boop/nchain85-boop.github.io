@@ -1,7 +1,7 @@
 """Cat tap, reduced motion, no WebGL, leave and return, phone cat spots."""
 import asyncio
 from playwright.async_api import async_playwright as P
-A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']; URL='http://localhost:8124/harbour/'
+A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']; URL='http://localhost:8124/'
 async def until(pg,js):
   for _ in range(240):
     if await pg.evaluate(js): return

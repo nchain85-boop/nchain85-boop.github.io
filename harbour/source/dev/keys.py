@@ -6,7 +6,7 @@ async def m():
   async with P() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=A); c=await b.new_context(viewport={'width':1000,'height':600},reduced_motion='reduce'); pg=await c.new_page(); bad=[]
     pg.on('pageerror',lambda e:bad.append(str(e)[:300]))
-    await pg.goto('http://localhost:8124/harbour/?lang=en')
+    await pg.goto('http://localhost:8124/?lang=en')
     async def until(js):
       for _ in range(240):
         if await pg.evaluate(js): return

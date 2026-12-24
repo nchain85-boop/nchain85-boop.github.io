@@ -17,7 +17,7 @@ async def visit(b,W,H,zh):
         if fail[0]: fail[0]=False; await r.fulfill(status=500,body='{}',headers={'access-control-allow-origin':'*'})
         else: await r.fulfill(status=200,json={'success':True},headers={'access-control-allow-origin':'*'})
     await c.route('**/api.web3forms.com/**',catch)
-    await pg.goto('http://localhost:8124/harbour/index.html',timeout=60000); ok(T+' opens',await until(pg,'document.body.classList.contains("on")')); await pg.evaluate('window.D=harbour.draw.bind(harbour);harbour.draw=()=>{}') # no graphics card here, so only the frames we look at are drawn
+    await pg.goto('http://localhost:8124/index.html',timeout=60000); ok(T+' opens',await until(pg,'document.body.classList.contains("on")')); await pg.evaluate('window.D=harbour.draw.bind(harbour);harbour.draw=()=>{}') # no graphics card here, so only the frames we look at are drawn
     if zh: await pg.click('#lang'); ok(T+' Chinese title',await pg.evaluate('document.documentElement.lang')=='zh-Hans')
     ok(T+' no sideways scroll',await pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     small=await pg.evaluate('''[...document.querySelectorAll("a,button,input:not(.pot),select,textarea")].filter(e=>e.offsetParent&&!e.matches(".skip")).map(e=>[e.textContent.slice(0,20)||e.id||e.value,e.getBoundingClientRect()]).filter(([,r])=>r.width&&(r.height<44||r.width<44)).map(([t,r])=>t+" "+Math.round(r.width)+"x"+Math.round(r.height))'''); ok(T+f' tap sizes {small}',not small)
@@ -39,7 +39,7 @@ async def visit(b,W,H,zh):
     await pg.goto('about:blank'); await pg.go_back(); ok(T+' back again',await until(pg,'document.body.classList.contains("on")&&harbour.ready')); 
     ok(T+f' no errors {err[:4]}',not [e for e in err if '500' not in e]); await c.close()
 async def rest(b):
-    c=await b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); pg=await c.new_page(); await pg.goto('http://localhost:8124/harbour/index.html?flat'); await asyncio.sleep(1); ok('no-3D version has pictures',await pg.evaluate('document.body.classList.contains("flat")&&[...document.querySelectorAll(".shot")].every(i=>i.src)&&document.documentElement.scrollWidth<=innerWidth')); await pg.screenshot(path='/tmp/f_flat.png'); await pg.evaluate('document.querySelector("#cover").scrollIntoView()'); await asyncio.sleep(.6); await pg.screenshot(path='/tmp/f_flat2.png'); await c.close()
+    c=await b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); pg=await c.new_page(); await pg.goto('http://localhost:8124/index.html?flat'); await asyncio.sleep(1); ok('no-3D version has pictures',await pg.evaluate('document.body.classList.contains("flat")&&[...document.querySelectorAll(".shot")].every(i=>i.src)&&document.documentElement.scrollWidth<=innerWidth')); await pg.screenshot(path='/tmp/f_flat.png'); await pg.evaluate('document.querySelector("#cover").scrollIntoView()'); await asyncio.sleep(.6); await pg.screenshot(path='/tmp/f_flat2.png'); await c.close()
 async def m():
   async with P() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=A); await asyncio.gather(visit(b,390,844,True),visit(b,1280,800,False),rest(b)) if len(sys.argv)<2 else await visit(b,*json.loads(sys.argv[1])); await b.close()

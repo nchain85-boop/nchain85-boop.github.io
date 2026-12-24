@@ -11,7 +11,7 @@ async def one(b,p,n,old,_):
         q=r.request.url.split('/harbour/')[-1] or 'index.html'
         if q in old and os.path.exists(O+q): return await r.fulfill(path=O+q)
         await r.continue_()
-    await pg.route('**/harbour/**',h); await pg.goto('http://localhost:8124/harbour/',timeout=60000); cls=''
+    await pg.route('**/harbour/**',h); await pg.goto('http://localhost:8124/',timeout=60000); cls=''
     for _ in range(40):
         cls=await pg.evaluate('document.body.className'); 
         if cls: break
