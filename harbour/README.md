@@ -11,6 +11,10 @@ The new Tidewright portfolio, still a test page. It isn't linked from the live s
 - Five sites for real businesses are always left out (`HELD` in `source/js/fleet.js`) until their owners agree in writing.
 - Without 3D, the page shows pictures instead. Add `?flat` to the address to see that. `?lang=zh` opens it in Chinese.
 
+## Stepping aboard, and things to find
+
+Night Shift has an inside. Tap the shop or press "Step aboard", take things off the shelves, pay, and get a receipt. The goods and prices match the real Night Shift site, and `js/aboard.js` holds them. Sending an enquiry sends the visitor's boat out past the whole fleet. There are three secrets: stroke the cat three times quickly, take the cat food, and tap the water five times quickly.
+
 ## How it was made
 
 Everything was modelled in Blender from the scripts in `source/blender`. `bake.py` works out the bounced light (`tub`, `barge`, `bay`, `slip`, `sand`), `pack.mjs` shrinks the models, and `source/js` draws them with three.js. Run `npm install` and `sh build.sh` in the source folder to test and bundle; `dev/flow.py` tries the whole visit without sending an enquiry.

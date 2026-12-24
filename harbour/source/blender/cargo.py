@@ -112,7 +112,7 @@ def keyboard():
     o += [box(4.2, .14, .16, .02, 1, '#3c3a34', 'rubber').move(0, h, -.82), box(4.2, .05, .16, .02, 1, '#3c3a34', 'rubber').move(0, h, .86)]
     p = [(1.6, h + .42, -1.0), (1.62, h + .46, -1.2), (1.9, h + .2, -1.32)]; p = list(curve(p, 14)); n = 260; p += [(2.0 + i / n * .02 + .0, h + .11 + .085 * math.cos(i * .62), -1.25 + i / n * 2.1) if False else (1.95 + .62 * i / n + .06 * math.sin(i * .62), h + .16 + .07 * math.cos(i * .62), -1.32 + .02 * i / n) for i in range(0)]; o.append(tube(p, .035, 8, '#a8322c', 'cloth')); co = [(2.46 + .085 * math.cos(i * .55), h + .105 + .085 * math.sin(i * .55), -.95 + 1.75 * i / 250) for i in range(250)] if False else []; 
     return o
-PX = {'k': '#17153a', 'w': '#fbf7ee', 'p': '#ff6fb5', 'P': '#c8367f', 'c': '#5fd8f0', 'C': '#2a8fb8', 'y': '#ffd166', 'Y': '#e08a2c', 'r': '#e23b4e', 'g': '#3fbf7f', 'G': '#1f7f5a', 'n': '#7a4a2c', 'o': '#ff9a4a', 'l': '#b9a5ff', 's': '#c9d3e6'}
+PX = {'k': '#17153a', 'w': '#fbf7ee', 'p': '#ff6fb5', 'P': '#c8367f', 'c': '#5fd8f0', 'C': '#2a8fb8', 'y': '#ffd166', 'Y': '#e08a2c', 'r': '#e23b4e', 'g': '#3fbf7f', 'G': '#1f7f5a', 'n': '#7a4a2c', 'o': '#ff9a4a', 'l': '#b9a5ff', 's': '#c9d3e6', 'b': '#2f6fd0', 'h': '#cfe9f7', 'L': '#7fd46a', 'N': '#5a3222', 'R': '#a8243a', 'e': '#ffe9a8'}
 def pix(rows, s, d, node='', m='pixel'):
     """A pixel picture given real thickness, one little block for each dot."""
     H = len(rows); W = max(map(len, rows)); on = lambda i, j: 0 <= j < H and 0 <= i < len(rows[j]) and rows[j][i] != '.'; V, Fc, C = [], [], []
@@ -130,18 +130,57 @@ CUP = ['.kkkkkk.', 'kwwwwwwk', 'krrrrrrk', 'krwrrwrk', 'krrwwrrk', '.krrrrk.', '
 MILK = ['..kkkk..', '.kwwwwk.', 'kwwwwwwk', 'kccccwwk', 'kcwwccck', 'kcccccck', 'kwwwwwwk', 'kwwwwwwk', 'kkkkkkkk']
 BOT = ['...kk...', '..kyyk..', '...kk...', '..kggk..', '.kgwggk.', '.kwwwwk.', '.kwggwk.', '.kwwwwk.', '.kggggk.', '.kkkkkk.']
 MOON = ['....yyyy..', '..yyyy....', '.yyyy.....', '.yyy......', 'yyyy......', 'yyyy......', 'yyyyy...y.', '.yyyyyyyy.', '..yyyyyy..', '....yy....']
+TEA = ['...kkk...', '...kLk...', '..kkkkk..', '.kLLLLLk.', 'kLgggggLk', 'kwwwwwwwk', 'kwkwwwkwk', 'kwwkkkwwk', 'kLgggggLk', 'kLgggggGk', '.kkkkkkk.']
+MLK = ['..kkkkk..', '.khwwwsk.', 'khwwwwwsk', 'kwwwwwwsk', 'kwwbbwwsk', 'kwbbbbwsk', 'kwwbbwwsk', 'kbbbbbbbk', 'kwwwwwwsk', '.kkkkkkk.']
+SODA = ['.kkkkkkk.', 'kssssssmk'.replace('m', 'k'), 'kppppppPk', 'kpwpppwPk', 'kppwpwpPk', 'kpppwppPk', 'kppwpwpPk', 'kpwpppwPk', 'kppppppPk', 'ksssssssk', '.kkkkkkk.']
+COFF = ['.kkkkkkk.', 'ksssssssk', 'knnnnnnNk', 'kneeeenNk', 'kekeekeNk', 'keeeeeeNk', 'kneeeenNk', 'knnnnnnNk', 'ksssssssk', '.kkkkkkk.']
+RICE = ['.....kk.....', '....kwwk....', '...kwwwsk...', '...kwoowk...', '..kwwoowsk..', '..kwwwwwsk..', '.kwwkkkkwsk.', '.kwwkkkkwsk.', 'kwwwkkkkwwsk', '.kkkkkkkkkk.']
+NOOD = ['.kkkkkkkkk.', 'kwwwwwwwwwk', '.krrrrrrRk.', '.krwwwwwRk.', '.krwkwkwRk.', '.krwwwwwRk.', '.krrrrrrRk.', '..kwwwwsk..', '..krrrrRk..', '..kkkkkkk..']
+CRSP = ['kykykykyk', 'kyyyyyyYk', 'kyrrrrrYk', 'kyyyyyyYk', 'kyyeeeyYk', 'kyeooeeYk', 'kyyeeeyYk', 'kyrrrrrYk', 'kyyyyyyYk', 'kykykykyk']
+CATF = ['..kkkkkkk..', '.kssssssskk'[:11], 'kcccccccCCk', 'kcokcccokCk', 'kcooooooCCk', 'kcokookoCCk', 'kcoopoooCCk', 'kccooooccCk', '.kssssssskk'[:11], '..kkkkkkk..']
+POST1 = ['oooooooooooo', 'oooowwwwoooo', 'ooowwwwwwooo', 'oowwwwwwwwoo', 'oowwkkkkwwoo', 'ooookkkkoooo', 'oooooooooooo', 'oeeeeeeeeeeo', 'oooooooooooo', 'ooeeeeeeeeoo', 'oooooooooooo']
+POST2 = ['llllllllllll', 'llllppppllll', 'lllppwpppll'+'l', 'lllppppPplll', 'llllyyyyllll', 'lllllyyYllll', 'lllllyYlllll', 'llllllllllll', 'lwwwwwwwwwwl', 'llllllllllll']
+MAG = ['cccccc', 'cwwwwc', 'cpppwc', 'cppwwc', 'cwwwwc', 'cyyywc', 'cccccc']
+GOODS = [CRSP, NOOD, RICE, RICE, CATF, ICE, CRSP, NOOD, COFF, CATF, RICE, NOOD, CRSP, CRSP]
 def store():
-    o, h = hatch(3.7, 2.35, .2); W, D, H = 3.5, 2.1, 2.15; nv, tl = '#26235a', '#1f7f7a'; b = lambda w, hh, d, x, y, z, c, m='pixel', node='': put(o, box(w, hh, d, 0, 0, c, m, 10), x, h + y, z, node)
+    """The night shop. Everything a visitor can pick up is its own part, g0 to g19, so it can leave the shelf."""
+    o, h = hatch(3.7, 2.35, .2); W, D, H = 3.5, 2.1, 2.15; nv, tl = '#26235a', '#1f7f7a'; b = lambda w, hh, d, x, y, z, c, m='pixel', node='', r=0: put(o, box(w, hh, d, r, 1 if r else 0, c, m, 10 if not r else 40), x, h + y, z, node); B = -D / 2 + .12
     b(W, .10, D, 0, 0, 0, '#e9eef6'); n = 14
     for i in range(n):
         for j in range(8): (b(W / n - .004, .012, D / 8 - .004, -W / 2 + (i + .5) * W / n, .10, -D / 2 + (j + .5) * D / 8, '#cfe0f2' if (i + j) % 2 else '#ffffff'))
-    b(W, H, .12, 0, 0, -D / 2 + .06, nv); b(.12, H, D, -W / 2 + .06, 0, 0, nv); b(.12, H, D, W / 2 - .06, 0, 0, nv); b(W + .3, .14, D + .34, 0, H, .02, '#17153a'); b(W + .3, .10, .10, 0, H + .14, D / 2 + .14, tl); b(W - .3, .02, .5, 0, H - .03, .1, '#f4fbff', 'glow')
+    b(W, H, .12, 0, 0, -D / 2 + .06, nv); b(.12, H, D, -W / 2 + .06, 0, 0, nv); b(.12, H, D, W / 2 - .06, 0, 0, nv); b(W + .3, .14, D + .34, 0, H, .02, '#17153a'); b(W + .3, .10, .10, 0, H + .14, D / 2 + .14, tl)
+    for z in (-.45, .25): b(2.5, .035, .11, -.1, H - .055, z, '#f4fbff', 'glow'); b(2.6, .03, .19, -.1, H - .03, z, '#c9d3e6')
     st = 14; [b((W + .3) / st - .0, .20, .42, -(W + .3) / 2 + (i + .5) * (W + .3) / st, 1.80, D / 2 + .16, '#ff6fb5' if i % 2 else '#fbf7ee') for i in range(st)]
-    for y in (.32, .74, 1.16): b(W - .4, .05, .34, 0, y, -D / 2 + .30, '#c9d3e6')
-    for r, y in enumerate((.37, .79, 1.21)):
-        for i in range(8): q = pix([ONI, CUP, MILK, BOT, ICE][(i * 2 + r) % 5], .030, .10); put(o, q, -W / 2 + .42 + i * .38, h + y, -D / 2 + .36)
-    b(1.15, .62, .5, .85, .10, .30, tl); b(1.22, .06, .56, .85, .72, .30, '#fbf7ee'); b(.34, .26, .28, 1.10, .78, .28, '#17153a'); b(.28, .16, .02, 1.10, .85, .43, '#5fd8f0', 'glow'); put(o, pix(CUP, .036, .16), .60, h + .78, .34); b(1.0, .55, .5, -.95, .10, .35, '#fbf7ee'); b(.92, .40, .02, -.95, .18, .61, '#5fd8f0', 'glow'); [put(o, pix([ICE, MILK, BOT][i], .026, .03), -1.22 + i * .27, h + .24, .635) for i in range(3)]
-    b(W - .5, .50, .16, 0, H + .20, D / 2 + .02, '#17153a'); put(o, pix(['kkkkkkkk'[:1]], .01, .01), 0, h + H, 0)
+    # shelves along the back, a teal band over them, a yellow ticket under each thing
+    SX, SW = -.52, 2.24; b(SW + .10, 1.62, .05, SX, .10, B + .03, '#38347c'); [b(.05, 1.66, .38, SX + s * (SW / 2 + .03), .10, B + .19, '#c9d3e6') for s in (-1, 1)]; b(SW + .10, .22, .40, SX, 1.76, B + .20, tl); b(SW - .1, .05, .012, SX, 1.845, B + .407, '#ffe9a8', 'glow'); b(SW, .10, .36, SX, .10, B + .18, '#17153a')
+    G = []; Y = (.20, .72, 1.24)
+    for r, y in enumerate(Y):
+        b(SW, .045, .36, SX, y, B + .18, '#dfe6f2'); b(SW, .075, .016, SX, y - .03, B + .366, '#8f86c8')
+        for i in range(5): x = SX - SW / 2 + (i + .5) * SW / 5; b(.17, .055, .012, x, y - .02, B + .376, '#ffd166' if (i + r) % 4 else '#ff6fb5'); [b(.022, .022, .006, x - .05 + q * .034, y - .003, B + .383, '#17153a') for q in range(4) if (i * 3 + q + r) % 5]; G.append((x, y + .045, B + .20))
+    KIND = [('crisps', CRSP), ('noodles', NOOD), ('rice', RICE), ('catfood', CATF), ('cone', ICE), ('rice', RICE), ('crisps', CRSP), ('noodles', NOOD), ('cone', ICE), ('crisps', CRSP), ('noodles', NOOD), ('cone', ICE), ('rice', RICE), ('crisps', CRSP), ('catfood', CATF)]
+    for i, ((x, y, z), (k, a)) in enumerate(zip(G, KIND)): put(o, pix(a, .0325, .12), x, h + y, z + .06, f'g{i}'); put(o, pix(a, .0325, .10), x + .012, h + y, z - .09)
+    # the fridge: lit from inside, a door left open against the wall
+    FX, FW = 1.16, .92; b(FW, 1.90, .05, FX, .10, B + .03, '#bfe6f7', 'glow'); [b(.06, 1.92, .46, FX + s * (FW / 2), .10, B + .23, '#e9eef6') for s in (-1, 1)]; b(FW + .06, .18, .50, FX, 1.84, B + .25, tl); b(FW - .2, .05, .012, FX, 1.905, B + .507, '#fbf7ee', 'glow'); b(FW, .30, .46, FX, .10, B + .23, '#17153a')
+    for r, y in enumerate((.42, .90, 1.38)):
+        b(FW - .06, .03, .38, FX, y, B + .22, '#f4fbff')
+        for i, (k, a) in enumerate((('tea', TEA), ('milk', MLK)) if r == 0 else (('soda', SODA), ('coffee', COFF)) if r == 1 else (('milk', MLK), ('tea', TEA))): x = FX - .2 + i * .40; g_ = 15 + r * 2 + i; put(o, pix(a, .033, .15), x, h + y + .03, B + .32, f'g{g_}'); put(o, pix(a, .033, .12), x + .01, h + y + .03, B + .12)
+    # the till and the counter
+    cx, cz = .92, .34; b(1.18, .62, .50, cx, .10, cz, tl, r=.01); b(1.12, .05, .01, cx, .55, cz + .256, '#5fd8f0', 'glow'); b(1.26, .06, .58, cx, .72, cz, '#fbf7ee', r=.012); b(.40, .10, .30, cx + .32, .78, cz - .04, '#17153a', r=.01); b(.06, .16, .05, cx + .32, .86, cz - .10, '#17153a'); b(.36, .26, .05, cx + .32, .98, cz - .12, '#17153a', r=.012); b(.30, .20, .012, cx + .32, 1.01, cz - .09, '#5fd8f0', 'glow'); [b(.045, .02, .04, cx + .20 + i * .06, .88, cz + .02 + j * .055, '#ffd166' if (i, j) == (4, 1) else '#c9d3e6') for i in range(5) for j in range(2)]; b(.22, .012, .15, cx + .02, .78, cz + .17, '#e23b4e', r=.004)
+    put(o, lathe([(0, 0), (.065, 0), (.065, .012), (.05, .02), (0, .02)], 24, '#17153a', 'gloss'), cx - .10, h + .78, cz + .16, 'bell'); put(o, lathe([(.058, .022), (.056, .045), (.040, .068), (.012, .078), (0, .078)], 28, '#ffd166', 'brass', 60), cx - .10, h + .78, cz + .16, 'bell'); put(o, lathe([(0, .078), (.012, .078), (.012, .092), (0, .096)], 14, '#ffd166', 'brass', 60), cx - .10, h + .78, cz + .16, 'bell')
+    # the chest freezer by the door, and a warm box of buns on it
+    fx, fz = -1.05, .42; b(1.0, .52, .50, fx, .10, fz, '#fbf7ee', r=.02); b(.92, .34, .012, fx, .19, fz + .252, '#5fd8f0', 'glow'); [put(o, pix([ICE, MLK, SODA][i], .024, .03), fx - .28 + i * .28, h + .225, fz + .268) for i in range(3)]; b(1.04, .05, .54, fx, .62, fz, '#c9d3e6', r=.012)
+    b(.46, .05, .32, fx - .18, .67, fz - .04, '#e23b4e', r=.008); b(.46, .05, .32, fx - .18, 1.00, fz - .04, '#e23b4e', r=.008); [b(.02, .30, .02, fx - .18 + s * .21, .71, fz - .04 + t * .14, '#17153a') for s in (-1, 1) for t in (-1, 1)]; b(.40, .012, .26, fx - .18, .985, fz - .04, '#ffe9a8', 'glow'); b(.42, .012, .28, fx - .18, .84, fz - .04, '#c9d3e6')
+    for y in (.72, .852):
+        for i in range(3): put(o, solid(lathe([(0, .085), (.028, .078), (.055, .055), (.064, .028), (.056, 0), (0, 0)], 20, '#fbf3e2', 'icing', 60), .004), fx - .31 + i * .13, h + y, fz - .02)
+    # posters, magazines, umbrellas, a mat, a lantern that swings
+    q = pix(POST1, .040, .012); q.rot(y=math.pi / 2); put(o, q, -W / 2 + .13, h + 1.22, -.18); q = pix(MAG, .034, .012)
+    for i in range(3):
+        for j in range(2): q = pix([[r_.replace('c', 'cyp'[i]).replace('p', 'prb'[(i + j) % 3]) for r_ in MAG]][0], .034, .012); q.rot(y=math.pi / 2); put(o, q, -W / 2 + .16, h + .78 - j * .0 + (.0 if j else .0), .22 + i * .23) if not j else None
+    b(.05, .04, .78, -W / 2 + .15, .74, .45, '#c9d3e6'); q = pix(POST2, .040, .012); q.rot(y=-math.pi / 2); put(o, q, W / 2 - .13, h + 1.30, .20)
+    b(.24, .34, .24, W / 2 - .28, .10, .86, '#17153a', r=.02); [put(o, tube([(0, 0, 0), (.02 * s, .52, .02 * t)], .022, 8, c, 'gloss'), W / 2 - .28 + s * .05, h + .16, .86 + t * .05) or put(o, tube([(.02 * s, .52, .02 * t), (.02 * s, .60, .02 * t), (.02 * s + .03, .635, .02 * t), (.02 * s + .065, .60, .02 * t)], .012, 8, '#ffd166', 'gloss'), W / 2 - .28 + s * .05, h + .16, .86 + t * .05) for s, t, c in ((-1, -1, '#2f6fd0'), (1, -1, '#e23b4e'), (0, 1, '#5fd8f0'))]
+    LX, LZ = -1.38, .86; b(1.0, .012, .34, -.05, .112, .84, '#e23b4e'); b(.88, .006, .24, -.05, .122, .84, '#a8243a')
+    put(o, tube([(0, 0, 0), (0, -.20, 0)], .006, 6, '#17153a', 'gloss'), LX, h + H - .02, LZ, 'lan'); put(o, lathe([(0, -.52), (.07, -.52), (.13, -.47), (.155, -.37), (.13, -.27), (.07, -.22), (0, -.22)], 44, '#ff9a4a', 'glow', 60), LX, h + H - .02, LZ, 'lan'); [put(o, ring(.153 * k_, .006, 44, 5, '#e23b4e', 'gloss').rot(x=math.pi / 2), LX, h + H - .02 + y_, LZ, 'lan') for k_, y_ in ((.86, -.47), (1.02, -.37), (.86, -.27))]; put(o, lathe([(0, -.55), (.055, -.55), (.055, -.52), (0, -.52)], 16, '#17153a', 'gloss'), LX, h + H - .02, LZ, 'lan')
+    b(W - .5, .50, .16, 0, H + .20, D / 2 + .02, '#17153a')
     q = word('NIGHT SHIFT', .36, '#ff8ac2', 'night.ttf', .06, 'neon', gap=1.16); put(o, q, 0, h + H + .315, D / 2 + .13); put(o, pix(MOON, .075, .14, m='neon'), -1.25, h + H + .78, .55) ; put(o, pix(CAT, .052, .26), .75, h + H + .24, .1); b(.06, .62, .06, -1.25, H + .14, .55, '#c9d3e6')
     return o
 def lamp():

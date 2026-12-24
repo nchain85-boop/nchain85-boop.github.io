@@ -89,6 +89,26 @@ legend:focus{outline:0;box-shadow:none}
 #sent:focus{outline:0}
 #sent p{margin-bottom:16px}
 
+/* ---- aboard: inside a boat, the page steps back and the shop's own counter comes forward */
+html.aboard{overflow:hidden}html.aboard main,html.aboard .brand,html.aboard nav,html.aboard .skip{visibility:hidden!important}html.aboard canvas{touch-action:none}html.aboard #hear{visibility:visible}@media(max-width:1100px){html.aboard #hear{bottom:104px}}@media(max-height:500px){html.aboard #ab-slip{max-height:calc(100svh - 84px)}html.aboard #ab-say{margin-bottom:6px}}
+#aboard{position:fixed;inset:0;z-index:6;pointer-events:none;color:#fff;font-size:20px}
+#aboard>*,#aboard .till>*,#ab-goods button,#ab-slip{pointer-events:auto}
+#ab-back{position:absolute;left:max(4vw,28px);top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px 2px 10px;background:var(--board);color:var(--ink);border:2px solid var(--ink);cursor:pointer}#ab-back:hover{background:#fff}
+#aboard .counter{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:min(660px,calc(100% - 28px));transform:translateX(-50%);pointer-events:none}
+#ab-say{width:fit-content;margin:0 auto 10px;padding:5px 12px 7px;background:#17153a;text-align:center}#ab-say:empty{visibility:hidden}
+#ab-bar{display:flex;gap:10px;padding:10px;background:#17153a;border:2px solid #6a63c4}
+#ab-slots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;flex:1;list-style:none;align-items:stretch}#ab-slots li{display:grid;place-items:center;min-height:48px;background:#2c2860}#ab-slots li.has{background:#403a8e;animation:drop .32s cubic-bezier(.23,1,.32,1)}
+#ab-slots img{width:auto;height:36px;max-width:92%;object-fit:contain;image-rendering:pixelated}
+@keyframes drop{from{transform:translateY(-14px)}}
+#aboard .till{display:flex;gap:8px}#aboard .act{color:var(--ink);white-space:nowrap}#aboard #ab-pay{min-width:104px}#aboard .act[disabled]{background:#8f8bb8;cursor:default}#aboard .plain{color:#fff;border-color:#b9b4f0}#aboard .plain:hover{background:#403a8e}
+#aboard :focus-visible{outline-color:#ffd166;box-shadow:0 0 0 3px #17153a}
+#ab-goods{position:absolute;bottom:100%;left:0;right:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;opacity:0;pointer-events:none;padding-bottom:8px}#ab-goods:focus-within{opacity:1}#ab-goods button{pointer-events:none;min-height:44px;padding:0 10px;background:#17153a;color:#fff;border:2px solid #6a63c4}#ab-goods:focus-within button{pointer-events:auto}
+#ab-slip{width:min(340px,100%);margin:auto;padding:16px 18px 18px;background:#fffdf5;color:var(--ink);max-height:calc(100svh - 150px);overflow:auto;clip-path:inset(0 0 0 0);animation:print .9s steps(14)}
+@keyframes print{from{clip-path:inset(100% 0 0 0)}}
+#ab-slip:focus{outline:0;box-shadow:none}#ab-slip h2{font-size:34px;margin-bottom:8px}#ab-lines{list-style:none;border-top:2px dashed var(--ink);padding:6px 0}#ab-lines li,#ab-total{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}#ab-total{font-weight:800;font-size:26px;border-top:2px dashed var(--ink);padding-top:6px}#ab-slip .note{margin:10px 0 14px;font-size:18px}#ab-slip .act{width:100%}
+#found{position:fixed;z-index:7;left:50%;top:max(76px,calc(env(safe-area-inset-top) + 66px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);padding:8px 16px 10px;background:var(--sea);color:#fff;border:2px solid var(--ink);animation:drop .32s cubic-bezier(.23,1,.32,1)}
+.sailing #again{display:none}.sailing .board{max-width:340px}
+
 .ashore{position:relative;background:var(--board);border-top:2px solid var(--ink)}
 .wrap{max-width:1240px;margin:auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 #projects{padding:88px 0 96px;scroll-margin-top:0}
@@ -134,6 +154,7 @@ footer{background:var(--ink);color:#fff;padding:26px 0 max(26px,env(safe-area-in
   body{font-size:20px}
   .brand{font-size:29px}
   h1{font-size:min(20.5vw,13svh)}
+  #ab-back{left:14px;padding-right:12px}#ab-bar{flex-direction:column}#aboard .till{display:grid;grid-template-columns:1fr 1fr}#ab-slots li{min-height:42px}#ab-slots img{height:30px}
   .hold{height:100dvh;padding:72px 14px calc(var(--bar) + 14px + env(safe-area-inset-bottom))}
   .yours .hold{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + var(--kb,0px))}
   footer{padding-bottom:calc(var(--bar) + 26px + env(safe-area-inset-bottom))}
@@ -152,7 +173,7 @@ footer{background:var(--ink);color:#fff;padding:26px 0 max(26px,env(safe-area-in
 }
 /* one swipe, one stop */
 @media (max-width:760px),(max-height:500px){
-  html:not(:has(.flat)){scroll-snap-type:y mandatory}
+  html:not(:has(.flat)):not(.aboard){scroll-snap-type:y mandatory}
   .sec,.arrive,.yours{height:100lvh;scroll-snap-align:start;scroll-snap-stop:always}
   .ashore{scroll-snap-align:start}
 }
@@ -162,4 +183,4 @@ footer{background:var(--ink);color:#fff;padding:26px 0 max(26px,env(safe-area-in
   .yours .hold{padding-top:12px;padding-bottom:calc(12px + var(--kb,0px))}.building .brand{visibility:hidden}
   #boats .hold p:not(.say){display:none}h1,:lang(zh-Hans) h1{font-size:18svh}:lang(zh-Hans) h1{font-size:15svh}.board h2{font-size:32px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

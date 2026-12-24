@@ -12,7 +12,7 @@ export const FLEET = [
   { id: 'keycraft', kind: 'shops', slug: 'keycraft', title: 'Keycraft Lab', url: L + 'keycraft/', hull: 'barge', paint: '#5b7f78', font: 'Anybody', ink: '#f7f0dc',
     en: ['Build a keyboard and hear it first', 'The price, weight and sound change with every part. The workshop gets a build sheet for each order.', 'Press the keys'], zh: ['先听声音，再买的定制键盘', '每换一个零件，价格、重量和声音都会变。工坊会收到每张订单的装配单。', '按一按键盘'] },
   { id: 'nightshift', kind: 'shops', slug: 'night-shift', title: 'Night Shift', url: L + 'nightshift/', hull: 'tub', paint: '#2a2a5c', font: 'Pixel', ink: '#ff8ac2',
-    en: ['A corner shop drawn in pixels', 'Walk the aisles, fill a basket and pay at the till. The owner sees the same shelves and restocks the gaps.', 'Switch the sign'], zh: ['一间像素画的便利店', '逛货架、装篮子、去柜台付款。店主看到的是同一排货架，并补上空位。', '开关招牌'] },
+    en: ['A corner shop drawn in pixels', 'Walk the aisles, fill a basket and pay at the till. The owner sees the same shelves and restocks the gaps.', 'Step aboard'], zh: ['一间像素画的便利店', '逛货架、装篮子、去柜台付款。店主看到的是同一排货架，并补上空位。', '上船看看'] },
   { id: 'wideshade', kind: 'shops', slug: 'wideshade', title: 'Wideshade', url: L + 'lampworks/', hull: 'tub', paint: '#2f4a3a', font: 'Jost', ink: '#f2c14e',
     en: ['Made-to-order lamps with bulk prices', 'Buyers set the shade, finish and quantity, and the drawing and price update. The sales desk replies with a quote.', 'Change the shade'], zh: ['按需定制的灯具，批量价即时可见', '买家设定灯罩、饰面和数量，图纸和价格随之更新。销售台回复报价。', '更换灯罩颜色'] },
 ];

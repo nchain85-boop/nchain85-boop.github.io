@@ -69,3 +69,19 @@ def bones():
     for s, t in ((1, 'L'), (-1, 'R')): g = lambda n: flip(j[n], s); b += [('sh' + t, g('sh'), g('el'), .022, s), ('el' + t, g('el'), g('wr'), .014, s), ('wr' + t, g('wr'), g('ft'), .013, s), ('hip' + t, g('hip'), g('kn'), .030, s), ('kn' + t, g('kn'), g('hk'), .014, s), ('hk' + t, g('hk'), g('ht'), .013, s)]
     return b
 MAKE['cat'] = cat; SKIN['cat'] = weights(bones(), .011); MORE['cat'] = dict(toes=[float(J['ft'][0]), float(J['ht'][0]), float(J['ft'][1])], bones=[dict(n=n, at=np.round(a, 4).tolist()) for n, a, *_ in bones()])
+
+def fish():
+    """A mackerel, for the visitor who taps the water often enough. Nose along x."""
+    n, k = 26, 14; V, F, C = [], [], []; back, belly = srgb('#1f6f78'), srgb('#e8eef0')
+    for i in range(n):
+        t = i / (n - 1); r = .115 * math.sin(math.pi * min(1, t ** .62 * .97 + .015)) ** .8 + .004; x = .42 - .84 * t
+        for j in range(k):
+            a = 2 * math.pi * j / k; y = math.sin(a); V.append((x, r * y * 1.05, r * .62 * math.cos(a))); w = np.clip(.5 + 1.6 * (y - .12), 0, 1); c = belly * (1 - w) + back * w; C.append(c * (.35 if w > .8 and math.sin(t * 58 + 2 * math.sin(a * 2)) > .25 else 1))
+    for i in range(n - 1):
+        for j in range(k): a, b = i * k + j, i * k + (j + 1) % k; F.append((a, b, b + k, a + k))
+    F += [tuple(range(k))[::-1], tuple((n - 1) * k + j for j in range(k))]; o = [M(V, F, None, np.array(C), 'pane' if False else 'gloss', '', 60)]
+    fin = lambda P, c='#2f7f86': solid(M([(x, y, 0) for x, y in P], [tuple(range(len(P)))], None, c, 'gloss', '', 30), .010)
+    o += [fin([(-.39, .012), (-.60, .17), (-.545, .0), (-.60, -.17), (-.39, -.012)]), fin([(.06, .10), (-.02, .19), (-.10, .095)]), fin([(-.16, .08), (-.24, .125), (-.26, .05)]), fin([(-.14, -.07), (-.22, -.12), (-.24, -.045)])]
+    for s in (1, -1): o.append(fin([(.17, .0), (.04, -.05), (.05, .02)]).rot(x=s * .5).move(0, -.01, s * .066)); o.append(lathe([(0, 0), (.017, 0), (.014, .008), (0, .010)], 14, '#0c1012', 'cherry', 80).rot(x=s * math.pi / 2).move(.325, .022, s * .040))
+    return o
+MAKE['fish'] = fish

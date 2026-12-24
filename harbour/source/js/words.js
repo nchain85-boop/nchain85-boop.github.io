@@ -22,6 +22,9 @@ export const WORDS = {
   aboutP2: ['Most projects here have two sides: what a customer uses, and the screens the owner runs the business from. This harbour was modelled in 3D for this page.', '这里的多数项目都有两面：顾客使用的一面，和店主用来经营的一面。这个港口是专门为这个页面制作的 3D 模型。'],
   ready: ['Have something in mind?', '有想法了吗？'],
   hear: ['Play sound', '播放声音'], hush: ['Mute', '静音'],
+  aboardL: ['Inside Night Shift', 'Night Shift 店内'], aboardHint: ['Tap things to take them. Drag to look round.', '点一下就能拿，拖动可以四处看看。'], quay: ['Back to the quay', '回到码头'], take: ['Take', '拿'], pay: ['Pay', '付款'], sum: ['Total', '合计'], paid: ['Paid at', '付款时间'],
+  full: ['That’s all you can carry.', '拿不下了。'], empty: ['Take something first.', '先拿点东西吧。'], tin: ['Somebody heard that tin.', '有谁听见了罐头的声音。'], basket: ['Your basket', '你的篮子'], receipt: ['Your receipt', '你的小票'], slipNote: ['A made-up shop, so nothing was charged. The full site has every shelf, and the owner’s side.', '这家店是虚构的，没有真的扣款。完整网站里有全部货架，还有店主端。'], full3d: ['Open the full site', '打开完整网站'],
+  kitten: ['You found the kitten.', '你找到了小猫。'], fish: ['A mackerel!', '一条鲭鱼！'], tinF: ['The cat came for the tin.', '猫闻着罐头来了。'], secret: ['Secrets found:', '已发现的秘密：'],
   wait: ['Opening the harbour', '港口正在打开'], flat: ['This device can’t show the 3D harbour, so here it is in pictures.', '这台设备无法显示 3D 港口，所以这里用图片展示。'],
   harbour: ['A working harbour in 3D, from dawn to a rainy night. Seven boats are moored along a stone quay, each carrying a project, and a ginger cat keeps you company.', '一个 3D 港口，从清晨到雨夜。七艘船停在石头码头边，每艘载着一个项目，还有一只橘猫陪着你。'],
 };
