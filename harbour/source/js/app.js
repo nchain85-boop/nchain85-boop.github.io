@@ -14,6 +14,7 @@ const Q = new URLSearchParams(location.search), n = FLEET.length, calm = matchMe
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private browsing */ } }, del(k) { try { localStorage.removeItem(k); } catch { /* same */ } } };
 let lang = Q.get('lang') === 'zh' || (!Q.has('lang') && store.get('tw-lang') === 'zh') ? 'zh' : 'en', w = null, projects = listFor(), filter = 'all', din = null, told = '';
 const UP = /\/harbour\//.test(location.pathname) ? '../' : ''; // the backup list lives at the top of the site, one folder up while this is a test page
+const touch = matchMedia('(pointer: coarse)').matches; if (touch) document.querySelector('.tide').dataset.t = 'swipe';
 const t = (k) => WORDS[k][lang === 'zh' ? 1 : 0];
 
 // ---- the seven captions
@@ -40,12 +41,22 @@ function fill() { for (const k of ['name', 'stage', 'about', 'person', 'email'])
 function errors(e) { shown = e; for (const k of ['needs', 'about', 'person', 'email']) { const p = $(`e-${k}`); p.hidden = !e[k]; p.textContent = e[k] ? t(`e${k[0].toUpperCase()}${k.slice(1)}`) : ''; if (k !== 'needs') field(k).setAttribute('aria-invalid', String(!!e[k])); } }
 function step() { $$('[data-step]').forEach((f) => { f.hidden = +f.dataset.step !== at; }); $('back').hidden = at === 0; $('next').dataset.t = at === 2 ? 'send' : 'next'; if (!$('next').disabled) $('next').textContent = t($('next').dataset.t); F.classList.toggle('later', at > 0); F.classList.toggle('done', sent); $('sent').hidden = !sent; }
 function read() { b = { ...b, needs: $$('[name=needs]:checked', F).map((e) => e.value) }; for (const k of ['name', 'stage', 'about', 'person', 'email']) b[k] = field(k).value; const p = F.querySelector('[name=paint]:checked'); if (p) { b.paint = +p.value; b.painted = true; } store.set(KEY, b); w?.setMine(build(b)); if (Object.keys(shown).length) { const e = check(b); errors(Object.fromEntries(Object.keys(shown).filter((k) => e[k]).map((k) => [k, 1]))); } }
+// With a finger, a new step shows itself first: focusing a box would throw the keyboard over it.
+function begin(box) { F.scrollTop = 0; (touch ? box.closest('fieldset').querySelector('legend') : box).focus({ preventScroll: true }); }
+// While the keyboard is up, the form sits on top of it.
+if (window.visualViewport) {
+  const V = visualViewport, fitKeys = () => {
+    const a = document.activeElement, box = a && F.contains(a) && a.matches('textarea,input:not([type=checkbox]):not([type=radio])') ? a : null, kb = box && V.scale < 1.05 ? Math.max(0, innerHeight - V.height - V.offsetTop) : 0, up = kb > 120;
+    document.body.classList.toggle('typing', up); document.body.style.setProperty('--kb', `${up ? Math.round(kb) : 0}px`); if (up) { const r = box.getBoundingClientRect(), f = F.getBoundingClientRect(); if (r.bottom > f.bottom - 12) F.scrollTop += r.bottom - f.bottom + 12; else if (r.top < f.top + 34) F.scrollTop -= f.top + 34 - r.top; }
+  };
+  V.addEventListener('resize', fitKeys); V.addEventListener('scroll', fitKeys); F.addEventListener('focusin', fitKeys);
+}
 F.addEventListener('input', read); F.addEventListener('change', read);
-$('back').addEventListener('click', () => { at--; step(); $$('[data-step]')[at].querySelector('input').focus({ preventScroll: true }); });
+$('back').addEventListener('click', () => { at--; step(); begin($$('[data-step]')[at].querySelector('input')); });
 F.addEventListener('submit', async (ev) => {
   ev.preventDefault(); read(); const e = check(b); $('e-send').hidden = true;
-  if (at === 0) { if (e.needs) { errors({ needs: 1 }); return; } errors({}); at = 1; if (!b.painted) { b.painted = true; b.paint = 0; fill(); read(); } step(); field('name').focus({ preventScroll: true }); return; }
-  if (at === 1) { at = 2; step(); field('about').focus({ preventScroll: true }); return; }
+  if (at === 0) { if (e.needs) { errors({ needs: 1 }); return; } errors({}); at = 1; if (!b.painted) { b.painted = true; b.paint = 0; fill(); read(); } step(); begin(field('name')); return; }
+  if (at === 1) { at = 2; step(); begin(field('about')); return; }
   if (Object.keys(e).length) { if (e.needs) { at = 0; step(); } errors(e); (e.needs ? $$('[name=needs]', F)[0] : field(['about', 'person', 'email'].find((k) => e[k]))).focus({ preventScroll: true }); return; }
   const N = $('next'); if (N.disabled) return; N.disabled = true; $('back').disabled = true; N.textContent = t('sending'); const r = await sendEnquiry({ name: b.person, email: b.email, message: message(b, lang), botcheck: field('botcheck').value }, WEB3FORMS_KEY); N.disabled = $('back').disabled = false;
   if (!r.ok) { step(); $('e-send').textContent = t('failed'); $('e-send').hidden = false; $('e-send').scrollIntoView({ block: 'nearest' }); return; }
@@ -54,11 +65,11 @@ F.addEventListener('submit', async (ev) => {
 $('again').addEventListener('click', () => { b = blank(); at = 0; sent = false; shown = {}; if (w) { w.gone = false; w.mine && (w.mine.slide = 0); } fill(); read(); errors({}); step(); $$('[name=needs]', F)[0].focus({ preventScroll: true }); });
 
 // ---- where we are, what time it is there and what it sounds like
-function hearing() { const on = !!din?.on; $('sound').setAttribute('aria-pressed', String(on)); $('sound').textContent = t(on ? 'hush' : 'hear'); }
+function hearing() { const on = !!din?.on; $('sound').setAttribute('aria-pressed', String(on)); $('sound').querySelector('span').textContent = t(on ? 'hush' : 'hear'); }
 $('sound').addEventListener('click', () => { try { din ??= new Sound(); din.set(!din.on); } catch { $('hear').hidden = true; } hearing(); }); document.addEventListener('visibilitychange', () => { if (din?.on) { if (document.hidden) din.c.suspend(); else din.c.resume(); } });
 function ambient(dt) { const c = clock(w.hour); if (c !== told) { told = c; $('clock').textContent = c; } din?.step(dt, w.mood); }
 let tops = [], ashore = 1e9; function measure() { const y = scrollY; tops = $$('.sec').map((s) => s.getBoundingClientRect().top + y); ashore = document.querySelector('.ashore').getBoundingClientRect().top + y; }
-function follow() { document.body.classList.toggle('inland', scrollY > ashore - innerHeight * .6); if (!w) return; const p = place(sectionAt(tops, scrollY), n); if (calm) p.k = Math.round(p.k); w.at = p; w.want = -.3 + (1.85 + .3) * p.tide; }
+function follow() { document.body.classList.toggle('inland', scrollY > ashore - innerHeight * .6); document.body.classList.toggle('building', tops.length > 0 && Math.round(sectionAt(tops, scrollY)) === n + 2 && scrollY <= ashore - innerHeight * .5); if (!w) return; const p = place(sectionAt(tops, scrollY), n); if (calm) p.k = Math.round(p.k); w.at = p; w.want = -.3 + (1.85 + .3) * p.tide; }
 let ctx; function tick(c) { try { ctx ??= new AudioContext(); const T = ctx.currentTime, k = c === 64 ? .7 : 1 + (c % 7) * .03; for (const [f, g, d] of [[1900 * k, .10, .018], [310 * k, .16, .06]]) { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, T); o.frequency.exponentialRampToValueAtTime(f * .55, T + d); a.gain.setValueAtTime(g, T); a.gain.exponentialRampToValueAtTime(.0008, T + d); o.connect(a).connect(ctx.destination); o.start(T); o.stop(T + d + .01); } } catch { /* silent is fine */ } }
 
 async function harbour() {

@@ -19,10 +19,10 @@ const FONTS = { Familjen: '700 104px Familjen', Archivo: '800 100px Archivo', Ha
 // which building stands at each berth: kind, wall colour, whether it is turned about
 const LAND = { [-2]: ['smokehouse', '#ffffff', 1], [-1]: ['loft', '#e3b45c', 1], 0: ['shed', '#ffffff', 0], 1: ['loft', '#ffffff', 0], 2: ['smokehouse', '#ffffff', 0], 3: ['loft', '#9cc0b2', 1], 4: ['smokehouse', '#f2ead8', 1], 5: ['loft', '#d9785c', 0], 6: ['smokehouse', '#ffffff', 0], 7: ['slip'], 8: ['loft', '#ffffff', 1], 9: ['smokehouse', '#ffffff', 0] };
 //            sideways, up, distance, height looked at, slide of the subject, field of view   (wide window, tall window)
-const VIEWS = { arrive: [[-.20, .16, 19.5, 4.5, -3.9, 33], [.40, .20, 24.5, 4.0, .1, 40]], fleet: [[-.86, .30, 20, 1.5, 7.2, 33], [-.80, .38, 29, 1.0, 5.4, 40]], boat: [[-.30, .31, 13.4, 1.95, -2.1, 33], [-.34, .34, 19, .35, 0, 37]], slip: [[.92, .25, 15.4, 2.2, -2.7, 33], [.88, .34, 21, .0, 0, 38]] };
+const VIEWS = { arrive: [[-.20, .16, 19.5, 4.5, -3.9, 33], [.40, .20, 25.5, 3.1, .1, 40]], fleet: [[-.86, .30, 20, 1.5, 7.2, 33], [-.80, .38, 29, 1.0, 5.4, 40]], boat: [[-.30, .31, 13.4, 1.95, -2.1, 33], [-.34, .34, 19, .35, 0, 37]], slip: [[.92, .25, 15.4, 2.2, -2.7, 33], [.88, .34, 21, .0, 0, 38]] };
 
 // a little more height or room for the loads that need it: up, distance, height looked at
-const EASE = { thecore: [.10, 1.6, .55], keycraft: [.22, -1.0, -.25], nightshift: [-.04, 1.2, .45], wideshade: [-.03, .8, .35], halfwall: [.05, .2, .1], cover: [0, .2, .1], freshcoat: [.02, 0, .1] };
+const EASE = { thecore: [.10, 1.6, .55], keycraft: [.20, -.2, .15], nightshift: [-.04, 1.2, .45], wideshade: [-.03, .8, .35], halfwall: [.05, .2, .1], cover: [0, .2, .1], freshcoat: [.02, 0, .1] };
 
 export class World {
   constructor(canvas, { small = false, base = '' } = {}) {

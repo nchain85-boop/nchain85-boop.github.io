@@ -1,4 +1,5 @@
-:root{--ink:#10201f;--board:#f1eee4;--red:#e2532b;--sea:#0f4f52;--face:Alumni,"Arial Narrow","PingFang SC","Microsoft YaHei",sans-serif}
+/* --bar: height of the phone menu */
+:root{--bar:54px;--ink:#10201f;--board:#f1eee4;--red:#e2532b;--sea:#0f4f52;--face:Alumni,"Arial Narrow","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;background:#8fc4e6}
@@ -49,6 +50,8 @@ h1 span+span{margin-top:-2px}
 .tide{margin-top:12px;padding-top:10px;border-top:2px solid var(--ink)}
 .board h2{font-size:43px;margin-bottom:8px}
 .board .say{font-weight:800;font-size:25px;line-height:1.05;margin-bottom:6px}
+:lang(zh-Hans) #h-fleet{word-break:keep-all}
+#list span{text-wrap:pretty}
 :lang(zh-Hans) .board h2{font-size:32px;line-height:1.15}
 :lang(zh-Hans) .board .say{font-size:19px;line-height:1.35}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -76,6 +79,8 @@ textarea{resize:vertical}
 [aria-invalid=true]{border-color:#b3200f;box-shadow:inset 0 0 0 2px #b3200f}
 .err{color:#9c1a0b;margin-top:5px;font-weight:800}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+legend:focus{outline:0;box-shadow:none}
+#sound svg{display:none}#sound .wave,#sound[aria-pressed=true] .off{display:none}#sound[aria-pressed=true] .wave{display:inline}
 .pots{display:flex;gap:8px;flex-wrap:wrap}
 .pots label{position:relative;width:48px;height:48px;margin:0;border:2px solid var(--ink)}
 .pots label:has(:checked){box-shadow:inset 0 0 0 4px var(--board),inset 0 0 0 6px var(--ink)}
@@ -119,22 +124,42 @@ footer{background:var(--ink);color:#fff;padding:26px 0 max(26px,env(safe-area-in
 
 @media (min-width:900px){.hold{padding-left:max(4vw,28px);padding-bottom:max(4vw,28px)}header{padding-left:max(4vw,28px);padding-right:max(4vw,28px)}.arrive .hold{padding-top:92px}}
 @media (max-width:760px){
-  #hear{bottom:auto;top:max(66px,calc(env(safe-area-inset-top) + 54px));right:14px}#sound{margin:0}#clock{display:none}
+  /* the clock and sound join the top row; the menu goes to the bottom, where a thumb is */
+  #hear{position:static;margin-right:-2px}#sound{padding:0;width:48px}#clock{min-width:62px;padding:0 9px 2px}
+  #sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  header{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));gap:0}
+  nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1.7fr;background:var(--board);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);transition:transform .28s cubic-bezier(.23,1,.32,1);opacity:.999} /* .999: a fully solid bar makes Chrome skip a strip of the canvas behind it */
+  nav a{min-height:var(--bar);margin:0;border:0;border-left:2px solid var(--ink);padding:0 6px 2px}nav a:first-child{border-left:0}nav .go{font-weight:800}
+  .building nav{transform:translateY(102%);visibility:hidden;transition:transform .28s cubic-bezier(.23,1,.32,1),visibility 0s .28s}
   body{font-size:20px}
-  nav a:not(.go){display:none}
   .brand{font-size:29px}
   h1{font-size:min(20.5vw,13svh)}
-  .hold{padding-left:14px;padding-right:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));padding-top:72px}
+  .hold{height:100dvh;padding:72px 14px calc(var(--bar) + 14px + env(safe-area-inset-bottom))}
+  .yours .hold{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + var(--kb,0px))}
+  footer{padding-bottom:calc(var(--bar) + 26px + env(safe-area-inset-bottom))}
   .board{padding:14px 16px 16px;width:100%}
   .board h2{font-size:38px;margin-bottom:5px}.board .say{font-size:23px}
-  .row{gap:8px;margin-top:13px}.act,.plain{padding:4px 14px 6px;font-size:21px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}#steps{grid-template-columns:1fr 2fr}#steps [hidden]+*{grid-column:1/-1}.act,.plain{padding:4px 14px 6px;font-size:21px}
   legend{font-size:26px;margin:10px 0 8px}label,.lab{margin:8px 0 3px}
-  .tell{padding-bottom:8px;margin-bottom:10px}
+  .tell{padding-bottom:8px;margin-bottom:10px}.later .tell{display:none}.later legend{margin-top:0}
+  .two{grid-template-columns:1fr}.pots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.pots label{width:auto}
+  .typing header,.on.typing #hear{visibility:hidden}.typing .yours .hold{padding-top:10px}#sound svg{display:block}
   #list a{grid-template-columns:92px minmax(0,1fr);gap:2px 14px;padding:12px 0}
   #list img,#list i{width:92px;height:78px;grid-row:1/3}
   #list b{font-size:29px;align-self:end}#list span{align-self:start;line-height:1.12}
   #list em{display:none}
   .split{grid-template-columns:1fr}
 }
-@media (max-width:350px){.two{grid-template-columns:1fr}}
+/* one swipe, one stop */
+@media (max-width:760px),(max-height:500px){
+  html:not(:has(.flat)){scroll-snap-type:y mandatory}
+  .sec,.arrive,.yours{height:100lvh;scroll-snap-align:start;scroll-snap-stop:always}
+  .ashore{scroll-snap-align:start}
+}
+@media (max-width:760px) and (max-height:700px){#boats .hold p:not(.say){display:none}.tide{margin-top:6px;padding-top:6px}}
+@media (max-height:500px) and (min-width:761px){
+  .hold{height:100dvh;padding-top:70px;padding-bottom:14px}.board{width:min(360px,46vw);padding:12px 14px 14px}.build{width:min(400px,50vw)}.later .tell{display:none}.later legend{margin-top:0}
+  .yours .hold{padding-top:12px;padding-bottom:calc(12px + var(--kb,0px))}.building .brand{visibility:hidden}
+  #boats .hold p:not(.say){display:none}h1,:lang(zh-Hans) h1{font-size:18svh}:lang(zh-Hans) h1{font-size:15svh}.board h2{font-size:32px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

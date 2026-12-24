@@ -11,19 +11,19 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/alumni-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=26974b37b5">
-<link rel="stylesheet" href="css/site.css?v=26974b37b5">
-<script type="module" src="dist/app.js?v=26974b37b5"></script>
+<link rel="stylesheet" href="css/fonts.css?v=b56e5c4982">
+<link rel="stylesheet" href="css/site.css?v=b56e5c4982">
+<script type="module" src="dist/app.js?v=b56e5c4982"></script>
 </head>
 <body>
 <a class="skip" href="#projects" data-t="skip">Skip to the project list</a>
 <header>
   <a class="brand" href="#top" translate="no">Tidewright</a>
   <nav aria-label="Main"><a href="#projects" data-t="work">Projects</a><a href="#about" data-t="about">About</a><a class="go" href="#yours" data-t="start">Start a project</a></nav>
+  <div id="hear"><time id="clock" aria-hidden="true">05:42</time><button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" stroke-linejoin="round"/><path class="off" d="m16.5 9 6 6m0-6-6 6"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19.3 5.5a9.2 9.2 0 0 1 0 13"/></svg><span>Play sound</span></button></div>
   <button type="button" id="lang" lang="zh-Hans">中文</button>
 </header>
 <canvas id="c" role="img" data-t-label="harbour" aria-label="A working harbour in 3D, from dawn to a rainy night. Seven boats are moored along a stone quay, each carrying a project, and a ginger cat keeps you company."></canvas>
-<div id="hear"><time id="clock" aria-hidden="true">05:42</time><button type="button" id="sound" aria-pressed="false">Play sound</button></div>
 <p id="wait" data-t="wait">Opening the harbour</p>
 <main id="top">
   <section class="sec arrive" aria-labelledby="h1"><div class="hold">
@@ -34,15 +34,15 @@
   <div id="boats"></div>
   <section class="sec yours" id="yours" aria-labelledby="h-yours"><div class="hold"><form class="board build" id="form" novalidate>
     <div class="tell"><h2 id="h-yours" data-t="slipH">Build your boat</h2><p data-t="slipP" class="only1">Say what you need and it takes shape on the slipway. Send it, and it launches.</p></div>
-    <fieldset data-step="0"><legend data-t="needsQ">What do you need?</legend><div class="picks" id="needs"></div><p class="err" id="e-needs" hidden></p></fieldset>
-    <fieldset data-step="1" hidden><legend data-t="boatQ">Name and paint it</legend>
-      <label for="f-name"><span data-t="name">Business name</span> <small data-t="nameHint">It goes on the bow</small></label><input id="f-name" name="name" maxlength="60" autocomplete="organization">
+    <fieldset data-step="0"><legend tabindex="-1" data-t="needsQ">What do you need?</legend><div class="picks" id="needs"></div><p class="err" id="e-needs" hidden></p></fieldset>
+    <fieldset data-step="1" hidden><legend tabindex="-1" data-t="boatQ">Name and paint it</legend>
+      <label for="f-name"><span data-t="name">Business name</span> <small data-t="nameHint">It goes on the bow</small></label><input id="f-name" name="name" maxlength="60" autocomplete="organization" enterkeyhint="next">
       <div role="radiogroup" aria-labelledby="l-paint"><span class="lab" id="l-paint" data-t="paint">Hull colour</span><div class="pots" id="pots"></div></div>
       <label for="f-stage" data-t="stage">Where are you now?</label><select id="f-stage" name="stage"><option value="" data-t="none">Choose one if it helps</option><option value="new" data-t="new">Starting from nothing</option><option value="old" data-t="old">Replacing a site I have</option><option value="idea" data-t="idea">Still deciding</option></select>
     </fieldset>
-    <fieldset data-step="2" hidden><legend data-t="youQ">Tell me about it</legend>
+    <fieldset data-step="2" hidden><legend tabindex="-1" data-t="youQ">Tell me about it</legend>
       <label for="f-about" data-t="aboutF">What should it do?</label><textarea id="f-about" name="about" rows="3" maxlength="4000" aria-describedby="e-about"></textarea><p class="err" id="e-about" hidden></p>
-      <div class="two"><div><label for="f-person" data-t="person">Your name</label><input id="f-person" name="person" autocomplete="name" maxlength="120" aria-describedby="e-person"><p class="err" id="e-person" hidden></p></div><div><label for="f-email" data-t="email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div></div>
+      <div class="two"><div><label for="f-person" data-t="person">Your name</label><input id="f-person" name="person" autocomplete="name" enterkeyhint="next" maxlength="120" aria-describedby="e-person"><p class="err" id="e-person" hidden></p></div><div><label for="f-email" data-t="email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" maxlength="200" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div></div>
       <input class="pot" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     </fieldset>
     <div class="row" id="steps"><button type="button" class="plain" id="back" data-t="back" hidden>Back</button><button type="submit" class="act" id="next" data-t="next">Next</button></div>
