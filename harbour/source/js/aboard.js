@@ -17,7 +17,7 @@ export const total = (kinds) => Math.round(kinds.reduce((s, k) => s + (GOODS[k]?
 const DOOR = V3(-.1, 2.95, 4.6), DECK = 1.286;
 export class Visit {
   constructor(w, i) {
-    this.w = w; this.i = i; this.b = w.boats[i]; this.k = 0; this.on = false; this.yaw = this.wyaw = 0; this.pitch = this.wpitch = 0; this.flying = [];
+    this.w = w; this.i = i; this.lit = .30; this.b = w.boats[i]; this.k = 0; this.on = false; this.yaw = this.wyaw = 0; this.pitch = this.wpitch = 0; this.flying = [];
     this.items = SHELF.map((kind, j) => { const node = this.b.nodes[`g${j}`]; if (!node) return null; const box = new Box3(); node.children.forEach((m) => { const { lo, sp } = m.userData.U; box.expandByPoint(lo.value); box.expandByPoint(lo.value.clone().add(sp.value)); m.layers.set(1); }); return { j, kind, node, box, c: box.getCenter(V3()), gone: false }; }).filter(Boolean);
     w.cam.layers.enable(1);
   }

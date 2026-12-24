@@ -13,6 +13,8 @@ The new Tidewright portfolio, still a test page. It isn't linked from the live s
 
 ## Stepping aboard, and things to find
 
+Every boat can be boarded. Night Shift is a shop you walk into (next paragraph). The other six are things to work on: decorate the Fresh Coat cake, cover a shift, furnish the Halfwall flat, sit in a seat at The Core, type on the Keycraft keyboard, and specify a Wideshade lamp. Each ends in the slip the owner would get. The prices and rules match the real sites and live in `js/rooms-data.js`, which the tests check. `js/rooms.js` moves the camera and the models, `js/room-page.js` holds the panel and its words in both languages, and `js/keys.js` makes the key sounds. What a visitor makes stays on the boat until they leave the page. The extra models are `tops`, `fit` and `shades` in `blender/small.py` (bake with `python bake.py small 0 32 tops`, then `node pack.mjs tops`). Checks: `dev/rooms.py` and `dev/deskkeys.py`.
+
 Night Shift has an inside. Tap the shop or press "Step aboard", take things off the shelves, pay, and get a receipt. The goods and prices match the real Night Shift site, and `js/aboard.js` holds them. Sending an enquiry sends the visitor's boat out past the whole fleet. There are three secrets: stroke the cat three times quickly, take the cat food, and tap the water five times quickly.
 
 ## How it was made

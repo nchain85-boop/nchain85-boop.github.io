@@ -11,9 +11,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/alumni-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=e3b8f49f3b">
-<link rel="stylesheet" href="css/site.css?v=e3b8f49f3b">
-<script type="module" src="dist/app.js?v=e3b8f49f3b"></script>
+<link rel="stylesheet" href="css/fonts.css?v=24cc948260">
+<link rel="stylesheet" href="css/site.css?v=24cc948260">
+<script type="module" src="dist/app.js?v=24cc948260"></script>
 </head>
 <body>
 <a class="skip" href="#projects" data-t="skip">Skip to the project list</a>
@@ -25,12 +25,19 @@
 </header>
 <canvas id="c" role="img" data-t-label="harbour" aria-label="A working harbour in 3D, from dawn to a rainy night. Seven boats are moored along a stone quay, each carrying a project, and a ginger cat keeps you company."></canvas>
 <p id="wait" data-t="wait">Opening the harbour</p>
-<section id="aboard" hidden data-t-label="aboardL" aria-label="Inside Night Shift">
-  <button type="button" id="ab-back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg><span data-t="quay">Back to the quay</span></button>
+<section id="aboard" class="within" hidden data-t-label="aboardL" aria-label="Inside Night Shift">
+  <button type="button" id="ab-back" class="off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg><span data-t="quay">Back to the quay</span></button>
   <div class="counter"><p id="ab-say" role="status"></p>
     <ul id="ab-goods"></ul>
     <div id="ab-bar"><ul id="ab-slots" data-t-label="basket" aria-label="Your basket"></ul><div class="till"><button type="button" class="act" id="ab-pay" disabled>Pay</button><a class="plain" id="ab-open" target="_blank" rel="noopener" data-t="open">Open the site</a></div></div>
-    <div id="ab-slip" hidden tabindex="-1"><h2 data-t="receipt">Your receipt</h2><ul id="ab-lines"></ul><p id="ab-total"></p><p id="ab-paid"></p><p class="note" data-t="slipNote">A made-up shop, so nothing was charged. The full site has every shelf, and the owner’s side.</p><a class="act" id="ab-open2" target="_blank" rel="noopener" data-t="full3d">Open the full site</a></div></div>
+    <div id="ab-slip" class="slip" hidden tabindex="-1"><h2 data-t="receipt">Your receipt</h2><ul id="ab-lines" class="lines"></ul><p id="ab-total" class="total"></p><p id="ab-paid"></p><p class="note" data-t="slipNote">A made-up shop, so nothing was charged. The full site has every shelf, and the owner’s side.</p><a class="act" id="ab-open2" target="_blank" rel="noopener" data-t="full3d">Open the full site</a></div></div>
+</section>
+<section id="room" class="within" hidden aria-label="Aboard">
+  <button type="button" id="rm-back" class="off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg><span data-t="quay">Back to the quay</span></button>
+  <div class="counter"><p id="rm-say" role="status"></p>
+    <div id="rm-bar"><div class="kinds"><span id="rm-label"></span><div id="rm-tabs"></div><div id="rm-more"></div></div><div id="rm-opts" role="group"></div>
+      <div class="till"><p><b id="rm-price"></b><small id="rm-sub"></small></p><button type="button" class="act" id="rm-act" data-at="act"></button><a class="plain" id="rm-open" target="_blank" rel="noopener" data-t="open">Open the site</a></div></div>
+    <div id="rm-slip" class="slip" hidden tabindex="-1"><h2 id="rm-h"></h2><ul id="rm-lines" class="lines"></ul><p id="rm-total" class="total"></p><p id="rm-extra" class="note"></p><p class="note" data-t="deskNote">An invented business, so nothing has been ordered or charged.</p><a class="act" id="rm-open2" target="_blank" rel="noopener" data-t="full3d">Open the full site</a><button type="button" class="plain" id="rm-on" data-t="keep">Keep changing it</button></div></div>
 </section>
 <p id="found" role="status" hidden></p>
 <main id="top">

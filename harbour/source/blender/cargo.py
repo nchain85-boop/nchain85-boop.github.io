@@ -24,11 +24,14 @@ def cover():
         if c: B.append(box(w, .21, .05, .02, 2, c, 'gloss').move(m, y, .06))
         else:
             B += [box(w, .018, .02, 0, 0, '#d8262f', 'gloss').move(m, y + e, .055) for e in (0, .195)] + [box(.018, .21, .02, 0, 0, '#d8262f', 'gloss').move(m + s * w / 2, y, .055) for s in (-1, 1)]
-            q = box(w - .03, .20, .06, .02, 2, '#fff04d', 'gloss').move(m, y, .062); q.node = 'fill'; B.append(q); q = word('Elsie', .12, '#15171c', 'cover.ttf', x=m, y=y + .055, z=.128); q.node = 'fill'; B.append(q)
+            q = box(w - .03, .20, .06, .02, 2, '#fff04d', 'gloss').move(m, y, .062); q.node = 'fill'; B.append(q); 
+            for who in ('Elsie', 'Dev'): q = word(who, .12, '#15171c', 'cover.ttf', x=m, y=y + .055, z=.128); q.node = 'fill' + who[0]; B.append(q)
     for q in B: k = q.node; q.rot(x=-.05).rot(y=.10); put(o, q, -.75, h + .34, -.35, k)
     for s in (-1, 1): o += [box(.12, .42, .12, .015, 1, '#20242c', 'gloss').move(-.75 + s * 1.45 * math.cos(.1), h - .02, -.35 - s * 1.45 * math.sin(.1)), box(.12, .09, .95, .015, 1, '#20242c', 'gloss').move(-.75 + s * 1.45, h - .02, -.30 - s * .14)]
-    P = [box(.98, 1.92, .10, .045, 3, '#15171c', 'gloss'), box(.88, 1.80, .012, .004, 1, '#fbfbf8', 'gloss').move(0, .06, .05), box(.28, .05, .012, .004, 1, '#15171c', 'gloss').move(0, 1.76, .058), word('Hello, Elsie', .125, '#15171c', 'cover.ttf', x=-.37, y=1.54, z=.058, left=True), box(.78, .62, .02, .01, 1, '#fff04d', 'gloss').move(0, .82, .058), word('Oscar is off sick.', .078, '#15171c', 'cover.ttf', x=-.33, y=1.29, z=.082, left=True), word('Can you cover', .092, '#15171c', 'cover.ttf', x=-.33, y=1.10, z=.082, left=True), word('10 to 4?', .092, '#15171c', 'cover.ttf', x=-.33, y=.96, z=.082, left=True), box(.78, .24, .03, .012, 1, '#15171c', 'gloss').move(0, .48, .058), word('Yes, I can', .095, '#fff04d', 'cover.ttf', x=0, y=.565, z=.092), box(.78, .20, .02, .012, 1, '#e8ebeb', 'gloss').move(0, .22, .058), word('Not today', .08, '#15171c', 'cover.ttf', x=0, y=.29, z=.082)]
-    for q in P: put(o, q.rot(x=-.16).rot(y=-.30), 1.72, h + .02, .18)
+    P = [box(.98, 1.92, .10, .045, 3, '#15171c', 'gloss'), box(.88, 1.80, .012, .004, 1, '#fbfbf8', 'gloss').move(0, .06, .05), box(.28, .05, .012, .004, 1, '#15171c', 'gloss').move(0, 1.76, .058), box(.78, .62, .02, .01, 1, '#fff04d', 'gloss').move(0, .82, .058), box(.78, .24, .03, .012, 1, '#15171c', 'gloss').move(0, .48, .058).tag('yes'), word('Yes, I can', .095, '#fff04d', 'cover.ttf', x=0, y=.565, z=.092).tag('yes'), box(.78, .20, .02, .012, 1, '#e8ebeb', 'gloss').move(0, .22, .058), word('Not today', .08, '#15171c', 'cover.ttf', x=0, y=.29, z=.082)]
+    P += [word('Hello, ' + n, .125, '#15171c', 'cover.ttf', x=-.37, y=1.54, z=.058, left=True).tag('hi' + n[0]) for n in ('Elsie', 'Dev')]
+    P += [word(t, z_, '#15171c', 'cover.ttf', x=-.33, y=y_, z=.082, left=True).tag(n) for n, t, z_, y_ in (('ask', 'Oscar is off sick.', .078, 1.29), ('ask', 'Can you cover', .092, 1.10), ('ask', '10 to 4?', .092, .96), ('ta', 'Thank you.', .092, 1.27), ('ta', 'See you', .092, 1.10), ('ta', 'at 10.', .092, .96))]
+    for q in P: put(o, q.rot(x=-.16).rot(y=-.30), 1.72, h + .02, .18, q.node)
     o.append(box(.5, .30, .30, .02, 1, '#a4713f', 'wood').rot(y=-.3).move(1.80, h, -.12))
     c = [lathe([(0, 0), (.20, 0), (.23, .02), (.36, .30), (.40, .46), (.385, .46), (.34, .30), (.21, .05), (0, .05)], 40, '#fbfbf8', 'icing', 50), lathe([(0, .38), (.365, .38), (.365, .392), (0, .392)], 32, '#6b3f22', 'jam'), lathe([(0, .39), (.23, .39), (.22, .40), (0, .402)], 24, '#e2b98a', 'icing'), lathe([(0, -.03), (.3, -.03), (.50, .02), (.51, .04), (.3, .0), (0, .0)], 40, '#fbfbf8', 'icing', 50), tube([(.36 + .17 * math.sin(a), .25 + .13 * math.cos(a), 0) for a in np.linspace(.2, 2.9, 14)], .035, 8, '#fbfbf8', 'icing')]
     for q in c: put(o, q.scale(.9).rot(y=.5), .72, h + .03, .72)
@@ -49,8 +52,8 @@ def flat():
         fn = lambda u, v, s=s: (wx + s * (ww / 2 - .06 + u * .32), fy + wy + wh + .1 - v * 1.62, -D / 2 + .16 + .028 * math.sin(u * 30) * (1 + .3 * v)); q = solid(sheet(fn, 40, 5, '#e9b44c', 'cloth'), .012); q.smooth = 80; o.append(q)
     o.append(bar((wx - 1.08, fy + wy + wh + .13, -D / 2 + .16), (wx + 1.08, fy + wy + wh + .13, -D / 2 + .16), .018))
     g = '#8c2f39'; S = [box(1.95, .22, .82, .06, 3, g, 'cloth').move(0, .16, 0), box(1.95, .58, .22, .08, 3, g, 'cloth').move(0, .30, -.34)] + [box(.22, .46, .84, .08, 3, g, 'cloth').move(s * .93, .16, 0) for s in (-1, 1)] + [box(.80, .17, .62, .06, 3, '#9d3641', 'cloth').move(s * .41, .36, .06) for s in (-1, 1)] + [box(.42, .40, .15, .07, 3, c, 'cloth').rot(x=-.3).rot(y=a).move(x, .50, -.10) for x, c, a in ((-.62, '#e9b44c', .25), (.60, '#2f6f73', -.2))] + [lathe([(0, 0), (.02, 0), (.032, .17), (0, .17)], 10, '#5a3a20', 'wood').move(a, 0, b) for a in (-.85, .85) for b in (-.32, .32)]
-    for q in S: put(o, q, -1.05, fy, -.72)
-    o.append(lathe([(0, 0), (.92, 0), (.92, .022), (0, .024)], 48, '#e8dcc6', 'cloth').move(-.95, fy, .42)); o.append(lathe([(.62, .024), (.72, .024), (.72, .028), (.62, .028), (.62, .024)], 48, '#2f6f73', 'cloth').move(-.95, fy, .42))
+    for q in S: put(o, q, -1.05, fy, -.72, 'sofa')
+    put(o, lathe([(0, 0), (.92, 0), (.92, .022), (0, .024)], 48, '#e8dcc6', 'cloth'), -.95, fy, .42, 'rug'); [put(o, lathe([(a, .022), (a, .028), (b, .028), (b, .022)], 64, c, 'cloth'), -.95, fy, .42, 'rug') for a, b, c in ((.80, .70, '#2f6f73'), (.60, .50, '#d8432a'), (.40, .30, '#e9b44c'))]
     o += [lathe([(0, .30), (.40, .30), (.43, .32), (.42, .345), (0, .345)], 40, '#a4713f', 'varnish').move(-.95, fy, .42)] + [bar((-.95 + .30 * math.cos(a), fy + .02, .42 + .30 * math.sin(a)), (-.95 + .22 * math.cos(a), fy + .31, .42 + .22 * math.sin(a)), .02, '#7a4d28', 'wood', 8) for a in (.5, 2.6, 4.7)]
     o += [box(.26, .03, .19, .006, 1, '#2f6f8f', 'gloss').rot(y=.4).move(-1.08, fy + .345, .46), box(.24, .03, .17, .006, 1, '#f4f0e6', 'gloss').rot(y=.1).move(-1.07, fy + .375, .46), lathe([(0, 0), (.04, 0), (.055, .08), (.045, .08), (.035, .012), (0, .012)], 20, '#e9b44c', 'gloss').move(-.74, fy + .345, .34)]
     bx = 2.05 # bookcase
@@ -62,8 +65,10 @@ def flat():
             if R.random() > .14: o.append(box(w, R.uniform(.2, .30), .22, .004, 1, ['#d8432a', '#2f6f73', '#f0e6d2', '#1f4a86', '#e9b44c', '#33383c'][R.integers(6)], 'gloss').move(x + w / 2, fy + y, -1.05))
             x += w + .004
     for y in (0,): # armchair and its lamp
-        for q in [box(.72, .2, .70, .06, 3, '#2f6f73', 'cloth').move(0, .18, 0), box(.72, .55, .18, .07, 3, '#2f6f73', 'cloth').rot(x=-.12).move(0, .32, -.30), box(.14, .34, .66, .05, 3, '#28605f', 'cloth').move(-.34, .20, 0), box(.14, .34, .66, .05, 3, '#28605f', 'cloth').move(.34, .20, 0)] + [lathe([(0, 0), (.018, 0), (.028, .19), (0, .19)], 8, '#5a3a20', 'wood').move(a, 0, b) for a in (-.28, .28) for b in (-.26, .26)]: put(o, q.rot(y=-.75), 1.55, fy, .42)
-    lx, lz = .34, -1.0; o += [lathe([(0, 0), (.16, 0), (.16, .02), (.02, .035), (0, .035)], 24, '#c8963e', 'brass').move(lx, fy, lz), bar((lx, fy + .02, lz), (lx, fy + 1.45, lz), .013), solid(lathe([(.12, 1.72), (.24, 1.40)], 32, '#f7e3b8', 'shade'), .008).move(lx, fy, lz), lathe([(0, 1.46), (.04, 1.48), (.045, 1.53), (0, 1.58)], 14, '#ffd9a0', 'bulb').move(lx, fy, lz)]
+        ch = [bar((sx * .33, .02, .30), (sx * .33, .02, -.30), .016, '#c9d0d2', 'steel', 8) for sx in (-1, 1)] + [bar((sx * .33, .02, .30), (sx * .33, .56, .26), .016, '#c9d0d2', 'steel', 8) for sx in (-1, 1)] + [bar((sx * .33, .56, .26), (sx * .33, .50, -.34), .016, '#c9d0d2', 'steel', 8) for sx in (-1, 1)] + [bar((sx * .33, .50, -.34), (sx * .30, .84, -.44), .016, '#c9d0d2', 'steel', 8) for sx in (-1, 1)] + [bar((-.33, .02, z_), (.33, .02, z_), .016, '#c9d0d2', 'steel', 8) for z_ in (-.30,)]
+        for q in [box(.62, .15, .60, .06, 3, '#dba12b', 'cloth').move(0, .30, 0), box(.62, .50, .15, .06, 3, '#dba12b', 'cloth').rot(x=-.20).move(0, .42, -.26)] + ch: put(o, q.rot(y=-.75), 1.55, fy, .42, 'chair')
+    lx, lz = .34, -.98; gl = [(max(.0, .235 * math.sin(a)), 1.36 - .235 * math.cos(a)) for a in np.linspace(.10, math.pi - .10, 24)]; L = [bar((.17 * math.sin(a), 0, .17 * math.cos(a)), (.05 * math.sin(a), 1.13, .05 * math.cos(a)), .012, '#a4713f', 'wood', 8) for a in (.4, 2.5, 4.6)] + [lathe(gl, 32, '#f7e3b8', 'shade', 80)] + [ring(.236 * math.sin(a), .003, 32, 4, '#d9bd84', 'cloth').rot(x=1.5708).move(0, 1.36 - .236 * math.cos(a), 0) for a in np.linspace(.35, 2.8, 9)]
+    for q in L: put(o, q, lx, fy, lz, 'lamp')
     px, pz = -2.12, -1.0; o.append(lathe([(0, 0), (.13, 0), (.17, .26), (.15, .26), (.14, .22), (0, .22)], 24, '#e8dcc6', 'icing').move(px, fy, pz))
     for i in range(13):
         a = i * 2.4; L = R.uniform(.45, .85); lean = R.uniform(.25, .75); st = curve([(px, fy + .22, pz), (px + .3 * lean * L * math.cos(a), fy + .22 + L * .7, pz + .3 * lean * L * math.sin(a)), (px + lean * L * .7 * math.cos(a), fy + .22 + L, pz + lean * L * .7 * math.sin(a))], 8); st[:, 0] = np.maximum(st[:, 0], -W / 2 + .1); st[:, 2] = np.maximum(st[:, 2], -D / 2 + .1); o.append(tube(st, .007, 5, '#4f6b2f', 'leaf')); d = st[-1] - st[-3]; d /= np.linalg.norm(d); sd = np.cross(d, [0, 1, 0]); sd /= np.linalg.norm(sd) + 1e-9
@@ -84,6 +89,14 @@ def core():
                 q = box(.068, .075, .055, 0, 0, '#ffffff', 'cloth'); q.f = [f for f in q.f if q.v[list(f)][:, 1].mean() > .005]; c = col[(int(k * 16 / n) + i) % len(col)] if len(col) > 1 else col[0]; q.c[:] = srgb(c) * R.uniform(.88, 1.08); qs.append(q.rot(y=a).move(r * E * math.sin(a), y, r * math.cos(a)))
             q = join(qs); put(o, q, 0, h, 0, node)
     put(o, S(lathe([(0, 0), (.98, 0), (.98, .10), (0, .10)], 72, '#2f59d9', 'gloss', 25)), 0, h, 0, 'n0'); put(o, box(1.35, .02, .72, .004, 1, '#e8a35a', 'wood'), 0, h + .10, 0, 'n0'); put(o, box(.62, .16, .50, .01, 1, '#231f4d', 'gloss'), -.72, h + .10, 0, 'n0')
+    for (x_, z_, c_) in ((-.60, 0, '#ffffff'), (-.68, -.13, '#ffc24a'), (-.68, .13, '#4fd6e8'), (-.80, .0, '#ff6fb0')): put(o, lathe([(0, 0), (.010, 0), (.013, .030), (.014, .046), (.006, .050), (.009, .056), (.008, .066), (0, .070)], 10, c_, 'gloss'), x_, h + .26, z_, 'n0')
+    for z_ in (-.21, .21): put(o, box(.06, .20, .05, .004, 1, '#14122e', 'gloss'), -.47, h + .26, z_, 'n0')
+    qs = []
+    for i in range(300):
+        x_, z_ = R.uniform(-.30, 1.02), R.uniform(-.62, .62)
+        if (x_ / 1.10) ** 2 + (z_ / .72) ** 2 > 1: continue
+        q = box(.020, R.uniform(.044, .056), .016, 0, 0, '#ffffff', 'gloss'); q.c[:] = srgb(['#ffd9b0', '#ff6fb0', '#ffc24a', '#4fd6e8', '#f4f4fb', '#8c78ff'][R.integers(6)]); qs.append(q.move(x_, .12, z_))
+    put(o, join(qs), 0, h, 0, 'n0')
     for i, c in enumerate(('#ff6fb0', '#ffc24a', '#4fd6e8')): put(o, box(.05, .34, .13, .008, 1, c, 'glow'), -.95, h + .30, -.16 + i * .16, 'n0')
     put(o, S(ring(.99, .035, 72, 8, '#19a594', 'gloss').rot(x=1.5708)), 0, h + .12, 0, 'n0')
     tier(.72, 1.02, .22, .44, 4, ['#d6318b'], 'n1', 58, .12, '#8f2a78')
@@ -97,18 +110,18 @@ def core():
     put(o, box(.42, .26, .42, .02, 1, '#231f4d', 'gloss'), 0, h + top - .02, 0, 'n4'); [put(o, box(.36, .19, .01, 0, 0, c, 'glow').move(0, .015, .213).rot(y=k * math.pi / 2), 0, h + top, 0, 'n4') for k, c in enumerate(('#4fd6e8', '#ff6fb0', '#4fd6e8', '#ff6fb0'))]
     return o
 def keyboard():
-    o, h = hatch(5.0, 2.45, .2); T = .13; C = []; C.append(box(4.75, .40, 2.05, .13, 4, '#d9cfb6', 'gloss')); C.append(box(4.52, .03, 1.80, .02, 1, '#a49a82', 'gloss').move(0, .39, 0)); g = 4.36 / 16; X = -2.18; k = 0
+    o, h = hatch(5.0, 2.45, .2); T = .13; C = []; C.append(box(4.75, .40, 2.05, .13, 4, '#d9cfb6', 'tint').tag('kb')); C.append(box(4.52, .03, 1.80, .02, 1, '#a49a82', 'gloss').move(0, .39, 0)); g = 4.36 / 16; X = -2.18; k = 0
     rows = [('esc 1 2 3 4 5 6 7 8 9 0 - = back:2 home', 0), ('tab:1.5 Q W E R T Y U I O P [ ] \\\\:1.5 del', 1), ('caps:1.75 A S D F G H J K L ; \' enter:2.25 up', 2), ('shift:2.25 Z X C V B N M , . / shift:1.75 ^ end', 3), ('ctrl:1.25 alt:1.25 cmd:1.25 space:6.25 fn ctrl < v >', 4)]
     for line, j in rows:
         x = X
         for w in line.split():
             n, _, u = w.partition(':'); u = float(u or 1); mod = len(n) > 1 and n != '\\\\'; c = '#a8322c' if n in ('esc', 'enter') else '#a59b84' if mod or n in '^<>v' and j > 2 else '#efe6cf'; W, D = u * g - .022, g * 1.13 - .022
-            v = []; q = box(W, .23, D, .035, 2, c, 'icing', 45); y = np.clip(q.v[:, 1] / .23, 0, 1); q.v[:, 0] -= np.sign(q.v[:, 0]) * .035 * y; q.v[:, 2] = q.v[:, 2] * (1 - .20 * y) - .012 * y; cx, cz = x + u * g / 2, -.70 + j * g * 1.17; q.v[:, 1] -= np.where(y > .85, .018 * (1 - np.clip(abs(q.v[:, 0]) / (W / 2 - .03), 0, 1) ** 2), 0); q.key = k; q.move(cx, .42, cz); C.append(q)
+            v = []; nd = {'#a8322c': 'kx', '#a59b84': 'km'}.get(c, 'ka'); q = box(W, .23, D, .035, 2, c, 'tint', 45).tag(nd); y = np.clip(q.v[:, 1] / .23, 0, 1); q.v[:, 0] -= np.sign(q.v[:, 0]) * .035 * y; q.v[:, 2] = q.v[:, 2] * (1 - .20 * y) - .012 * y; cx, cz = x + u * g / 2, -.70 + j * g * 1.17; q.v[:, 1] -= np.where(y > .85, .018 * (1 - np.clip(abs(q.v[:, 0]) / (W / 2 - .03), 0, 1) ** 2), 0); q.key = k; q.move(cx, .42, cz); C.append(q)
             if n not in ('space',) and len(n) < 6:
-                s = {'\\\\': '\\'}.get(n, n); t = text(s, .125 if len(s) == 1 else .078, .004, '#f4ecd8' if c == '#a8322c' else '#2f2b24', 'gloss', F + 'keys.ttf', 0, 3); t.v[:, 0] -= t.v[:, 0].min(); t.rot(x=-1.5708).move(cx - W / 2 + .062, .42 + .2185, cz + .01); t.key = k; C.append(t)
+                s = {'\\\\': '\\'}.get(n, n); t = text(s, .125 if len(s) == 1 else .078, .004, '#f4ecd8' if c == '#a8322c' else '#2f2b24', 'tint', F + 'keys.ttf', 0, 3).tag('ky' if nd == 'kx' else 'ki'); t.v[:, 0] -= t.v[:, 0].min(); t.rot(x=-1.5708).move(cx - W / 2 + .062, .42 + (.2185 if u == 1 else .2275), cz + .01); t.key = k; C.append(t)
             x += u * g; k += 1
     C += [lathe([(0, 0), (.115, 0), (.115, .17), (.105, .185), (0, .185)], 32, '#a8322c', 'gloss', 30).move(2.0, .40, -.70 - .0)] if False else []
-    for q in C: kk = getattr(q, 'key', None); q.rot(x=T); put(o, q, 0, h + .15, 0); q.key = kk
+    for q in C: kk = getattr(q, 'key', None); q.rot(x=T); put(o, q, 0, h + .15, 0, q.node); q.key = kk
     o += [box(4.2, .14, .16, .02, 1, '#3c3a34', 'rubber').move(0, h, -.82), box(4.2, .05, .16, .02, 1, '#3c3a34', 'rubber').move(0, h, .86)]
     p = [(1.6, h + .42, -1.0), (1.62, h + .46, -1.2), (1.9, h + .2, -1.32)]; p = list(curve(p, 14)); n = 260; p += [(2.0 + i / n * .02 + .0, h + .11 + .085 * math.cos(i * .62), -1.25 + i / n * 2.1) if False else (1.95 + .62 * i / n + .06 * math.sin(i * .62), h + .16 + .07 * math.cos(i * .62), -1.32 + .02 * i / n) for i in range(0)]; o.append(tube(p, .035, 8, '#a8322c', 'cloth')); co = [(2.46 + .085 * math.cos(i * .55), h + .105 + .085 * math.sin(i * .55), -.95 + 1.75 * i / 250) for i in range(250)] if False else []; 
     return o
@@ -189,7 +202,7 @@ def lamp():
         for e in (-1, 1): p = np.array([s * 1.45, h, e * .72]); t = np.array([s * 1.28, h + H, 0]); o.append(tube([p, t + [0, .12, e * -.03]], .055, 4, wd, 'wood', True)); 
         o.append(bar((s * 1.40, h + .9, -.52), (s * 1.40, h + .9, .52), .035, wd, 'wood', 8))
     o.append(box(3.0, .16, .14, .015, 1, wd, 'wood').move(0, h + H, 0)); o += [ring(.07, .018, 20, 8, '#2f3639', 'iron').move(0, h + H - .03, .0), lathe([(0, 0), (.06, 0), (.06, .06), (0, .06)], 16, '#2f3639', 'iron').move(0, h + H - .16, 0), bar((0, h + 2.36, 0), (0, h + H - .10, 0), .014, '#1d1d1d', 'rubber', 8)]
-    y = h + 1.42; R0 = 1.02; pf = [(R0 * math.cos(a), .82 * math.sin(a)) for a in np.linspace(0, 1.46, 26)]; put(o, solid(lathe(pf, 80, '#ffffff', 'tint', 60), .03), 0, y, 0); put(o, solid(lathe([(r * .972 - .004, t * .965 - .006) for r, t in pf], 80, '#f6efdc', 'shade', 60), .008), 0, y, 0); put(o, lathe([(0, .80), (.12, .80), (.12, .88), (.06, .94), (.05, 1.0), (0, 1.0)], 28, '#c8963e', 'brass'), 0, y, 0); put(o, lathe([(0, .20), (.10, .24), (.13, .34), (.09, .46), (.05, .56), (0, .57)], 24, '#ffd9a0', 'bulb'), 0, y, 0); put(o, solid(lathe([(R0 + .004, -.012), (R0 + .004, .02)], 80, '#c8963e', 'brass', 60), .012), 0, y, 0)
+    y = h + 1.42; R0 = 1.02; pf = [(R0 * math.cos(a), .82 * math.sin(a)) for a in np.linspace(0, 1.46, 26)]; put(o, solid(lathe(pf, 80, '#ffffff', 'tint', 60), .03), 0, y, 0, 'sh0'); put(o, solid(lathe([(r * .972 - .004, t * .965 - .006) for r, t in pf], 80, '#f6efdc', 'shade', 60), .008), 0, y, 0, 'sh0'); put(o, lathe([(0, .80), (.12, .80), (.12, .88), (.06, .94), (.05, 1.0), (0, 1.0)], 28, '#c8963e', 'brass'), 0, y, 0, 'sh0'); put(o, lathe([(0, .20), (.10, .24), (.13, .34), (.09, .46), (.05, .56), (0, .57)], 24, '#ffd9a0', 'bulb'), 0, y, 0); put(o, solid(lathe([(R0 + .004, -.012), (R0 + .004, .02)], 80, '#c8963e', 'brass', 60), .012), 0, y, 0, 'sh0')
     # the order below: boxed lamps, a drawing and three smaller shades
     for i, (x, z, r, n) in enumerate(((-.95, -.35, .1, 0), (-.40, -.38, -.05, 0), (-.70, -.36, .04, 1))): put(o, box(.50, .42, .50, .012, 1, '#c89d66', 'wood').rot(y=r), x, h + n * .425, z); put(o, box(.06, .425, .505, .004, 1, '#e2532b', 'gloss').rot(y=r), x, h + n * .427, z); 
     put(o, box(1.05, .05, .68, .01, 1, wd, 'wood').rot(x=.28), .72, h + .62, .28); [o.append(bar((.72 + a, h, .28 + b), (.72 + a * .8, h + .64 - b * .25, .28 + b * .7), .025, wd, 'wood', 8)) for a in (-.45, .45) for b in (-.26, .26)]

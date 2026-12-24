@@ -16,7 +16,7 @@ def hull(kind, cargos):
 if G in ('tub', 'barge'):
     base, ex, DY = hull(G, {'freshcoat': (None, 512), 'nightshift': (cargo.store, 1024), 'wideshade': (cargo.lamp, 512), 'mine': (0, 512)} if G == 'tub' else {'cover': (cargo.cover, 768), 'halfwall': (cargo.flat, 1024), 'thecore': (cargo.core, 512), 'keycraft': (cargo.keyboard, 768)}); AT = {'thecore': {'n1': (0, .15, 0), 'n2': (0, .3, 0), 'n3': (0, .45, 0), 'n4': (0, .95, 0)}, 'mine': {'orb': (2.0, DY + .98, 0)}}; LAMP = {'nightshift': ((-.1, DY + 2.18, .1), 85, (.85, .93, 1)), 'halfwall': ((.34, DY + 1.85, -.98), 34, (1, .7, .4))}
 elif G == 'bay': base = quay.wall() + quay.weed() + quay.shore(); DY = 0; ex = {'shed': quay.ironwork(SIGN) + quay.shed(SIGN) + quay.anchor(), 'loft': quay.loft(), 'smokehouse': quay.smokehouse()}; EXTRA = {'shed': 1024, 'loft': 768, 'smokehouse': 768}; LAMP = {'shed': ((-.55, quay.TOP + 2.12, quay.SHED['z'] - 1.2), 230, (1, .66, .34))}
-elif G == 'small': import small, people; base = []; DY = 0; ms = small.MAKE[ONLY](); own = {'', 'jumper'} if ONLY == 'person' else {q.node for q in ms}; ex = {ONLY: [q for q in ms if q.node in own], **{n: [q for q in ms if q.node == n] for n in sorted({q.node for q in ms} - own)}}; EXTRA = {}
+elif G == 'small': import small, people; base = []; DY = 0; ms = small.MAKE[ONLY](); own = {'', 'jumper'} if ONLY == 'person' else {''} if ONLY in small.LOOSE else {q.node for q in ms}; ex = {ONLY: [q for q in ms if q.node in own], **{n: [q for q in ms if q.node == n] for n in sorted({q.node for q in ms} - own)}}; EXTRA = {}
 elif G == 'sand': base = quay.sand(); DY = 0; ex = {'clear': [], 'tub': [], 'barge': [], 'slip': []}
 elif G == 'slip': base = quay.slip(); DY = 0; H = models.boat('tub')[0]; ex = {'ribs': [q.tag('ribs') for q in cargo.ribs(H)] + cargo.cradle(H)}; EXTRA = {'ribs': 64}; [setattr(q, 'v', q.rot(y=math.pi / 2).rot(x=.30).move(0, 2.35, -4.2).v) for q in ex['ribs']]
 ctx = {'wall': quay.wall() if G not in ('slip', 'small') else [], 'floor': quay.sand() if G not in ('sand', 'small') else []}
@@ -37,7 +37,7 @@ def build(ms, name, alltiny=False):
         if m == 'sand' and sum(f.normal.z for f in bm.faces) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces)
         bm.to_mesh(o.data); bm.free(); o.data.set_sharp_from_angle(angle=np.radians(min(sm, 180)))
         for n, a in (('mid', np.full(len(nf), IDS.index(m))), ('node', nf), ('key', kf)): o.data.attributes.new(n, 'INT', 'FACE').data.foreach_set('value', a.astype('i4'))
-        o['tiny'] = alltiny or m in TINY or len(nodes) > 3 and m == 'cloth'; obs.append(o)
+        o['tiny'] = alltiny or m in TINY or name == 'thecore' and m == 'cloth'; obs.append(o)
     out = {}; sets = [[o for o in obs if bool(o['tiny']) == t] for t in (False, True)]
     for t, g in zip((False, True), sets):
         if not g: continue
