@@ -1,6 +1,6 @@
 {
   "source": "snapshot",
-  "generatedAt": "2026-12-24T00:51:11.000Z",
+  "generatedAt": "2026-12-25T13:46:55.802Z",
   "settings": {
     "display_name": "Tidewright",
     "headline": "Websites\nthat move.",
@@ -47,11 +47,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/cover-1.webp",
+          "url": "snapshot/img/cover-0.webp",
           "alt": "Cover: today's shifts at three cafés, with one gap in red"
         },
         {
-          "url": "shots/cover-2.webp",
+          "url": "snapshot/img/cover-1.webp",
           "alt": "Cover: the weekly rota and who could cover a shift"
         }
       ]
@@ -66,11 +66,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/inkmark-1.webp",
+          "url": "snapshot/img/inkmark-0.webp",
           "alt": "Inkmark Studio: placing a design, beside the ticket the artist receives"
         },
         {
-          "url": "shots/inkmark-2.webp",
+          "url": "snapshot/img/inkmark-1.webp",
           "alt": "Inkmark Studio: the wall of original designs"
         }
       ]
@@ -85,11 +85,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/pulse-and-form-1.webp",
+          "url": "snapshot/img/pulse-and-form-0.webp",
           "alt": "Pulse & Form: the studio plan by day, with the class roster"
         },
         {
-          "url": "shots/pulse-and-form-2.webp",
+          "url": "snapshot/img/pulse-and-form-1.webp",
           "alt": "Pulse & Form: the same studio lit for an evening class"
         }
       ]
@@ -104,11 +104,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/keycraft-1.webp",
+          "url": "snapshot/img/keycraft-0.webp",
           "alt": "Keycraft Lab: the keyboard builder, beside the workshop build sheet"
         },
         {
-          "url": "shots/keycraft-2.webp",
+          "url": "snapshot/img/keycraft-1.webp",
           "alt": "Keycraft Lab: inside a switch, at the moment it registers"
         }
       ]
@@ -123,11 +123,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/tres-maices-1.webp",
+          "url": "snapshot/img/tres-maices-0.webp",
           "alt": "Tres Maíces: the main screen"
         },
         {
-          "url": "shots/tres-maices-2.webp",
+          "url": "snapshot/img/tres-maices-1.webp",
           "alt": "Tres Maíces: a second view"
         }
       ]
@@ -142,11 +142,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/ten-oclock-1.webp",
+          "url": "snapshot/img/ten-oclock-0.webp",
           "alt": "Ten O'Clock: the main screen"
         },
         {
-          "url": "shots/ten-oclock-2.webp",
+          "url": "snapshot/img/ten-oclock-1.webp",
           "alt": "Ten O'Clock: a second view"
         }
       ]
@@ -161,11 +161,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/su-he-and-james-1.webp",
+          "url": "snapshot/img/su-he-and-james-0.webp",
           "alt": "Su He and James: the main screen"
         },
         {
-          "url": "shots/su-he-and-james-2.webp",
+          "url": "snapshot/img/su-he-and-james-1.webp",
           "alt": "Su He and James: a second view"
         }
       ]
@@ -180,11 +180,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/bozhan-1.webp",
+          "url": "snapshot/img/bozhan-0.webp",
           "alt": "Bozhan: the main screen"
         },
         {
-          "url": "shots/bozhan-2.webp",
+          "url": "snapshot/img/bozhan-1.webp",
           "alt": "Bozhan: a second view"
         }
       ]
@@ -199,11 +199,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/one-stroke-1.webp",
+          "url": "snapshot/img/one-stroke-0.webp",
           "alt": "One Stroke: the main screen"
         },
         {
-          "url": "shots/one-stroke-2.webp",
+          "url": "snapshot/img/one-stroke-1.webp",
           "alt": "One Stroke: a second view"
         }
       ]
@@ -218,11 +218,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/between-tides-1.webp",
+          "url": "snapshot/img/between-tides-0.webp",
           "alt": "Between Tides: the main screen"
         },
         {
-          "url": "shots/between-tides-2.webp",
+          "url": "snapshot/img/between-tides-1.webp",
           "alt": "Between Tides: a second view"
         }
       ]
@@ -237,11 +237,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/wideshade-1.webp",
+          "url": "snapshot/img/wideshade-0.webp",
           "alt": "Wideshade: the main screen"
         },
         {
-          "url": "shots/wideshade-2.webp",
+          "url": "snapshot/img/wideshade-1.webp",
           "alt": "Wideshade: a second view"
         }
       ]
@@ -256,7 +256,7 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/daily-free-kick-1.webp",
+          "url": "snapshot/img/daily-free-kick-0.webp",
           "alt": "Daily Free Kick: the main screen"
         }
       ]
@@ -271,11 +271,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/shixu-shiyang-1.webp",
+          "url": "snapshot/img/shixu-shiyang-0.webp",
           "alt": "Shixu Shiyang 时序食养: the main screen"
         },
         {
-          "url": "shots/shixu-shiyang-2.webp",
+          "url": "snapshot/img/shixu-shiyang-1.webp",
           "alt": "Shixu Shiyang 时序食养: a second view"
         }
       ]
@@ -290,11 +290,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/seasonal-flow-1.webp",
+          "url": "snapshot/img/seasonal-flow-0.webp",
           "alt": "Seasonal Flow: the main screen"
         },
         {
-          "url": "shots/seasonal-flow-2.webp",
+          "url": "snapshot/img/seasonal-flow-1.webp",
           "alt": "Seasonal Flow: a second view"
         }
       ]
@@ -309,11 +309,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/homepass-1.webp",
+          "url": "snapshot/img/homepass-0.webp",
           "alt": "HomePass: the main screen"
         },
         {
-          "url": "shots/homepass-2.webp",
+          "url": "snapshot/img/homepass-1.webp",
           "alt": "HomePass: a second view"
         }
       ]
@@ -328,11 +328,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/framerate-lab-1.webp",
+          "url": "snapshot/img/framerate-lab-0.webp",
           "alt": "Framerate Lab: the main screen"
         },
         {
-          "url": "shots/framerate-lab-2.webp",
+          "url": "snapshot/img/framerate-lab-1.webp",
           "alt": "Framerate Lab: a second view"
         }
       ]
@@ -347,11 +347,11 @@
       "embed_enabled": true,
       "screenshots": [
         {
-          "url": "shots/great-exhibition-1.webp",
+          "url": "snapshot/img/great-exhibition-0.webp",
           "alt": "The Great Exhibition: the main screen"
         },
         {
-          "url": "shots/great-exhibition-2.webp",
+          "url": "snapshot/img/great-exhibition-1.webp",
           "alt": "The Great Exhibition: a second view"
         }
       ]
