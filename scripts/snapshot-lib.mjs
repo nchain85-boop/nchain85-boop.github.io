@@ -1,9 +1,11 @@
+import { shown } from '../js/lib/held.js';
+
 export const imageName = (slug, index) => `${slug}-${index}.webp`;
 
 /** Turn live content into the committed backup copy, plus the list of images to download. */
 export function buildSnapshot(live, nameFor, now) {
   const downloads = [];
-  const projects = live.projects.map((p) => ({
+  const projects = shown(live.projects).map((p) => ({
     ...p,
     screenshots: p.screenshots.map((s, i) => {
       const to = nameFor(p.slug, i);

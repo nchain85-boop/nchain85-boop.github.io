@@ -114,21 +114,6 @@
       ]
     },
     {
-      "slug": "ravenous",
-      "title": "Ravenous",
-      "summary": "Cafe",
-      "description": "",
-      "category": "local",
-      "live_url": "https://nchain85-boop.github.io/ravenous",
-      "embed_enabled": true,
-      "screenshots": [
-        {
-          "url": "snapshot/img/ravenous-0.webp",
-          "alt": ""
-        }
-      ]
-    },
-    {
       "slug": "tres-maices",
       "title": "Tres Maíces",
       "summary": "Restaurant ordering, from table to kitchen",
@@ -368,82 +353,6 @@
         {
           "url": "shots/great-exhibition-2.webp",
           "alt": "The Great Exhibition: a second view"
-        }
-      ]
-    },
-    {
-      "slug": "hamlets",
-      "title": "Hamlet's Butchers",
-      "summary": "Concept site for a butcher in Garstang",
-      "description": "A map of the farms leads you to the counter, with the shop's range, opening hours and directions.\n\nThis is a concept preview, not the official Hamlets Butchers website.",
-      "category": "local",
-      "live_url": "https://nchain85-boop.github.io/hamlets/",
-      "embed_enabled": true,
-      "screenshots": [
-        {
-          "url": "shots/hamlets-1.webp",
-          "alt": "Hamlet's Butchers: the main screen"
-        },
-        {
-          "url": "shots/hamlets-2.webp",
-          "alt": "Hamlet's Butchers: a second view"
-        }
-      ]
-    },
-    {
-      "slug": "ward-field",
-      "title": "Ward Field Farm Shop",
-      "summary": "Concept site for a farm shop in Preston",
-      "description": "Pick a spice jar and see what any weight costs, then browse the butchery counter, refills and opening hours.\n\nThis is a concept preview, not the official Ward Field Farm Shop website.",
-      "category": "local",
-      "live_url": "https://nchain85-boop.github.io/WFFS/",
-      "embed_enabled": true,
-      "screenshots": [
-        {
-          "url": "shots/ward-field-1.webp",
-          "alt": "Ward Field Farm Shop: the main screen"
-        },
-        {
-          "url": "shots/ward-field-2.webp",
-          "alt": "Ward Field Farm Shop: a second view"
-        }
-      ]
-    },
-    {
-      "slug": "shampooches",
-      "title": "Shampooches",
-      "summary": "Concept site for a dog groomer in Morecambe",
-      "description": "A quiet, one-dog-at-a-time groomer, with a page of happy customers, coat care advice, and a form that writes your booking text for you.\n\nThis is a concept preview, not the official Shampooches website.",
-      "category": "local",
-      "live_url": "https://nchain85-boop.github.io/shampooches/",
-      "embed_enabled": true,
-      "screenshots": [
-        {
-          "url": "shots/shampooches-1.webp",
-          "alt": "Shampooches: the main screen"
-        },
-        {
-          "url": "shots/shampooches-2.webp",
-          "alt": "Shampooches: a second view"
-        }
-      ]
-    },
-    {
-      "slug": "dcs",
-      "title": "DCS Cleaning",
-      "summary": "Concept site for a cleaning company in Preston",
-      "description": "Customers tick off what they need and the page writes a job sheet, ready to email.\n\nSensitive work\nTrauma and social care cleaning have calmer pages that lead to a phone call.\n\nThis is a concept preview, not the official Direct Cleaning Services website.",
-      "category": "local",
-      "live_url": "https://nchain85-boop.github.io/DCS/",
-      "embed_enabled": true,
-      "screenshots": [
-        {
-          "url": "shots/dcs-1.webp",
-          "alt": "DCS Cleaning: the main screen"
-        },
-        {
-          "url": "shots/dcs-2.webp",
-          "alt": "DCS Cleaning: a second view"
         }
       ]
     }

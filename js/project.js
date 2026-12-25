@@ -2,6 +2,7 @@ import { loadContent, fetchSnapshotContent } from './lib/content.js';
 import { fetchLiveContent } from './supabase.js';
 import { embedHtml, paragraphsHtml, placeholderHtml, projectHref, safeUrl } from './lib/render.js';
 import { esc } from './lib/esc.js';
+import { shown } from './lib/held.js';
 import { neighbours } from './lib/neighbours.js';
 import { pageTitle, applySettings } from './lib/page.js';
 
@@ -14,12 +15,13 @@ const slug = new URLSearchParams(location.search).get('p') ?? '';
 const content = await loadContent({ fetchLive: fetchLiveContent, fetchSnapshot: fetchSnapshotContent })
   .catch(() => ({ settings: {}, projects: [] }));
 applySettings(content.settings);
-const { prev, current: project, next } = neighbours(content.projects, slug);
+const { prev, current: project, next } = neighbours(shown(content.projects), slug);
 $('.p-loading').remove();
 
 if (!project) {
   $('.p-missing').hidden = false;
   document.title = pageTitle('Project not found');
+  document.head.append(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' })); // so search engines drop it
 } else {
   render(project);
 }
